@@ -35,6 +35,7 @@ No database server, no write access, no hallucinated products.
 14. [Tests](#tests)
 15. [Troubleshooting](#troubleshooting)
 16. [Limits and deliberately unsupported requests](#limits-and-deliberately-unsupported-requests)
+17. [Contributors](#contributors)
 
 ---
 
@@ -486,3 +487,10 @@ Tests mock the LLM, so no API key is needed. If SQLGlot is not installed globall
   add auth and a reverse proxy before exposing it to a network.
 - All searchable fields come from the **saved catalog**; product images are loaded from the
   recorded image URLs. No live Amazon API is called at query time.
+
+---
+
+## Contributors
+
+- **T BharathChandra** ([@Thoparambharath007](https://github.com/Thoparambharath007)) — author and
+  maintainer: catalog pipeline, search engine, API, UI and evaluation.
