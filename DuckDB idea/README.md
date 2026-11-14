@@ -67,7 +67,7 @@ See [QUERY_APP.md](QUERY_APP.md) for configuration, query rules and limitations.
 | `docs/templates/` | Original college document template |
 | `docs/verification/` | Verification notes and recorded live searches |
 | `docs/history/` | Earlier plans, handoff and folder guide |
-| `docs/Shirt_Recommendation_Project_Team_Guide.docx` | Simple guide for the five members |
+| `docs/Shirt_Recommendation_Project_Team_Guide.docx` | Project walkthrough document |
 | `ppt/` | Current presentation, original template and recovery backups |
 | `.vendor/` | Local runtime dependency, retained for the app |
 
