@@ -1,0 +1,68 @@
+{
+ "shoppers": 1024,
+ "queries_generated": 3072,
+ "coverage": {
+  "en/first_pass_nvidia": 919,
+  "en/llm_sample_mistral": 250,
+  "en/not_run": 1082,
+  "zh/first_pass_nvidia": 102,
+  "zh/not_run": 719
+ },
+ "evaluated": 1166,
+ "groups": {
+  "correct": 697,
+  "by design": 27,
+  "defect": 222,
+  "possible defect": 128,
+  "acceptable": 62,
+  "review": 30
+ },
+ "outcomes": {
+  "All returned products satisfy the request": 46,
+  "Empty: single-colour rule (colour not dominant)": 27,
+  "Correct refusal": 432,
+  "Returned product breaks a requirement": 12,
+  "Clarification for a searchable request": 35,
+  "Clarification (vague/ambiguous request)": 62,
+  "Empty: catalog truly has no match": 219,
+  "Empty although catalog has candidates": 30,
+  "Refusal without an unsupported attribute": 93,
+  "Empty: needs manual review": 30,
+  "Wrong refusal: \"button shirt\" read as button colour": 180
+ },
+ "first_pass": {
+  "All returned products satisfy the request": 37,
+  "Empty: single-colour rule (colour not dominant)": 18,
+  "Correct refusal": 427,
+  "Returned product breaks a requirement": 9,
+  "Clarification for a searchable request": 8,
+  "Clarification (vague/ambiguous request)": 33,
+  "Empty: catalog truly has no match": 174,
+  "Empty although catalog has candidates": 23,
+  "Refusal without an unsupported attribute": 36,
+  "Empty: needs manual review": 20,
+  "Wrong refusal: \"button shirt\" read as button colour": 132
+ },
+ "llm_sample": {
+  "Empty: needs manual review": 10,
+  "Clarification for a searchable request": 27,
+  "Refusal without an unsupported attribute": 57,
+  "Clarification (vague/ambiguous request)": 29,
+  "Empty: single-colour rule (colour not dominant)": 9,
+  "Returned product breaks a requirement": 3,
+  "Wrong refusal: \"button shirt\" read as button colour": 48,
+  "Empty although catalog has candidates": 7,
+  "Empty: catalog truly has no match": 45,
+  "All returned products satisfy the request": 9,
+  "Correct refusal": 5
+ },
+ "llm_models": {
+  "mistralai/mistral-large-2512": 83
+ },
+ "violations_by_field": {
+  "non_garment_title": 5,
+  "pattern": 7
+ },
+ "latency_det_median": 10.162,
+ "latency_llm_median": 9.981
+}

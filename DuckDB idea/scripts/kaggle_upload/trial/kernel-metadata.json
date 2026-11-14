@@ -1,0 +1,18 @@
+{
+  "id": "thoparampandu/tshirt-verification-v3-trial",
+  "title": "tshirt verification v3 trial",
+  "code_file": "Kaggle_Verify_Tshirts_v3_trial.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "thoparampandu/tshirt-verification-v3"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

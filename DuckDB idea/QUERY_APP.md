@@ -1,7 +1,9 @@
 # Shirt query application
 
 The merged 50,224-row master powers this flow:
-query -> OpenAI-compatible LLM -> validated SQL -> DuckDB scans Parquet -> ranked products.
+query -> deterministic local plan (or, if wording is not fully recognized, an OpenAI-compatible
+LLM that extracts typed requirements, never SQL) -> application-compiled, validated SQL ->
+DuckDB scans Parquet -> ranked products.
 This is a working query application, not a claim of evaluated recommendation accuracy.
 
 ## Run
@@ -71,7 +73,9 @@ it changes filtering and does not re-verify the catalog images.
 Pattern names include plain, three stripe directions, checked_plaid, polka_dot,
 floral, graphic_print, camouflage, color_block, other and unknown.
 
-The model returns only `SELECT parent_asin FROM shirts WHERE ...`. AST validation
+The model returns only typed JSON requirements (field, operator, values, verbatim evidence);
+`search_intent.py` checks every value against the request and compiles
+`SELECT parent_asin FROM shirts WHERE ...` itself. AST validation
 rejects multiple statements, other tables, joins, subqueries, mutations, arbitrary
 functions and unknown columns. DuckDB disables external access except the configured
 master and local product-details Parquet files and locks its settings. Generated

@@ -1,0 +1,15 @@
+{
+  "id": "thoparampandu/tshirt-catalog-final-clean",
+  "title": "tshirt catalog final clean",
+  "code_file": "Final_Clean_Tshirt_Catalog.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": ["thoparampandu/tshirt-strict-second-pass-full"],
+  "model_sources": []
+}

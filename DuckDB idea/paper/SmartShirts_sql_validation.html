@@ -1,0 +1,101 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#fff;font-family:'Segoe UI',Helvetica,Arial,sans-serif}
+#c{position:relative;width:1500px;height:900px;background:#fff}
+.panel{position:absolute;border:4px solid #111;border-radius:26px;background:#fff;box-shadow:12px 12px 0 #b9b9b9}
+.ptitle{position:absolute;top:10px;left:0;right:0;text-align:center;font-weight:700;font-size:21px;color:#111}
+.box{position:absolute;border:2px solid #111;border-radius:7px;background:#fff;box-shadow:4px 5px 0 #f2a52c;font-size:14px;text-align:center;padding:6px 8px;box-sizing:border-box;line-height:1.25;color:#111}
+.chev{position:absolute;height:54px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12.5px;line-height:1.2;padding:0 22px 0 26px;box-sizing:border-box;color:#111;clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%,10% 50%)}
+.pill{position:absolute;height:26px;border-radius:13px;color:#fff;font-size:12.5px;font-weight:700;display:flex;align-items:center;padding-left:12px;box-sizing:border-box}
+.pill:after{content:'';position:absolute;right:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+.lbl{position:absolute;font-size:13px;text-align:center;color:#111;line-height:1.25}
+.small{font-size:11.5px;color:#333}
+svg.wires{position:absolute;left:0;top:0;pointer-events:none}
+.cap{position:absolute;left:0;bottom:6px;font-weight:700;color:#1f4e8c;font-size:17px}
+.tag{position:absolute;font-size:11px;font-weight:700;color:#fff;border-radius:4px;padding:2px 6px}
+.code{position:absolute;background:#1e1e24;color:#f2f2f2;font-family:Consolas,Menlo,monospace;font-size:13px;border-radius:8px;padding:9px 14px;box-sizing:border-box;line-height:1.5;box-shadow:4px 5px 0 #2f6fb5}.kw{color:#f7c948}.st{color:#a8d8c8}.chk{font-weight:700;color:#2a9a8a;margin-right:4px}</style></head><body><div id="c">
+
+
+
+<!-- A: REQUIREMENTS -->
+<div class="panel" style="left:30px;top:30px;width:340px;height:330px"></div>
+<svg style="position:absolute;left:52px;top:46px" width="30" height="32"><rect x="3" y="3" width="24" height="28" rx="3" fill="none" stroke="#111" stroke-width="2.5"/><path d="M8 11h14M8 17h14M8 23h9" stroke="#111" stroke-width="2.5"/></svg>
+<div class="lbl" style="left:92px;top:52px;font-size:16px;font-weight:600">Extracted Requirements</div>
+<div style="position:absolute;left:52px;top:92px;width:300px;height:30px;border:2px solid #111;border-radius:15px;font-size:13px;display:flex;align-items:center;padding-left:34px;box-sizing:border-box">“white cotton shirt below ₹1,200”</div>
+<svg style="position:absolute;left:60px;top:98px" width="18" height="18"><circle cx="7" cy="7" r="5.5" fill="none" stroke="#111" stroke-width="2"/><line x1="11" y1="11" x2="16" y2="16" stroke="#111" stroke-width="2"/></svg>
+<div class="lbl small" style="left:52px;top:130px">Original request</div>
+<div class="pill" style="left:52px;top:166px;width:170px;background:#2a9a8a">color = white</div>
+<div class="pill" style="left:52px;top:200px;width:170px;background:#e0773a">fabric = cotton</div>
+<div class="pill" style="left:52px;top:234px;width:170px;background:#c44a6a">price &lt; ₹1,200</div>
+<div style="position:absolute;left:236px;top:166px;width:108px;height:108px;border-radius:50%;background:#dcdcdc;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13.5px;line-height:1.2">Supported<br>fields &amp;<br>values only</div>
+<div class="lbl small" style="left:52px;top:290px;width:300px;text-align:left">typed form: <b>field · operator · value</b></div>
+
+<!-- B: CONSTRUCTION -->
+<div class="panel" style="left:440px;top:30px;width:760px;height:330px"></div>
+<div class="ptitle" style="left:440px;width:760px;top:42px">Rule-based SQL Query Construction</div>
+<div class="chev" style="left:462px;top:94px;width:190px;background:#f7c948">Field → Column<br>Mapping</div>
+<div class="chev" style="left:635px;top:94px;width:190px;background:#f4a3a3">Operator<br>Rules</div>
+<div class="chev" style="left:808px;top:94px;width:190px;background:#c3b5ea">Value<br>Normalisation</div>
+<div class="chev" style="left:981px;top:94px;width:190px;background:#a8d8c8">WHERE<br>Assembly</div>
+<div style="position:absolute;left:462px;top:162px;width:709px;border-top:3px solid #111"></div>
+<svg style="position:absolute;left:534px;top:172px" width="46" height="38"><g stroke="#111" stroke-width="3" fill="none"><rect x="3" y="4" width="14" height="12"/><rect x="29" y="22" width="14" height="12"/><path d="M17 10 H23 V28 H29"/></g></svg>
+<svg style="position:absolute;left:707px;top:172px" width="46" height="38"><g stroke="#111" stroke-width="3" fill="none"><path d="M6 8 L18 19 L6 30"/><path d="M26 30 H42"/></g></svg>
+<svg style="position:absolute;left:880px;top:172px" width="46" height="38"><g stroke="#111" stroke-width="3" fill="none"><circle cx="15" cy="19" r="11"/><path d="M15 12v14M11 15h8M11 22h8"/><path d="M30 19 H42 M37 14 L42 19 L37 24"/></g></svg>
+<svg style="position:absolute;left:1053px;top:172px" width="46" height="38"><g stroke="#111" stroke-width="3" fill="none"><path d="M4 6 H42 L27 22 V34 L19 30 V22 Z" stroke-linejoin="round"/></g></svg>
+<div class="lbl small" style="left:477px;top:214px;width:160px">color → color column</div>
+<div class="lbl small" style="left:650px;top:214px;width:160px">“below” → &lt;   “is” → =</div>
+<div class="lbl small" style="left:823px;top:214px;width:160px">₹1,200 → 1200 (INR)</div>
+<div class="lbl small" style="left:996px;top:214px;width:160px">conditions joined with AND</div>
+<div class="code" style="left:480px;top:248px;width:680px;height:62px"><span class="kw">SELECT</span> parent_asin <span class="kw">FROM</span> shirts<br><span class="kw">WHERE</span> color = <span class="st">'white'</span> <span class="kw">AND</span> fabric <span class="kw">LIKE</span> <span class="st">'%cotton%'</span> <span class="kw">AND</span> price_inr_est &lt; 1200</div>
+<div class="tag" style="left:1086px;top:254px;background:#2f6fb5">illustrative</div>
+
+<!-- C: REQUEST GUARD -->
+<div class="panel" style="left:30px;top:430px;width:340px;height:400px"></div>
+<svg style="position:absolute;left:52px;top:444px" width="30" height="34"><path d="M15 3 L27 8 V17 C27 25 21 30 15 32 C9 30 3 25 3 17 V8 Z" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M9 17 L14 22 L21 12" fill="none" stroke="#111" stroke-width="2.5"/></svg>
+<div class="lbl" style="left:92px;top:452px;font-size:16px;font-weight:600">Request Guard</div>
+<div class="box" style="left:62px;top:500px;width:280px;height:70px"><b>Explicit constraints</b><br><span class="small">re-read from the original request: colour · price · size · sleeve · neckline</span></div>
+<div class="box" style="left:62px;top:608px;width:280px;height:70px"><b>Compare with query</b><br><span class="small">is every explicit constraint already enforced?</span></div>
+<div class="box" style="left:62px;top:716px;width:280px;height:70px"><b>Add missing conditions</b><br><span class="small">where the field is supported → enforced query</span></div>
+
+<!-- D: VALIDATION -->
+<div class="panel" style="left:440px;top:430px;width:760px;height:400px"></div>
+<div class="ptitle" style="left:440px;width:760px;top:442px">SQLGlot Validation</div>
+<div class="box" style="left:466px;top:500px;width:200px;height:70px;box-shadow:4px 5px 0 #2f6fb5"><b>Parse to AST</b><br><span class="small">SQLGlot · DuckDB dialect</span></div>
+<div class="box" style="left:716px;top:494px;width:216px;height:50px"><span class="chk">✓</span><b>Single SELECT statement</b></div>
+<div class="box" style="left:954px;top:494px;width:216px;height:50px"><span class="chk">✓</span><b>Permitted catalog view</b></div>
+<div class="box" style="left:716px;top:562px;width:216px;height:50px"><span class="chk">✓</span><b>Approved columns</b></div>
+<div class="box" style="left:954px;top:562px;width:216px;height:50px"><span class="chk">✓</span><b>Approved operations</b></div>
+<div style="position:absolute;left:716px;top:660px;width:190px;height:44px;border-radius:22px;background:#2a9a8a;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px">Valid query</div>
+<div class="box" style="left:954px;top:652px;width:216px;height:96px;box-shadow:4px 5px 0 #d64545"><b style="color:#c62828">✕ Rejected</b><br><span class="small">DROP · DELETE · INSERT · UPDATE · ATTACH · COPY · multiple statements · unknown columns</span></div>
+
+<!-- RIGHT -->
+<svg style="position:absolute;left:1328px;top:470px" width="70" height="60"><path d="M35 4 L64 18 L35 32 L6 18Z" fill="#111"/><path d="M6 18v14l29 14 29-14V18" fill="#555"/><path d="M6 32 L35 46 L64 32" fill="none" stroke="#fff" stroke-width="1.5"/></svg>
+<div class="lbl" style="left:1288px;top:536px;width:150px;font-weight:700;font-size:15px">DuckDB</div>
+<div class="lbl small" style="left:1268px;top:558px;width:190px">executes only the re-validated SELECT → matching product records</div>
+<div class="box" style="left:1258px;top:660px;width:210px;height:80px;box-shadow:4px 5px 0 #c44a6a"><b>Not executed</b><br><span class="small">the user is told the request cannot be run</span></div>
+
+<svg class="wires" width="1500" height="900">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#111"/></marker></defs>
+<g stroke="#111" stroke-width="2.5" fill="none" marker-end="url(#a)">
+ <path d="M352 107 H402 V121 H458"/>
+ <path d="M560 310 V492"/>
+ <path d="M300 362 V494" stroke-dasharray="7 5"/>
+ <path d="M666 535 H692 V519 H708"/>
+ <path d="M692 535 V587 H708"/>
+ <path d="M824 612 V652"/>
+ <path d="M1062 612 V644"/>
+ <path d="M716 682 H350"/>
+ <path d="M202 570 V602"/><path d="M202 678 V710"/>
+ <path d="M342 751 H408 V548 H458"/>
+ <path d="M811 704 V800 H1225 V500 H1320"/>
+ <path d="M1170 700 H1250"/>
+</g>
+</svg>
+<div class="lbl small" style="left:570px;top:372px;font-style:italic;text-align:left">compiled query</div>
+<div class="lbl small" style="left:308px;top:378px;font-style:italic;text-align:left">original request</div>
+<div class="lbl small" style="left:480px;top:662px;font-style:italic;text-align:left">1st pass → guard</div>
+<div class="lbl small" style="left:450px;top:580px;font-style:italic;text-align:left">re-validate enforced query</div>
+<div class="lbl small" style="left:860px;top:782px;font-style:italic;text-align:left">2nd pass → execute</div>
+<div class="lbl small" style="left:834px;top:616px;font-style:italic">pass</div>
+<div class="lbl small" style="left:1080px;top:616px;font-style:italic">fail</div>
+<div class="cap" style="left:30px;bottom:8px">FIGURE 2. SQL query construction and validation in the proposed system.</div>
+</div></body></html>

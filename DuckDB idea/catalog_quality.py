@@ -16,6 +16,9 @@ def non_shirt_reason(title):
     one_piece=re.search(r'\b(?:body[ -]?suits?|leotards?|rompers?|jumpsuits?)\b',primary,re.I)
     if one_piece:
         return 'One-piece garment: '+one_piece.group().lower()
+    # Multi-piece costume outfits list a shirt among other garments.
+    if re.search(r'\b(?:costume|cosplay)\b',text,re.I) and re.search(r'\b(?:set|outfit|suit|pants|trousers)\b',text,re.I):
+        return 'Costume outfit set'
     # A description such as 'jacket style shirt' is not a jacket listing.
     text=re.sub(r'\b(?:jacket|coat)[ -]style\b',' ',text,flags=re.I)
     text=re.sub(r'\b(?:coat[ -]front|mid[ -]coat)\b',' ',text,flags=re.I)
@@ -47,7 +50,8 @@ def palette_dominance(raw):
                 return None,None
             if name in shares:return None,None
             shares[name]=float(share)
-        if sum(shares.values())>1.001:return None,None
+        # Saved shares are rounded; allow rounding error, never a real overlap.
+        if sum(shares.values())>1.01:return None,None
         highest=max(shares.values())
         leaders=[name for name,share in shares.items() if share==highest]
         if highest==0 or len(leaders)!=1:return None,None

@@ -1,3 +1,5 @@
+import os
+os.environ.setdefault('LLM_FIRST', '0')  # these tests cover the rules-first order; see test_llm_first.py
 from pathlib import Path
 import sys
 import tempfile
@@ -46,15 +48,14 @@ class SelectedFilterTests(unittest.TestCase):
             self.assertIn('M',options['sizes'])
 
     def test_selected_brand_is_enforced_even_when_llm_does_not_mention_it(self):
-        plan={'sql':'SELECT parent_asin FROM shirts WHERE price_inr_est < 2000','explanation':'Budget shirts','unsupported':[]}
-        with patch('app.SQLGenerator.generate',return_value=plan),TestClient(app) as client:
+        with patch('app.IntentGenerator.generate',side_effect=AssertionError('deterministic plan expected')),TestClient(app) as client:
             response=client.post('/api/search',json={'query':'shirts under 2000','filters':{'brands':['JMIERR']},'limit':50})
             self.assertEqual(response.status_code,200,response.text)
             self.assertGreater(response.json()['total_matches'],0)
             self.assertTrue(all(p['brand'].lower()=='jmierr' and p['price_inr_est']<2000 for p in response.json()['products']))
 
     def test_filter_only_search_does_not_need_llm_and_invalid_choices_are_rejected(self):
-        with patch('app.SQLGenerator.generate') as generate,TestClient(app) as client:
+        with patch('app.IntentGenerator.generate') as generate,TestClient(app) as client:
             response=client.post('/api/search',json={'filters':{'brands':['JMIERR'],'size':'M'}})
             self.assertEqual(response.status_code,200,response.text)
             self.assertGreater(response.json()['total_matches'],0)

@@ -24,3 +24,62 @@ ppt/backups/
 !data/reports/**
 
 
+
+# ── Secrets: every .env variant except the public template ──
+.env.*
+!.env.example
+
+# ── T-shirt catalog files (needed to run the app) ──
+!data/tshirts_catalog.parquet
+!data/tshirt_size_options.parquet
+!data/tshirt_product_details.parquet
+
+# ── Local working files (not published) ──
+.ppt_build/
+CODEX_PROMPT.md
+answered.csv
+answered.md
+not answered.csv
+not answered.md
+web/_eval_v3/
+docs/history/pre_tshirt_code/
+paper/template/
+docs/research_paper/
+
+# ── Evaluation: keep reports, summaries and case files; drop raw dumps ──
+evaluation/image_audit/
+evaluation/mirofish_e2e/**/*.jsonl
+evaluation/mirofish_v3/kaggle_ds*/
+evaluation/mirofish_v3/kaggle_out*/
+evaluation/mirofish_v3/kaggle_parts/
+evaluation/mirofish_v3/kds*/
+evaluation/mirofish_v3/raw_mirofish/
+evaluation/mirofish_v3/report_v3/
+evaluation/mirofish_v3/*.jsonl
+evaluation/mirofish_v3/full_kaggle/*.jsonl
+
+# ── Kaggle / vision pipelines: keep code and notes, drop model outputs ──
+scripts/tshirt_verification*/**
+scripts/tshirt_attributes/**
+scripts/tshirt_integration/**
+scripts/kaggle_upload/**
+!scripts/tshirt_verification*/**/
+!scripts/tshirt_attributes/**/
+!scripts/tshirt_integration/**/
+!scripts/kaggle_upload/**/
+!scripts/tshirt_verification*/**/*.py
+!scripts/tshirt_verification*/**/*.md
+!scripts/tshirt_verification*/**/*.ipynb
+!scripts/tshirt_verification*/**/requirements-kaggle.txt
+!scripts/tshirt_attributes/**/*.py
+!scripts/tshirt_attributes/**/*.ipynb
+!scripts/tshirt_integration/*.py
+!scripts/kaggle_upload/**/*.ipynb
+!scripts/kaggle_upload/**/kernel-metadata.json
+evaluation/mirofish_e2e/*
+!evaluation/mirofish_e2e/FINAL_REPORT.md
+!evaluation/mirofish_e2e/INDEPENDENT_RESULTS_REVIEW.md
+evaluation/mirofish_v3/cases_day1.json
+# Unpublished paper draft stays local
+paper/*_draft.pdf
+paper/*.tex

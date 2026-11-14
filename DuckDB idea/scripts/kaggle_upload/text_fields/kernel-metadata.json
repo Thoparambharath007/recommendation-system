@@ -1,0 +1,15 @@
+{
+  "id": "thoparampandu/tshirt-text-fields",
+  "title": "tshirt text fields",
+  "code_file": "Extract_Tshirt_Text_Fields.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": ["thoparampandu/tshirt-catalog-final-clean", "thoparampandu/tshirt-strict-second-pass-full", "thoparampandu/tshirt-catalog-finalize"],
+  "model_sources": []
+}

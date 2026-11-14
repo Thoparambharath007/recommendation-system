@@ -1,0 +1,1453 @@
+[
+  {
+    "id": "mf-int-aarav-1",
+    "query": "navy blue cotton shirt with spread collar",
+    "constraints": {
+      "color": "navy",
+      "dominant_color": "navy",
+      "fabric": "cotton"
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Aarav",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 4,
+      "shopper": "Aarav",
+      "profile_name": "Aarav",
+      "shopper_check": {
+        "color": "navy",
+        "dominant_color": "navy",
+        "fabric": "cotton",
+        "sleeve": "full",
+        "pattern": "plain",
+        "max_price": 800.0
+      },
+      "shopper_sort": null
+    },
+    "notes": [
+      "soft_preference:spread collar",
+      "dropped_unstated_checks:max_price,pattern,sleeve"
+    ]
+  },
+  {
+    "id": "mf-int-aarav-2",
+    "query": "light blue striped business shirt size 15",
+    "constraints": {
+      "color": "light blue",
+      "pattern": [
+        "horizontal_stripes",
+        "vertical_stripes",
+        "diagonal_stripes"
+      ],
+      "size": "15"
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Aarav",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 4,
+      "shopper": "Aarav",
+      "profile_name": "Aarav",
+      "shopper_check": {
+        "color": "light blue",
+        "dominant_color": "light blue",
+        "fabric": "cotton",
+        "pattern": [
+          "horizontal_stripes",
+          "vertical_stripes",
+          "diagonal_stripes"
+        ],
+        "sleeve": "full",
+        "pocket": "no"
+      },
+      "shopper_sort": null
+    },
+    "notes": [
+      "unsupported_numeric_size:15 (catalog has letter sizes only)",
+      "soft_preference:business",
+      "dropped_unstated_checks:dominant_color,fabric,pocket,sleeve"
+    ]
+  },
+  {
+    "id": "mf-int-aarav-3",
+    "query": "white oxford cloth button down under 700 rupees",
+    "constraints": {
+      "color": "white",
+      "dominant_color": "white",
+      "fabric": "oxford",
+      "max_price": 700.0
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Aarav",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 4,
+      "shopper": "Aarav",
+      "profile_name": "Aarav",
+      "shopper_check": {
+        "color": "white",
+        "dominant_color": "white",
+        "fabric": "oxford cloth",
+        "sleeve": "full",
+        "pocket": "no",
+        "max_price": 700.0
+      },
+      "shopper_sort": null
+    },
+    "notes": [
+      "soft_preference:button down",
+      "dropped_unstated_checks:pocket,sleeve"
+    ]
+  },
+  {
+    "id": "mf-int-meera-1",
+    "query": "pure white formal shirt size L under 2000 rupees",
+    "constraints": {
+      "color": "white",
+      "dominant_color": "white",
+      "size": "L",
+      "max_price": 2000.0
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Meera",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 6,
+      "shopper": "Meera",
+      "profile_name": "Meera",
+      "shopper_check": {
+        "color": "white",
+        "dominant_color": "white",
+        "size": "L",
+        "max_price": 2000.0
+      },
+      "shopper_sort": null
+    },
+    "notes": [
+      "soft_preference:formal"
+    ]
+  },
+  {
+    "id": "mf-int-meera-2",
+    "query": "classic cotton pure white shirt size L under 2000 rupees",
+    "constraints": {
+      "color": "white",
+      "dominant_color": "white",
+      "size": "L",
+      "fabric": "cotton",
+      "max_price": 2000.0
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Meera",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 6,
+      "shopper": "Meera",
+      "profile_name": "Meera",
+      "shopper_check": {
+        "color": "white",
+        "dominant_color": "white",
+        "fabric": "cotton",
+        "size": "L",
+        "max_price": 2000.0
+      },
+      "shopper_sort": null
+    },
+    "notes": []
+  },
+  {
+    "id": "mf-int-meera-3",
+    "query": "versatile plain white shirt size L under 2000 rupees",
+    "constraints": {
+      "color": "white",
+      "pattern": "plain",
+      "size": "L",
+      "max_price": 2000.0
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Meera",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 6,
+      "shopper": "Meera",
+      "profile_name": "Meera",
+      "shopper_check": {
+        "color": "white",
+        "dominant_color": "white",
+        "pattern": "plain",
+        "size": "L",
+        "max_price": 2000.0
+      },
+      "shopper_sort": null
+    },
+    "notes": [
+      "soft_preference:versatile",
+      "dropped_unstated_checks:dominant_color"
+    ]
+  },
+  {
+    "id": "mf-int-rohan-1",
+    "query": "blue casual shirt size XL under 800 rupees",
+    "constraints": {
+      "color": "blue",
+      "dominant_color": "blue",
+      "size": "XL",
+      "max_price": 800.0
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Rohan",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 12,
+      "shopper": "Rohan",
+      "profile_name": "Rohan",
+      "shopper_check": {
+        "color": "blue",
+        "dominant_color": "blue",
+        "size": "XL",
+        "max_price": 800.0
+      },
+      "shopper_sort": null
+    },
+    "notes": [
+      "soft_preference:casual"
+    ]
+  },
+  {
+    "id": "mf-int-rohan-2",
+    "query": "blue checked shirt size XL under 800 rupees",
+    "constraints": {
+      "color": "blue",
+      "pattern": "checked_plaid",
+      "size": "XL",
+      "max_price": 800.0
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Rohan",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 12,
+      "shopper": "Rohan",
+      "profile_name": "Rohan",
+      "shopper_check": {
+        "color": "blue",
+        "dominant_color": "blue",
+        "size": "XL",
+        "pattern": "checked_plaid",
+        "max_price": 800.0
+      },
+      "shopper_sort": null
+    },
+    "notes": [
+      "dropped_unstated_checks:dominant_color"
+    ]
+  },
+  {
+    "id": "mf-int-rohan-3",
+    "query": "blue half sleeve shirt size XL under 800 rupees",
+    "constraints": {
+      "color": "blue",
+      "dominant_color": "blue",
+      "size": "XL",
+      "sleeve": "half",
+      "max_price": 800.0
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Rohan",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 12,
+      "shopper": "Rohan",
+      "profile_name": "Rohan",
+      "shopper_check": {
+        "color": "blue",
+        "dominant_color": "blue",
+        "size": "XL",
+        "sleeve": "half",
+        "max_price": 800.0
+      },
+      "shopper_sort": null
+    },
+    "notes": []
+  },
+  {
+    "id": "mf-int-sneha-1",
+    "query": "maroon party shirt full sleeve under 1500 rupees",
+    "constraints": {
+      "color": "maroon",
+      "dominant_color": "maroon",
+      "sleeve": "full",
+      "max_price": 1500.0
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Sneha",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 11,
+      "shopper": "Sneha",
+      "profile_name": "Sneha",
+      "shopper_check": {
+        "color": "maroon",
+        "dominant_color": "maroon",
+        "sleeve": "full",
+        "max_price": 1500.0
+      },
+      "shopper_sort": null
+    },
+    "notes": [
+      "soft_preference:party"
+    ]
+  },
+  {
+    "id": "mf-int-sneha-2",
+    "query": "stylish maroon shirt for party wear under 1500 rupees",
+    "constraints": {
+      "color": "maroon",
+      "dominant_color": "maroon",
+      "max_price": 1500.0
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Sneha",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 11,
+      "shopper": "Sneha",
+      "profile_name": "Sneha",
+      "shopper_check": {
+        "color": "maroon",
+        "dominant_color": "maroon",
+        "max_price": 1500.0
+      },
+      "shopper_sort": null
+    },
+    "notes": [
+      "soft_preference:party",
+      "soft_preference:stylish"
+    ]
+  },
+  {
+    "id": "mf-int-sneha-3",
+    "query": "affordable maroon long sleeve party shirt",
+    "constraints": {
+      "color": "maroon",
+      "dominant_color": "maroon",
+      "sleeve": "full"
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Sneha",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 11,
+      "shopper": "Sneha",
+      "profile_name": "Sneha",
+      "shopper_check": {
+        "color": "maroon",
+        "dominant_color": "maroon",
+        "sleeve": "full",
+        "max_price": 1500.0
+      },
+      "shopper_sort": null
+    },
+    "notes": [
+      "soft_preference:party",
+      "soft_preference:affordable",
+      "dropped_unstated_checks:max_price"
+    ]
+  },
+  {
+    "id": "mf-int-kabir-1",
+    "query": "striped dress shirt light blue color under 800 rupees",
+    "constraints": {
+      "color": "light blue",
+      "pattern": [
+        "horizontal_stripes",
+        "vertical_stripes",
+        "diagonal_stripes"
+      ],
+      "max_price": 800.0
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Kabir",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 7,
+      "shopper": "Kabir",
+      "profile_name": "Kabir",
+      "shopper_check": {
+        "color": "light blue",
+        "dominant_color": "light blue",
+        "pattern": [
+          "horizontal_stripes",
+          "vertical_stripes",
+          "diagonal_stripes"
+        ],
+        "max_price": 800.0
+      },
+      "shopper_sort": null
+    },
+    "notes": [
+      "dropped_unstated_checks:dominant_color"
+    ]
+  },
+  {
+    "id": "mf-int-kabir-2",
+    "query": "formal business shirt dark blue solid fabric under 1000 rupees",
+    "constraints": {
+      "color": "navy",
+      "pattern": "plain",
+      "max_price": 1000.0
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Kabir",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 7,
+      "shopper": "Kabir",
+      "profile_name": "Kabir",
+      "shopper_check": {
+        "color": "dark blue",
+        "dominant_color": "dark blue",
+        "fabric": "formal",
+        "max_price": 1000.0
+      },
+      "shopper_sort": null
+    },
+    "notes": [
+      "soft_preference:formal",
+      "soft_preference:business",
+      "dropped_unstated_checks:dominant_color,fabric"
+    ]
+  },
+  {
+    "id": "mf-int-kabir-3",
+    "query": "business shirt long sleeve solid color under 900 rupees",
+    "constraints": {
+      "pattern": "plain",
+      "sleeve": "full",
+      "max_price": 900.0
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Kabir",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 7,
+      "shopper": "Kabir",
+      "profile_name": "Kabir",
+      "shopper_check": {
+        "sleeve": "full",
+        "fabric": "solid",
+        "max_price": 900.0
+      },
+      "shopper_sort": null
+    },
+    "notes": [
+      "soft_preference:business",
+      "dropped_unstated_checks:fabric"
+    ]
+  },
+  {
+    "id": "mf-int-ananya-1",
+    "query": "white cotton shirt size M under 1000 rupees",
+    "constraints": {
+      "color": "white",
+      "dominant_color": "white",
+      "size": "M",
+      "fabric": "cotton",
+      "max_price": 1000.0
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Ananya",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 0,
+      "shopper": "Ananya",
+      "profile_name": "Ananya",
+      "shopper_check": {
+        "color": "white",
+        "dominant_color": "white",
+        "fabric": "cotton",
+        "size": "M",
+        "max_price": 1000.0
+      },
+      "shopper_sort": null
+    },
+    "notes": []
+  },
+  {
+    "id": "mf-int-ananya-2",
+    "query": "comfortable cotton shirt size M with good reviews",
+    "constraints": {
+      "size": "M",
+      "fabric": "cotton"
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Ananya",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 0,
+      "shopper": "Ananya",
+      "profile_name": "Ananya",
+      "shopper_check": {
+        "color": "white",
+        "dominant_color": "white",
+        "fabric": "cotton",
+        "size": "M",
+        "min_rating": 4.0
+      },
+      "shopper_sort": null
+    },
+    "notes": [
+      "soft_preference:good reviews (not enforced)",
+      "soft_preference:comfortable",
+      "dropped_unstated_checks:color,dominant_color,min_rating"
+    ]
+  },
+  {
+    "id": "mf-int-ananya-3",
+    "query": "versatile white cotton shirt size M suitable for daily wear",
+    "constraints": {
+      "color": "white",
+      "dominant_color": "white",
+      "size": "M",
+      "fabric": "cotton"
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Ananya",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 0,
+      "shopper": "Ananya",
+      "profile_name": "Ananya",
+      "shopper_check": {
+        "color": "white",
+        "dominant_color": "white",
+        "fabric": "cotton",
+        "size": "M"
+      },
+      "shopper_sort": "lowest_price"
+    },
+    "notes": [
+      "soft_preference:versatile",
+      "soft_preference:daily wear"
+    ]
+  },
+  {
+    "id": "mf-int-vikram-1",
+    "query": "green half sleeve casual shirt under 500 rupees",
+    "constraints": {
+      "color": "green",
+      "dominant_color": "green",
+      "sleeve": "half",
+      "max_price": 500.0
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Vikram",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 10,
+      "shopper": "Vikram",
+      "profile_name": "Vikram",
+      "shopper_check": {
+        "color": "green",
+        "dominant_color": "green",
+        "sleeve": "half",
+        "max_price": 500.0
+      },
+      "shopper_sort": null
+    },
+    "notes": [
+      "soft_preference:casual"
+    ]
+  },
+  {
+    "id": "mf-int-vikram-2",
+    "query": "cotton checked casual shirt for office wear under 800 rupees",
+    "constraints": {
+      "pattern": "checked_plaid",
+      "fabric": "cotton",
+      "max_price": 800.0
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Vikram",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 10,
+      "shopper": "Vikram",
+      "profile_name": "Vikram",
+      "shopper_check": {
+        "fabric": "cotton",
+        "pattern": "checked_plaid",
+        "max_price": 800.0
+      },
+      "shopper_sort": null
+    },
+    "notes": [
+      "soft_preference:office",
+      "soft_preference:casual"
+    ]
+  },
+  {
+    "id": "mf-int-vikram-3",
+    "query": "comfortable casual shirt with two pockets under 1000 rupees",
+    "constraints": {
+      "pocket": "double",
+      "max_price": 1000.0
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Vikram",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 10,
+      "shopper": "Vikram",
+      "profile_name": "Vikram",
+      "shopper_check": {
+        "pocket": "double",
+        "max_price": 1000.0
+      },
+      "shopper_sort": null
+    },
+    "notes": [
+      "soft_preference:casual",
+      "soft_preference:comfortable"
+    ]
+  },
+  {
+    "id": "mf-int-priya-1",
+    "query": "pink sleeveless office shirt size S no pocket",
+    "constraints": {
+      "color": "pink",
+      "dominant_color": "pink",
+      "size": "S",
+      "pocket": "no"
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Priya",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 2,
+      "shopper": "Priya",
+      "profile_name": "Priya",
+      "shopper_check": {
+        "color": "pink",
+        "dominant_color": "pink",
+        "size": "S",
+        "pocket": "no"
+      },
+      "shopper_sort": null
+    },
+    "notes": [
+      "unsupported_attribute:sleeveless (catalog records full/half only)",
+      "soft_preference:office"
+    ]
+  },
+  {
+    "id": "mf-int-priya-2",
+    "query": "pink office shirt size S full sleeve no pocket under 1800 rupees",
+    "constraints": {
+      "color": "pink",
+      "dominant_color": "pink",
+      "size": "S",
+      "sleeve": "full",
+      "pocket": "no",
+      "max_price": 1800.0
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Priya",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 2,
+      "shopper": "Priya",
+      "profile_name": "Priya",
+      "shopper_check": {
+        "color": "pink",
+        "dominant_color": "pink",
+        "size": "S",
+        "sleeve": "full",
+        "pocket": "no",
+        "max_price": 1800.0
+      },
+      "shopper_sort": null
+    },
+    "notes": [
+      "soft_preference:office"
+    ]
+  },
+  {
+    "id": "mf-int-priya-3",
+    "query": "pink formal shirt size S no pocket",
+    "constraints": {
+      "color": "pink",
+      "dominant_color": "pink",
+      "size": "S",
+      "pocket": "no"
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Priya",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 2,
+      "shopper": "Priya",
+      "profile_name": "Priya",
+      "shopper_check": {
+        "color": "pink",
+        "dominant_color": "pink",
+        "size": "S",
+        "pocket": "no"
+      },
+      "shopper_sort": null
+    },
+    "notes": [
+      "soft_preference:formal"
+    ]
+  },
+  {
+    "id": "mf-int-arjun-1",
+    "query": "formal white shirt size M under 1500 rupees",
+    "constraints": {
+      "color": "white",
+      "dominant_color": "white",
+      "size": "M",
+      "max_price": 1500.0
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Arjun",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 1,
+      "shopper": "Arjun",
+      "profile_name": "Arjun",
+      "shopper_check": {
+        "color": "white",
+        "dominant_color": "white",
+        "size": "M",
+        "max_price": 1500.0
+      },
+      "shopper_sort": null
+    },
+    "notes": [
+      "soft_preference:formal"
+    ]
+  },
+  {
+    "id": "mf-int-arjun-2",
+    "query": "casual blue striped shirt size L under 1200 rupees",
+    "constraints": {
+      "color": "blue",
+      "pattern": [
+        "horizontal_stripes",
+        "vertical_stripes",
+        "diagonal_stripes"
+      ],
+      "size": "L",
+      "max_price": 1200.0
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Arjun",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 1,
+      "shopper": "Arjun",
+      "profile_name": "Arjun",
+      "shopper_check": {
+        "color": "blue",
+        "dominant_color": "blue",
+        "pattern": [
+          "horizontal_stripes",
+          "vertical_stripes",
+          "diagonal_stripes"
+        ],
+        "size": "L",
+        "max_price": 1200.0
+      },
+      "shopper_sort": null
+    },
+    "notes": [
+      "soft_preference:casual",
+      "dropped_unstated_checks:dominant_color"
+    ]
+  },
+  {
+    "id": "mf-int-arjun-3",
+    "query": "black half-sleeve cotton shirt size M under 800 rupees",
+    "constraints": {
+      "color": "black",
+      "dominant_color": "black",
+      "size": "M",
+      "sleeve": "half",
+      "fabric": "cotton",
+      "max_price": 800.0
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Arjun",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 1,
+      "shopper": "Arjun",
+      "profile_name": "Arjun",
+      "shopper_check": {
+        "color": "black",
+        "dominant_color": "black",
+        "fabric": "cotton",
+        "sleeve": "half",
+        "size": "M",
+        "max_price": 800.0
+      },
+      "shopper_sort": null
+    },
+    "notes": []
+  },
+  {
+    "id": "mf-int-nisha-1",
+    "query": "floral half-sleeve shirt size M under 2200 rupees",
+    "constraints": {
+      "pattern": "floral",
+      "size": "M",
+      "sleeve": "half",
+      "max_price": 2200.0
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Nisha",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 9,
+      "shopper": "Nisha",
+      "profile_name": "Nisha",
+      "shopper_check": {
+        "pattern": "floral",
+        "sleeve": "half",
+        "size": "M",
+        "max_price": 2200.0
+      },
+      "shopper_sort": null
+    },
+    "notes": []
+  },
+  {
+    "id": "mf-int-nisha-2",
+    "query": "checked cotton shirt size M under 2200 rupees",
+    "constraints": {
+      "pattern": "checked_plaid",
+      "size": "M",
+      "fabric": "cotton",
+      "max_price": 2200.0
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Nisha",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 9,
+      "shopper": "Nisha",
+      "profile_name": "Nisha",
+      "shopper_check": {
+        "pattern": "checked_plaid",
+        "fabric": "cotton",
+        "size": "M",
+        "max_price": 2200.0
+      },
+      "shopper_sort": null
+    },
+    "notes": []
+  },
+  {
+    "id": "mf-int-nisha-3",
+    "query": "striped half-sleeve shirt size M under 2200 rupees",
+    "constraints": {
+      "pattern": [
+        "horizontal_stripes",
+        "vertical_stripes",
+        "diagonal_stripes"
+      ],
+      "size": "M",
+      "sleeve": "half",
+      "max_price": 2200.0
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Nisha",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 9,
+      "shopper": "Nisha",
+      "profile_name": "Nisha",
+      "shopper_check": {
+        "pattern": [
+          "horizontal_stripes",
+          "vertical_stripes",
+          "diagonal_stripes"
+        ],
+        "sleeve": "half",
+        "size": "M",
+        "max_price": 2200.0
+      },
+      "shopper_sort": null
+    },
+    "notes": []
+  },
+  {
+    "id": "mf-int-dev-1",
+    "query": "navy blue full sleeve office shirt under 1300 rupees",
+    "constraints": {
+      "color": "navy",
+      "dominant_color": "navy",
+      "sleeve": "full",
+      "max_price": 1300.0
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Dev",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 3,
+      "shopper": "Dev",
+      "profile_name": "Dev",
+      "shopper_check": {
+        "color": "navy blue",
+        "dominant_color": "navy blue",
+        "size": "L",
+        "max_price": 1300.0
+      },
+      "shopper_sort": null
+    },
+    "notes": [
+      "soft_preference:office",
+      "dropped_unstated_checks:size"
+    ]
+  },
+  {
+    "id": "mf-int-dev-2",
+    "query": "simple formal navy shirt size L within budget",
+    "constraints": {
+      "color": "navy",
+      "dominant_color": "navy",
+      "size": "L"
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Dev",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 3,
+      "shopper": "Dev",
+      "profile_name": "Dev",
+      "shopper_check": {
+        "color": "navy blue",
+        "dominant_color": "navy blue",
+        "size": "L",
+        "max_price": 1300.0,
+        "pattern": "plain"
+      },
+      "shopper_sort": null
+    },
+    "notes": [
+      "soft_preference:formal",
+      "soft_preference:simple",
+      "soft_preference:within budget",
+      "dropped_unstated_checks:max_price,pattern"
+    ]
+  },
+  {
+    "id": "mf-int-dev-3",
+    "query": "professional navy blue long sleeve shirt size L good quality",
+    "constraints": {
+      "color": "navy",
+      "dominant_color": "navy",
+      "size": "L",
+      "sleeve": "full"
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Dev",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 3,
+      "shopper": "Dev",
+      "profile_name": "Dev",
+      "shopper_check": {
+        "color": "navy blue",
+        "dominant_color": "navy blue",
+        "size": "L",
+        "max_price": 1300.0,
+        "sleeve": "full"
+      },
+      "shopper_sort": null
+    },
+    "notes": [
+      "soft_preference:professional",
+      "soft_preference:good quality",
+      "dropped_unstated_checks:max_price"
+    ]
+  },
+  {
+    "id": "mf-int-tara-1",
+    "query": "checked plaid shirt size S under 1600 rupees",
+    "constraints": {
+      "pattern": "checked_plaid",
+      "size": "S",
+      "max_price": 1600.0
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Tara",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 13,
+      "shopper": "Tara",
+      "profile_name": "Tara",
+      "shopper_check": {
+        "pattern": "checked_plaid",
+        "size": "S",
+        "max_price": 1600.0
+      },
+      "shopper_sort": null
+    },
+    "notes": []
+  },
+  {
+    "id": "mf-int-tara-2",
+    "query": "casual checked shirt size S under 1600 rupees",
+    "constraints": {
+      "pattern": "checked_plaid",
+      "size": "S",
+      "max_price": 1600.0
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Tara",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 13,
+      "shopper": "Tara",
+      "profile_name": "Tara",
+      "shopper_check": {
+        "pattern": "checked_plaid",
+        "size": "S",
+        "max_price": 1600.0
+      },
+      "shopper_sort": null
+    },
+    "notes": [
+      "soft_preference:casual"
+    ]
+  },
+  {
+    "id": "mf-int-tara-3",
+    "query": "one pocket checked shirt size S under 1600 rupees",
+    "constraints": {
+      "pattern": "checked_plaid",
+      "size": "S",
+      "pocket": "single",
+      "max_price": 1600.0
+    },
+    "expect": "search",
+    "category": "mirofish_interview",
+    "sort": null,
+    "shopper": "Tara",
+    "provenance": {
+      "source": "mirofish_interview",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "agent_id": 13,
+      "shopper": "Tara",
+      "profile_name": "Tara",
+      "shopper_check": {
+        "pattern": "checked_plaid",
+        "size": "S",
+        "pocket": "single",
+        "max_price": 1600.0
+      },
+      "shopper_sort": null
+    },
+    "notes": []
+  },
+  {
+    "id": "mf-post-01",
+    "query": "I'm looking for a cotton shirt, mainly blue, size M, with a budget under 1500 rupees.",
+    "constraints": {
+      "color": "blue",
+      "dominant_color": "blue",
+      "fabric": "cotton",
+      "size": "M",
+      "max_price": 1500
+    },
+    "expect": "search",
+    "category": "mirofish_initial_post",
+    "sort": null,
+    "shopper": "MiroFish initial event",
+    "provenance": {
+      "source": "mirofish_initial_post",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "post_index": 0,
+      "original_zh": "我正在寻找一件棉质衬衫，主要颜色是蓝色，尺码是 M，预算在 1500 元人民币以下。",
+      "translation_note": "Translated to English; 元 amounts normalized to INR because the scenario and catalog use INR."
+    },
+    "notes": [
+      "translated_from_zh",
+      "currency_normalized_yuan_to_inr"
+    ]
+  },
+  {
+    "id": "mf-post-02",
+    "query": "I need a grey casual shirt, size XL, budget within 900 rupees.",
+    "constraints": {
+      "color": "grey",
+      "dominant_color": "grey",
+      "size": "XL",
+      "max_price": 900
+    },
+    "expect": "search",
+    "category": "mirofish_initial_post",
+    "sort": null,
+    "shopper": "MiroFish initial event",
+    "provenance": {
+      "source": "mirofish_initial_post",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "post_index": 1,
+      "original_zh": "我需要一件灰色的休闲衬衫，XL 码，最好是棉质的。我预算在 900 元以内。",
+      "translation_note": "Translated to English; 元 amounts normalized to INR because the scenario and catalog use INR."
+    },
+    "notes": [
+      "translated_from_zh",
+      "currency_normalized_yuan_to_inr",
+      "soft_preference:cotton (preferably, not enforced)"
+    ]
+  },
+  {
+    "id": "mf-post-03",
+    "query": "I need a pink formal shirt, size S, with no pockets, budget up to 1800 rupees.",
+    "constraints": {
+      "color": "pink",
+      "dominant_color": "pink",
+      "size": "S",
+      "pocket": "no",
+      "max_price": 1800
+    },
+    "expect": "search",
+    "category": "mirofish_initial_post",
+    "sort": null,
+    "shopper": "MiroFish initial event",
+    "provenance": {
+      "source": "mirofish_initial_post",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "post_index": 2,
+      "original_zh": "我需要一件粉色的正装衬衫，尺码 S，没有口袋。预算最高可达 1800 元。",
+      "translation_note": "Translated to English; 元 amounts normalized to INR because the scenario and catalog use INR."
+    },
+    "notes": [
+      "translated_from_zh",
+      "currency_normalized_yuan_to_inr"
+    ]
+  },
+  {
+    "id": "mf-post-04",
+    "query": "I'm buying a gift: a dark blue full-sleeve formal shirt, size L.",
+    "constraints": {
+      "color": [
+        "navy",
+        "blue"
+      ],
+      "dominant_color": [
+        "navy",
+        "blue"
+      ],
+      "sleeve": "full",
+      "size": "L"
+    },
+    "expect": "search",
+    "category": "mirofish_initial_post",
+    "sort": null,
+    "shopper": "MiroFish initial event",
+    "provenance": {
+      "source": "mirofish_initial_post",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "post_index": 3,
+      "original_zh": "我需要一件深蓝色的全袖正装衬衫，尺码 L。面料最好是棉质的。",
+      "translation_note": "Translated to English; 元 amounts normalized to INR because the scenario and catalog use INR."
+    },
+    "notes": [
+      "translated_from_zh",
+      "currency_normalized_yuan_to_inr",
+      "soft_preference:cotton (preferably, not enforced)"
+    ]
+  },
+  {
+    "id": "mf-post-05",
+    "query": "I like a versatile pure black formal shirt, cotton, size M, budget no more than 1200 rupees.",
+    "constraints": {
+      "color": "black",
+      "dominant_color": "black",
+      "fabric": "cotton",
+      "size": "M",
+      "max_price": 1200
+    },
+    "expect": "search",
+    "category": "mirofish_initial_post",
+    "sort": null,
+    "shopper": "MiroFish initial event",
+    "provenance": {
+      "source": "mirofish_initial_post",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "post_index": 4,
+      "original_zh": "我喜欢百搭的纯黑色正装衬衫，棉质面料，尺码 M。预算不超过 1200 元。",
+      "translation_note": "Translated to English; 元 amounts normalized to INR because the scenario and catalog use INR."
+    },
+    "notes": [
+      "translated_from_zh",
+      "currency_normalized_yuan_to_inr"
+    ]
+  },
+  {
+    "id": "mf-post-06",
+    "query": "I need a pure white formal shirt, size L, for the office. Keep the design simple with no decorations.",
+    "constraints": {
+      "color": "white",
+      "dominant_color": "white",
+      "size": "L"
+    },
+    "expect": "search",
+    "category": "mirofish_initial_post",
+    "sort": null,
+    "shopper": "MiroFish initial event",
+    "provenance": {
+      "source": "mirofish_initial_post",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "post_index": 5,
+      "original_zh": "我需要一件洁白的正装衬衫，尺码 L，用于办公场合。设计要简洁，没有任何装饰。",
+      "translation_note": "Translated to English; 元 amounts normalized to INR because the scenario and catalog use INR."
+    },
+    "notes": [
+      "translated_from_zh",
+      "currency_normalized_yuan_to_inr",
+      "soft_preference:no decorations (not enforced)"
+    ]
+  },
+  {
+    "id": "mf-post-07",
+    "query": "I like a light blue striped formal shirt, size M, budget around 2500 rupees.",
+    "constraints": {
+      "color": "light blue",
+      "pattern": [
+        "horizontal_stripes",
+        "vertical_stripes",
+        "diagonal_stripes"
+      ],
+      "size": "M",
+      "max_price": 2500
+    },
+    "expect": "search",
+    "category": "mirofish_initial_post",
+    "sort": null,
+    "shopper": "MiroFish initial event",
+    "provenance": {
+      "source": "mirofish_initial_post",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "post_index": 6,
+      "original_zh": "我喜欢浅蓝色的条纹正装衬衫，尺码 M，正式风格。预算在 2500 元左右。",
+      "translation_note": "Translated to English; 元 amounts normalized to INR because the scenario and catalog use INR."
+    },
+    "notes": [
+      "translated_from_zh",
+      "currency_normalized_yuan_to_inr",
+      "approximate_budget"
+    ]
+  },
+  {
+    "id": "mf-post-08",
+    "query": "I'm looking for a floral half-sleeve shirt, size M, for a weekend brunch, budget within 2200 rupees.",
+    "constraints": {
+      "pattern": "floral",
+      "sleeve": "half",
+      "size": "M",
+      "max_price": 2200
+    },
+    "expect": "search",
+    "category": "mirofish_initial_post",
+    "sort": null,
+    "shopper": "MiroFish initial event",
+    "provenance": {
+      "source": "mirofish_initial_post",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "post_index": 7,
+      "original_zh": "我正在寻找一件带有花卉图案的半袖衬衫，尺码 M，适合周末早午餐。预算在 2200 元以内。",
+      "translation_note": "Translated to English; 元 amounts normalized to INR because the scenario and catalog use INR."
+    },
+    "notes": [
+      "translated_from_zh",
+      "currency_normalized_yuan_to_inr"
+    ]
+  },
+  {
+    "id": "mf-post-09",
+    "query": "I need a maroon long-sleeve shirt, size S, for a party.",
+    "constraints": {
+      "color": "maroon",
+      "dominant_color": "maroon",
+      "sleeve": "full",
+      "size": "S"
+    },
+    "expect": "search",
+    "category": "mirofish_initial_post",
+    "sort": null,
+    "shopper": "MiroFish initial event",
+    "provenance": {
+      "source": "mirofish_initial_post",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "post_index": 8,
+      "original_zh": "我需要一件深红色的长袖衬衫，尺码 S，用于参加聚会。面料和舒适度是首要考虑因素。",
+      "translation_note": "Translated to English; 元 amounts normalized to INR because the scenario and catalog use INR."
+    },
+    "notes": [
+      "translated_from_zh",
+      "currency_normalized_yuan_to_inr",
+      "soft_preference:fabric and comfort (not enforced)"
+    ]
+  },
+  {
+    "id": "mf-post-10",
+    "query": "I'm a budget buyer looking for the cheapest blue shirt, size XL, for casual wear, budget within 800 rupees.",
+    "constraints": {
+      "color": "blue",
+      "dominant_color": "blue",
+      "size": "XL",
+      "max_price": 800
+    },
+    "expect": "search",
+    "category": "mirofish_initial_post",
+    "sort": "lowest_price",
+    "shopper": "MiroFish initial event",
+    "provenance": {
+      "source": "mirofish_initial_post",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "post_index": 9,
+      "original_zh": "我是预算有限的买家，我需要寻找最便宜的蓝色衬衫，尺码 XL，用于休闲场合。预算在 800 元以内。",
+      "translation_note": "Translated to English; 元 amounts normalized to INR because the scenario and catalog use INR."
+    },
+    "notes": [
+      "translated_from_zh",
+      "currency_normalized_yuan_to_inr",
+      "soft_preference:casual (not enforced)"
+    ]
+  },
+  {
+    "id": "mf-post-11",
+    "query": "I need a checked shirt, size S, with a single pocket, for casual wear, budget within 1600 rupees.",
+    "constraints": {
+      "pattern": "checked_plaid",
+      "size": "S",
+      "pocket": "single",
+      "max_price": 1600
+    },
+    "expect": "search",
+    "category": "mirofish_initial_post",
+    "sort": null,
+    "shopper": "MiroFish initial event",
+    "provenance": {
+      "source": "mirofish_initial_post",
+      "simulation_id": "sim_6a77a8cf8e56",
+      "post_index": 10,
+      "original_zh": "我需要一件格子花纹衬衫，尺码 S，单口袋，用于休闲场合。预算在 1600 元以内。",
+      "translation_note": "Translated to English; 元 amounts normalized to INR because the scenario and catalog use INR."
+    },
+    "notes": [
+      "translated_from_zh",
+      "currency_normalized_yuan_to_inr"
+    ]
+  }
+]

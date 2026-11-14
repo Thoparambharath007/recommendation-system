@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SmartShirts · Find your next shirt</title>
+<title>SmartShirts · Find your next shirt or T-shirt</title>
 <link rel="stylesheet" href="/assets/product_details.css">
 <link rel="stylesheet" href="/assets/catalog_filters.css">
 <style>
@@ -13,12 +13,13 @@
 <body>
 <header><nav><div class="brand">Smart<span>Shirts</span></div><span class="pill" id="catalog-count">Loading catalog…</span></nav></header>
 <main>
-<section class="hero"><div class="eyebrow">Made for your everyday</div><h1>Your next shirt,<br>just a search away.</h1><p>Find your color, your fit, your style.</p></section>
-<form id="search"><input id="query" type="text" maxlength="1000" aria-label="Describe a shirt" placeholder="Try “comfortable white shirt for office”"><button id="submit" type="submit">Search →</button></form>
-<div class="examples" id="examples"><button type="button">Comfortable black shirt for office</button><button type="button">White shirt for office work</button><button type="button">Blue and white striped shirts</button><button type="button">Cotton shirts under ₹2,000</button></div>
+<section class="hero"><div class="eyebrow">Made for your everyday</div><h1>Your next shirt or tee,<br>just a search away.</h1><p>Shirts and T-shirts · find your color, your fit, your style.</p></section>
+<form id="search"><input id="query" type="text" maxlength="1000" aria-label="Describe a shirt or T-shirt" placeholder="Try “comfortable white shirt for office” or “plain black V-neck T-shirt”"><button id="submit" type="submit">Search →</button></form>
+<div class="examples" id="examples"><button type="button">Comfortable black shirt for office</button><button type="button">White shirt for office work</button><button type="button">Blue and white striped shirts</button><button type="button">Plain black T-shirt size M</button><button type="button">Graphic tee under ₹1,000</button><button type="button">Grey V-neck T-shirt</button></div>
 <section class="filter-panel" aria-label="Optional product filters">
  <div class="filter-top"><strong>Refine your search</strong><button type="button" id="filter-clear" class="filter-clear">Clear all</button></div>
  <div class="filter-grid">
+  <label class="filter-field">Shirt or T-shirt<select id="filter-category" disabled><option value="">Shirts &amp; T-shirts</option></select></label>
   <div class="filter-field"><span>Brand</span><button type="button" id="brand-button" class="brand-button" disabled>Loading brands…</button></div>
   <label class="filter-field">Main color<select id="filter-color" disabled><option value="">Any color</option></select></label>
   <label class="filter-field">Pattern<select id="filter-pattern" disabled><option value="">Any pattern</option></select></label>
@@ -26,6 +27,7 @@
   <label class="filter-field">Sleeves<select id="filter-sleeve" disabled><option value="">Any sleeves</option></select></label>
  </div>
  <details class="more-filters"><summary>More filters</summary><div class="filter-grid">
+  <label class="filter-field">Neckline (T-shirts)<select id="filter-neckline" disabled><option value="">Any neckline</option></select></label>
   <label class="filter-field">Fabric<select id="filter-fabric" disabled><option value="">Any fabric</option></select></label>
   <label class="filter-field">Fit<select id="filter-fit" disabled><option value="">Any fit</option></select></label>
   <label class="filter-field">Pockets<select id="filter-pocket" disabled><option value="">Any pockets</option></select></label>
@@ -35,14 +37,10 @@
  <div class="filter-bottom"><span id="filter-status" role="status">Loading filters…</span><button type="button" id="filter-apply" class="filter-apply">Apply filters</button></div>
 </section>
 <div class="options"><label><input type="checkbox" id="uncertain" checked>Include estimated color & pattern matches</label><label>Show <select id="limit"><option>12</option><option>24</option><option>48</option></select> results</label></div>
-<p id="busy" hidden role="status">Finding your shirts…</p>
+<p id="busy" hidden role="status">Finding your shirts and tees…</p>
 <div class="info" id="info" aria-live="polite"></div><div class="grid" id="results"></div>
-<footer><div class="footer-brand">SmartShirts <span>Find your everyday style.</span></div><details><summary>About this catalog</summary><p>Based on Amazon listings from 2023. Prices are historical or estimated; current stock and prices may differ. Colors and patterns are estimated from images. Sizes are shown only where recorded.</p></details></footer>
+<footer><div class="footer-brand">SmartShirts <span>Find your everyday style.</span></div><details><summary>About this catalog</summary><p>Based on Amazon listings from 2023: shirts and verified T-shirts. Prices are historical or estimated; current stock and prices may differ. Colors, patterns, T-shirt designs and necklines are estimated from images and listing text. Sizes are shown only where recorded.</p></details></footer>
 </main>
-<dialog id="product-dialog" class="product-dialog" aria-labelledby="product-heading">
- <div class="detail-bar"><span>Shirt details</span><form method="dialog"><button class="detail-close" aria-label="Close product details" autofocus>Close ×</button></form></div>
- <div id="product-content" aria-live="polite"></div>
-</dialog>
 <dialog id="brand-dialog" class="brand-dialog" aria-labelledby="brand-heading">
  <div class="brand-header"><h2 id="brand-heading">Find a brand</h2><form method="dialog"><button aria-label="Close brand list">Close ×</button></form></div>
  <p class="brand-help">Choose your favorites, or explore every brand.</p>
@@ -72,11 +70,13 @@ function render(data){
  if(unsupported)$('info').append(text('p','Unavailable attributes: '+data.unsupported.join(', ')));
  if(!unsupported&&!data.products.length)$('info').append(text('p','No matches yet. Try changing your size, style or budget.'));
  for(const p of data.products){
-  const card=text('article','','card');const image=document.createElement('img');image.className='photo';image.alt=p.title||'Shirt';image.loading='lazy';image.referrerPolicy='no-referrer';const url=safeURL(p.image_url);const fallback=text('div','Image unavailable · view details','photo-error');image.onerror=()=>{image.style.display='none';fallback.style.display='grid';};if(url)image.src=url;else{image.style.display='none';fallback.style.display='grid';}const photoButton=text('button','','photo-button');photoButton.type='button';photoButton.setAttribute('aria-label','View details for '+(p.title||p.parent_asin));photoButton.onclick=()=>openProduct(p.parent_asin);photoButton.append(image,fallback);card.append(photoButton);
-  const body=text('div','','body');const heading=text('h3','','title');const titleButton=text('button',p.title||p.parent_asin,'title-button');titleButton.type='button';titleButton.onclick=()=>openProduct(p.parent_asin);heading.append(titleButton);body.append(text('div',p.brand||p.store||'Shirt catalog','store'),heading);
+  const card=text('article','','card');const image=document.createElement('img');image.className='photo';image.alt=p.title||(p.category==='tshirt'?'T-shirt':'Shirt');image.loading='lazy';image.referrerPolicy='no-referrer';const url=safeURL(p.image_url);const fallback=text('div','Image unavailable · view details','photo-error');image.onerror=()=>{image.style.display='none';fallback.style.display='grid';};if(url)image.src=url;else{image.style.display='none';fallback.style.display='grid';}const photoButton=text('button','','photo-button');photoButton.type='button';photoButton.setAttribute('aria-label','View details for '+(p.title||p.parent_asin));photoButton.onclick=()=>openProduct(p.parent_asin);photoButton.append(image,fallback);card.append(photoButton);
+  const body=text('div','','body');const heading=text('h3','','title');const titleButton=text('button',p.title||p.parent_asin,'title-button');titleButton.type='button';titleButton.onclick=()=>openProduct(p.parent_asin);heading.append(titleButton);body.append(text('div',(p.category==='tshirt'?'T-shirt · ':'Shirt · ')+(p.brand||p.store||'Catalog'),'store'),heading);
   const price=text('div',p.price_inr_est==null?'Price unavailable':'₹'+Math.round(p.price_inr_est).toLocaleString('en-IN'),'price');const exact=(p.price_source||'').startsWith('exact');price.append(text('small',exact?' · 2023 price':' · estimated'));body.append(price);
   body.append(text('div',`${p.average_rating??'—'} / 5 · ${(p.rating_number||0).toLocaleString()} ratings`,'rating'));
-  const tags=text('div','','tags');for(const value of [p.dominant_color||p.color_main,(p.pattern&&p.pattern!=='unknown'&&p.pattern!=='other')?p.pattern.replaceAll('_',' '):'',p.sleeve==='full'?'Long sleeve':p.sleeve==='half'?'Short sleeve':''].filter(Boolean))tags.append(text('span',value,'tag'));body.append(tags);
+  const tags=text('div','','tags');const neck={crew:'Crew neck',v_neck:'V-neck',scoop:'Scoop neck',mock_neck:'Mock neck',boat:'Boat neck'}[p.neckline]||'';
+  const colorTag=p.category==='tshirt'&&p.color_label&&p.color_label!=='unknown'?p.color_label:(p.dominant_color||p.color_main);
+  for(const value of [colorTag,(p.pattern&&p.pattern!=='unknown'&&p.pattern!=='other'&&!(p.category==='tshirt'&&p.pattern==='plain'&&p.color_type==='plain'))?p.pattern.replaceAll('_',' '):'',p.sleeve==='full'?'Long sleeve':p.sleeve==='half'?'Short sleeve':p.sleeve==='three_quarter'?'3/4 sleeve':'',neck].filter(Boolean))tags.append(text('span',value,'tag'));body.append(tags);
   if(p.vision_status!=='ok')body.append(text('span','Color / pattern estimate','badge'));
   const view=text('button','View details ↗','details-button');view.type='button';view.onclick=()=>openProduct(p.parent_asin);body.append(view);card.append(body);$('results').append(card);
  }
@@ -89,6 +89,6 @@ async function search(){
 }
 window.runShirtSearch=search;
 $('search').addEventListener('submit',e=>{e.preventDefault();search();});$('examples').addEventListener('click',e=>{if(e.target.tagName==='BUTTON'){$('query').value=e.target.textContent;search();}});
-(async()=>{try{const health=await(await fetch('/api/health')).json();$('catalog-count').textContent=(health.searchable_image_products??health.searchable_products??health.products).toLocaleString()+' shirts to explore';render(await(await fetch('/api/browse')).json());if(!health.llm_configured)$('info').append(text('p','Search is temporarily unavailable. You can still explore the collection.'));}catch(e){$('info').append(text('p','Could not load the collection. Please refresh and try again.','error'));}})();
+(async()=>{try{const health=await(await fetch('/api/health')).json();const cats=health.searchable_by_category||{};$('catalog-count').textContent=(cats.tshirt?(cats.shirt||0).toLocaleString()+' shirts · '+cats.tshirt.toLocaleString()+' T-shirts':(health.searchable_image_products??health.searchable_products??health.products).toLocaleString()+' shirts to explore');render(await(await fetch('/api/browse')).json());if(!health.llm_configured)$('info').append(text('p','Some free-text searches are unavailable right now. Simple searches and filters still work.'));}catch(e){$('info').append(text('p','Could not load the collection. Please refresh and try again.','error'));}})();
 </script>
 </body></html>

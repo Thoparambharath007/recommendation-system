@@ -1,0 +1,198 @@
+[
+  {
+    "id": "case-001",
+    "query": "Show me shirts",
+    "constraints": {},
+    "expect": "search",
+    "category": "single"
+  },
+  {
+    "id": "case-002",
+    "query": "Show me black shirts",
+    "constraints": {
+      "color": "black",
+      "dominant_color": "black"
+    },
+    "expect": "search",
+    "category": "single"
+  },
+  {
+    "id": "case-003",
+    "query": "Show me white shirts",
+    "constraints": {
+      "color": "white",
+      "dominant_color": "white"
+    },
+    "expect": "search",
+    "category": "single"
+  },
+  {
+    "id": "case-004",
+    "query": "Show me blue shirts",
+    "constraints": {
+      "color": "blue",
+      "dominant_color": "blue"
+    },
+    "expect": "search",
+    "category": "single"
+  },
+  {
+    "id": "case-005",
+    "query": "Show me maroon shirts",
+    "constraints": {
+      "color": "maroon",
+      "dominant_color": "maroon"
+    },
+    "expect": "search",
+    "category": "single"
+  },
+  {
+    "id": "case-006",
+    "query": "Show me light blue shirts",
+    "constraints": {
+      "color": "light blue",
+      "dominant_color": "light blue"
+    },
+    "expect": "search",
+    "category": "single"
+  },
+  {
+    "id": "case-007",
+    "query": "Show me gold shirts",
+    "constraints": {
+      "color": "gold",
+      "dominant_color": "gold"
+    },
+    "expect": "search",
+    "category": "single"
+  },
+  {
+    "id": "case-008",
+    "query": "Shirts size M",
+    "constraints": {
+      "size": "M"
+    },
+    "expect": "search",
+    "category": "single"
+  },
+  {
+    "id": "case-009",
+    "query": "Shirts size XL",
+    "constraints": {
+      "size": "XL"
+    },
+    "expect": "search",
+    "category": "single"
+  },
+  {
+    "id": "case-010",
+    "query": "Shirts size XXL",
+    "constraints": {
+      "size": "XXL"
+    },
+    "expect": "search",
+    "category": "single"
+  },
+  {
+    "id": "case-011",
+    "query": "long sleeve shirts",
+    "constraints": {
+      "sleeve": "full"
+    },
+    "expect": "search",
+    "category": "single"
+  },
+  {
+    "id": "case-012",
+    "query": "short sleeve shirts",
+    "constraints": {
+      "sleeve": "half"
+    },
+    "expect": "search",
+    "category": "single"
+  },
+  {
+    "id": "case-013",
+    "query": "Cotton shirts",
+    "constraints": {
+      "fabric": "cotton"
+    },
+    "expect": "search",
+    "category": "single"
+  },
+  {
+    "id": "case-014",
+    "query": "Shirts under 1500 rupees",
+    "constraints": {
+      "max_price": 1500
+    },
+    "expect": "search",
+    "category": "single"
+  },
+  {
+    "id": "case-015",
+    "query": "Shirts rated at least 4 stars",
+    "constraints": {
+      "min_rating": 4
+    },
+    "expect": "search",
+    "category": "single"
+  },
+  {
+    "id": "case-016",
+    "query": "Blue cotton shirt size M under 1500 INR",
+    "constraints": {
+      "color": "blue",
+      "dominant_color": "blue",
+      "fabric": "cotton",
+      "size": "M",
+      "max_price": 1500
+    },
+    "expect": "search",
+    "category": "combined"
+  },
+  {
+    "id": "case-017",
+    "query": "Comfortable white shirt for office under 2000 rupees",
+    "constraints": {
+      "color": "white",
+      "dominant_color": "white",
+      "max_price": 2000
+    },
+    "expect": "search",
+    "category": "preferences"
+  },
+  {
+    "id": "case-018",
+    "query": "a white shrt for officie work",
+    "constraints": {
+      "color": "white",
+      "dominant_color": "white"
+    },
+    "expect": "search",
+    "category": "typo"
+  },
+  {
+    "id": "case-019",
+    "query": "Shirts under 1 rupee",
+    "constraints": {
+      "max_price": 1
+    },
+    "expect": "search",
+    "category": "empty_boundary"
+  },
+  {
+    "id": "case-020",
+    "query": "Black shirt with red buttons",
+    "constraints": {},
+    "expect": "unsupported",
+    "category": "unsupported"
+  },
+  {
+    "id": "case-021",
+    "query": "Shirt delivered tomorrow",
+    "constraints": {},
+    "expect": "unsupported",
+    "category": "unsupported"
+  }
+]

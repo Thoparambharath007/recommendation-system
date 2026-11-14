@@ -76,3 +76,23 @@ SRS.pdf
 review.html
 segregation/
 shirt_attribute_experiment_backup*.zip
+
+# ── T-shirt catalog (Nov 2026): tracked so a fresh clone runs ──
+!DuckDB idea/data/tshirts_catalog.parquet
+!DuckDB idea/data/tshirt_size_options.parquet
+!DuckDB idea/data/tshirt_product_details.parquet
+!DuckDB idea/data/README.md
+!DuckDB idea/data/models/
+!DuckDB idea/data/reports/
+
+# Secrets anywhere
+.env
+.env.*
+!.env.example
+
+# Root scratch files and backups
+*.zip
+/design-before.png
+/slide-2.png
+/inspect.ndjson
+/shirt_results_v3_1_review/

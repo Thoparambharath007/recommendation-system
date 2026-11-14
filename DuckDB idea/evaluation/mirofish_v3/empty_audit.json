@@ -1,0 +1,1593 @@
+[
+ {
+  "id": "A009-q2",
+  "audit": "candidates_exist",
+  "candidates": 1
+ },
+ {
+  "id": "A006-q1",
+  "audit": "candidates_exist",
+  "candidates": 1
+ },
+ {
+  "id": "A016-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "A010-q1",
+  "audit": "candidates_exist",
+  "candidates": 3
+ },
+ {
+  "id": "A010-q2",
+  "audit": "candidates_exist",
+  "candidates": 1
+ },
+ {
+  "id": "A013-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "A022-q1",
+  "audit": "candidates_exist",
+  "candidates": 5
+ },
+ {
+  "id": "A022-q2",
+  "audit": "candidates_exist",
+  "candidates": 9
+ },
+ {
+  "id": "A045-q2",
+  "audit": "candidates_exist",
+  "candidates": 9
+ },
+ {
+  "id": "A035-q1",
+  "audit": "candidates_exist",
+  "candidates": 1
+ },
+ {
+  "id": "A035-q2",
+  "audit": "candidates_exist",
+  "candidates": 6
+ },
+ {
+  "id": "A034-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "A037-q1",
+  "audit": "candidates_exist",
+  "candidates": 4
+ },
+ {
+  "id": "A037-q2",
+  "audit": "candidates_exist",
+  "candidates": 62
+ },
+ {
+  "id": "A032-q1",
+  "audit": "candidates_exist",
+  "candidates": 1
+ },
+ {
+  "id": "A026-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "A033-q1",
+  "audit": "needs_review",
+  "reason": [
+   "color:multiple_colours_and_semantics"
+  ]
+ },
+ {
+  "id": "A060-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "A060-q2",
+  "audit": "needs_review",
+  "reason": [
+   "size:multiple"
+  ]
+ },
+ {
+  "id": "A054-q1",
+  "audit": "needs_review",
+  "reason": [
+   "fabric:blend_or_multiple"
+  ]
+ },
+ {
+  "id": "A062-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "A068-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "A080-q1",
+  "audit": "candidates_exist",
+  "candidates": 3
+ },
+ {
+  "id": "A101-q1",
+  "audit": "needs_review",
+  "reason": [
+   "color:multiple_colours_and_semantics"
+  ]
+ },
+ {
+  "id": "A101-q2",
+  "audit": "needs_review",
+  "reason": [
+   "color:multiple_colours_and_semantics"
+  ]
+ },
+ {
+  "id": "A103-q2",
+  "audit": "candidates_exist",
+  "candidates": 1228
+ },
+ {
+  "id": "S0003-q3",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0009-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0009-q3",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0005-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0004-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0019-q2",
+  "audit": "candidates_exist",
+  "candidates": 1
+ },
+ {
+  "id": "S0019-q3",
+  "audit": "candidates_exist",
+  "candidates": 104
+ },
+ {
+  "id": "S0020-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0015-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0022-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0022-q3",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0028-q3",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0024-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0057-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0060-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0058-q3",
+  "audit": "needs_review",
+  "reason": [
+   "category:both_named"
+  ]
+ },
+ {
+  "id": "S0055-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0055-q2",
+  "audit": "candidates_exist",
+  "candidates": 105
+ },
+ {
+  "id": "S0051-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0051-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0066-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0100-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0101-q1",
+  "audit": "candidates_exist",
+  "candidates": 27
+ },
+ {
+  "id": "S0106-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0042-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0042-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0041-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0041-q2",
+  "audit": "needs_review",
+  "reason": [
+   "fabric:blend_or_multiple"
+  ]
+ },
+ {
+  "id": "S0048-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0048-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0071-q3",
+  "audit": "candidates_exist",
+  "candidates": 1
+ },
+ {
+  "id": "S0078-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0079-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0087-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0086-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0117-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0128-q1",
+  "audit": "needs_review",
+  "reason": [
+   "sleeve:negated"
+  ]
+ },
+ {
+  "id": "S0128-q3",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0139-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0139-q2",
+  "audit": "candidates_exist",
+  "candidates": 119363
+ },
+ {
+  "id": "S0148-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0148-q2",
+  "audit": "candidates_exist",
+  "candidates": 3
+ },
+ {
+  "id": "S0164-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0157-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0159-q3",
+  "audit": "needs_review",
+  "reason": [
+   "color:multiple_colours_and_semantics"
+  ]
+ },
+ {
+  "id": "S0168-q3",
+  "audit": "needs_review",
+  "reason": [
+   "price:bound_unclear"
+  ]
+ },
+ {
+  "id": "S0167-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0177-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0177-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0177-q3",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0176-q2",
+  "audit": "candidates_exist",
+  "candidates": 3
+ },
+ {
+  "id": "S0179-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0188-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0188-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0186-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0186-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0191-q2",
+  "audit": "needs_review",
+  "reason": [
+   "category:both_named"
+  ]
+ },
+ {
+  "id": "S0189-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0196-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0198-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0198-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0209-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0228-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0232-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0197-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0234-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0234-q2",
+  "audit": "candidates_exist",
+  "candidates": 8
+ },
+ {
+  "id": "S0235-q2",
+  "audit": "needs_review",
+  "reason": [
+   "color:multiple_colours_and_semantics"
+  ]
+ },
+ {
+  "id": "S0237-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0247-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0262-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0263-q2",
+  "audit": "needs_review",
+  "reason": [
+   "category:both_named"
+  ]
+ },
+ {
+  "id": "S0259-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0259-q2",
+  "audit": "candidates_exist",
+  "candidates": 6751
+ },
+ {
+  "id": "S0261-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0272-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0273-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0273-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0290-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0298-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0298-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0306-q2",
+  "audit": "needs_review",
+  "reason": [
+   "category:both_named"
+  ]
+ },
+ {
+  "id": "S0301-q2",
+  "audit": "candidates_exist",
+  "candidates": 1544
+ },
+ {
+  "id": "S0312-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0315-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0316-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0317-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0318-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0318-q3",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0319-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0322-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0322-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0323-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0328-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0328-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0329-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0330-q2",
+  "audit": "needs_review",
+  "reason": [
+   "category:both_named"
+  ]
+ },
+ {
+  "id": "S0330-q3",
+  "audit": "candidates_exist",
+  "candidates": 11
+ },
+ {
+  "id": "S0325-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0326-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0327-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0349-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0350-q1",
+  "audit": "needs_review",
+  "reason": [
+   "category:both_named"
+  ]
+ },
+ {
+  "id": "S0358-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0359-q1",
+  "audit": "candidates_exist",
+  "candidates": 46
+ },
+ {
+  "id": "S0387-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0388-q3",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0393-q2",
+  "audit": "needs_review",
+  "reason": [
+   "price:bound_unclear"
+  ]
+ },
+ {
+  "id": "S0379-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0398-q1",
+  "audit": "candidates_exist",
+  "candidates": 4
+ },
+ {
+  "id": "S0426-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0426-q2",
+  "audit": "candidates_exist",
+  "candidates": 9
+ },
+ {
+  "id": "S0427-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0428-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0428-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0420-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0434-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0238-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0238-q3",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0448-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0458-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0458-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0459-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0460-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0466-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0466-q2",
+  "audit": "needs_review",
+  "reason": [
+   "category:both_named"
+  ]
+ },
+ {
+  "id": "S0477-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0478-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0489-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0497-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0498-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0498-q2",
+  "audit": "needs_review",
+  "reason": [
+   "category:both_named"
+  ]
+ },
+ {
+  "id": "S0499-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0530-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0538-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0542-q2",
+  "audit": "candidates_exist",
+  "candidates": 1
+ },
+ {
+  "id": "S0544-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0562-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0562-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0586-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0590-q3",
+  "audit": "candidates_exist",
+  "candidates": 950
+ },
+ {
+  "id": "S0587-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0589-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0589-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0599-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0600-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0606-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0606-q3",
+  "audit": "candidates_exist",
+  "candidates": 775
+ },
+ {
+  "id": "S0608-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0609-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0619-q3",
+  "audit": "candidates_exist",
+  "candidates": 26
+ },
+ {
+  "id": "S0632-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0633-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0633-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0639-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0637-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0662-q2",
+  "audit": "needs_review",
+  "reason": [
+   "category:both_named"
+  ]
+ },
+ {
+  "id": "S0664-q2",
+  "audit": "needs_review",
+  "reason": [
+   "category:both_named"
+  ]
+ },
+ {
+  "id": "S0666-q2",
+  "audit": "candidates_exist",
+  "candidates": 68306
+ },
+ {
+  "id": "S0669-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0670-q1",
+  "audit": "needs_review",
+  "reason": [
+   "category:both_named"
+  ]
+ },
+ {
+  "id": "S0680-q2",
+  "audit": "candidates_exist",
+  "candidates": 193
+ },
+ {
+  "id": "S0678-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0678-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0679-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0679-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0686-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0687-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0688-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0692-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0710-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0736-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0738-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0742-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0743-q1",
+  "audit": "candidates_exist",
+  "candidates": 8
+ },
+ {
+  "id": "S0744-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0745-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0754-q1",
+  "audit": "candidates_exist",
+  "candidates": 33
+ },
+ {
+  "id": "S0761-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0762-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0762-q2",
+  "audit": "candidates_exist",
+  "candidates": 13977
+ },
+ {
+  "id": "S0763-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0763-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0765-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0765-q2",
+  "audit": "needs_review",
+  "reason": [
+   "category:both_named"
+  ]
+ },
+ {
+  "id": "S0841-q2",
+  "audit": "needs_review",
+  "reason": [
+   "category:both_named"
+  ]
+ },
+ {
+  "id": "S0848-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0848-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0016-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0851-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0851-q2",
+  "audit": "candidates_exist",
+  "candidates": 122611
+ },
+ {
+  "id": "S0854-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0856-q2",
+  "audit": "needs_review",
+  "reason": [
+   "category:both_named"
+  ]
+ },
+ {
+  "id": "S0040-q1",
+  "audit": "candidates_exist",
+  "candidates": 2
+ },
+ {
+  "id": "S0089-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0096-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0874-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0118-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0118-q2",
+  "audit": "candidates_exist",
+  "candidates": 2782
+ },
+ {
+  "id": "S0890-q2",
+  "audit": "candidates_exist",
+  "candidates": 1
+ },
+ {
+  "id": "S0891-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0894-q2",
+  "audit": "candidates_exist",
+  "candidates": 18793
+ },
+ {
+  "id": "S0895-q2",
+  "audit": "candidates_exist",
+  "candidates": 18784
+ },
+ {
+  "id": "S0345-q3",
+  "audit": "candidates_exist",
+  "candidates": 1
+ },
+ {
+  "id": "S0332-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0333-q3",
+  "audit": "candidates_exist",
+  "candidates": 6
+ },
+ {
+  "id": "S0903-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0901-q3",
+  "audit": "candidates_exist",
+  "candidates": 1391
+ },
+ {
+  "id": "S0906-q2",
+  "audit": "needs_review",
+  "reason": [
+   "price:bound_unclear"
+  ]
+ },
+ {
+  "id": "S0907-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0907-q2",
+  "audit": "needs_review",
+  "reason": [
+   "sleeve:negated",
+   "price:bound_unclear"
+  ]
+ },
+ {
+  "id": "S0910-q1",
+  "audit": "needs_review",
+  "reason": [
+   "category:both_named"
+  ]
+ },
+ {
+  "id": "S0915-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0916-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0453-q3",
+  "audit": "candidates_exist",
+  "candidates": 1
+ },
+ {
+  "id": "S0454-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0467-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0926-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0927-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0927-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0928-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0924-q2",
+  "audit": "candidates_exist",
+  "candidates": 319
+ },
+ {
+  "id": "S0925-q2",
+  "audit": "candidates_exist",
+  "candidates": 18062
+ },
+ {
+  "id": "S0522-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0517-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0938-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0940-q2",
+  "audit": "candidates_exist",
+  "candidates": 11
+ },
+ {
+  "id": "S0936-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0528-q3",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0529-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0529-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0943-q1",
+  "audit": "candidates_exist",
+  "candidates": 2
+ },
+ {
+  "id": "S0946-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0558-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0953-q3",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0957-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0958-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0683-q3",
+  "audit": "candidates_exist",
+  "candidates": 1
+ },
+ {
+  "id": "S0959-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0960-q1",
+  "audit": "needs_review",
+  "reason": [
+   "color:multiple_colours_and_semantics"
+  ]
+ },
+ {
+  "id": "S0961-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0700-q2",
+  "audit": "needs_review",
+  "reason": [
+   "category:both_named"
+  ]
+ },
+ {
+  "id": "S0971-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0977-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0978-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0988-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0482-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0800-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0769-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0771-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0812-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0813-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0820-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0791-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0830-q1",
+  "audit": "candidates_exist",
+  "candidates": 1
+ },
+ {
+  "id": "S0836-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0837-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0817-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0817-q2",
+  "audit": "candidates_exist",
+  "candidates": 1
+ },
+ {
+  "id": "S0819-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0886-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0887-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0888-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0885-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0949-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0966-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0787-q3",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0789-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0826-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0827-q3",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0929-q2",
+  "audit": "candidates_exist",
+  "candidates": 1
+ },
+ {
+  "id": "S0930-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0998-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0999-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0913-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0918-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0918-q2",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0918-q3",
+  "audit": "candidates_exist",
+  "candidates": 4
+ },
+ {
+  "id": "S0968-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ },
+ {
+  "id": "S0786-q1",
+  "audit": "catalog_no_match",
+  "candidates": 0
+ }
+]

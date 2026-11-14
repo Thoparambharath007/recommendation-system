@@ -1,0 +1,1 @@
+{"id": "case-001", "query": "Show me shirts", "constraints": {}, "expect": "search", "category": "single", "http_status": 503, "response": {"detail": "Cannot reach the configured LLM endpoint; check network and LLM_BASE_URL."}, "issues": ["http_error"], "wall_seconds": 46.519}

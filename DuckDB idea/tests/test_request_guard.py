@@ -1,3 +1,5 @@
+import os
+os.environ.setdefault('LLM_FIRST', '0')  # these tests cover the rules-first order; see test_llm_first.py
 import unittest
 from pathlib import Path
 import sys
@@ -11,9 +13,17 @@ sys.path.insert(0,str(ROOT))
 from request_guard import enforce_request_sql, requested_sort
 from query_engine import FILTER_COLUMNS, Catalog
 from app import app
-from llm_sql import field_guidance
 
 class GuardTests(unittest.TestCase):
+    def test_unrequested_visual_and_material_conditions_are_removed(self):
+        sql="SELECT parent_asin FROM shirts WHERE pattern='floral' AND sleeve='half' AND fabric='cotton' AND color='blue'"
+        fixed,_=enforce_request_sql(sql,'floral half-sleeve shirt size M under 2200',FILTER_COLUMNS)
+        self.assertNotIn('cotton',fixed);self.assertNotIn('blue',fixed)
+        self.assertIn('floral',fixed);self.assertIn('sizes',fixed)
+    def test_size_alias_is_repaired_without_allowing_unknown_tables(self):
+        sql,_=enforce_request_sql("SELECT parent_asin FROM shirts WHERE size='L'",'white shirt size L',FILTER_COLUMNS)
+        self.assertIn('sizes',sql)
+        with self.assertRaises(ValueError):enforce_request_sql("SELECT parent_asin FROM private WHERE size='L'",'size L',FILTER_COLUMNS)
     def test_sort_is_requested_not_guessed_from_budget(self):
         self.assertEqual(requested_sort('comfortable black shirt under 1200'),'recommended')
         self.assertEqual(requested_sort('cheapest black shirt under 1200'),'lowest_price')
@@ -51,12 +61,6 @@ class GuardTests(unittest.TestCase):
         self.assertIn('black',fixed)
         with self.assertRaises(ValueError):enforce_request_sql("SELECT parent_asin FROM read_csv('private')",'black shirt',FILTER_COLUMNS)
 
-    def test_field_examples_use_the_recorded_delimiters(self):
-        guide=field_guidance({'columns':[{'name':'fabric','type':'VARCHAR'},{'name':'sizes','type':'VARCHAR'}]})
-        self.assertEqual(set(guide),{'fabric','sizes'})
-        self.assertIn(';cotton;',guide['fabric']['sql_example'])
-        self.assertIn('|m|',guide['sizes']['sql_example'])
-
     def test_cross_field_alternatives_do_not_expand_into_wrong_combinations(self):
         with self.assertRaises(ValueError):
             enforce_request_sql('SELECT parent_asin FROM shirts','black cotton or white linen shirts',FILTER_COLUMNS)
@@ -68,9 +72,7 @@ class GuardTests(unittest.TestCase):
         self.assertNotIn('price_inr_est',sql)
 
     def test_model_price_sort_does_not_bypass_office_comfort(self):
-        plan=dict(sql="SELECT parent_asin FROM shirts WHERE color='black' AND price_inr_est<1200",
-            explanation='Black shirts',sort='lowest_price',unsupported=[])
-        with patch('app.SQLGenerator.generate',return_value=plan),TestClient(app) as client:
+        with patch('app.IntentGenerator.generate',side_effect=AssertionError('deterministic plan expected')),TestClient(app) as client:
             r=client.post('/api/search',json={'query':'comfortable black shirt for office under 1200'})
             self.assertEqual(r.status_code,200,r.text)
             j=r.json();self.assertEqual(j['sort'],'recommended')

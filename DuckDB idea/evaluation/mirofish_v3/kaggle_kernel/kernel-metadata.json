@@ -1,0 +1,19 @@
+{
+ "id": "thoparampandu/smartshirts-mirofish-v3-eval",
+ "title": "smartshirts mirofish v3 eval",
+ "code_file": "run_eval_kaggle.py",
+ "language": "python",
+ "kernel_type": "script",
+ "is_private": true,
+ "enable_gpu": true,
+ "enable_internet": true,
+ "dataset_sources": [
+  "thoparampandu/ss-eval-v3-part1",
+  "thoparampandu/ss-eval-v3-part2",
+  "thoparampandu/ss-eval-v3-part3"
+ ],
+ "competition_sources": [],
+ "kernel_sources": [],
+ "model_sources": [],
+ "machine_shape": "NvidiaTeslaT4"
+}

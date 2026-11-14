@@ -1,0 +1,47 @@
+[
+  {
+    "id": "cov-006",
+    "query": "Show me beige shirts",
+    "constraints": {
+      "color": "beige",
+      "dominant_color": "beige"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-044",
+    "query": "Show me camouflage shirts",
+    "constraints": {
+      "pattern": "camouflage"
+    },
+    "expect": "search",
+    "category": "pattern",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-068",
+    "query": "Show me shirts in size S",
+    "constraints": {
+      "size": "S"
+    },
+    "expect": "search",
+    "category": "size",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-096",
+    "query": "Show me nylon shirts",
+    "constraints": {
+      "fabric": "nylon"
+    },
+    "expect": "search",
+    "category": "fabric",
+    "sort": null,
+    "shopper": null
+  }
+]

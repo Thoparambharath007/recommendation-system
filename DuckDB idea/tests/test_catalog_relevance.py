@@ -73,9 +73,7 @@ class RelevanceTests(unittest.TestCase):
             self.assertNotIn('D',{p['parent_asin'] for p in c.search('SELECT parent_asin FROM shirts')['products']})
 
     def test_real_query_rejects_reported_examples_without_trusting_llm(self):
-        plan=dict(sql="SELECT parent_asin FROM shirts WHERE color='black' AND price_inr_est < 1200",
-                  explanation='Black shirts under 1200 INR',unsupported=[])
-        with patch('app.SQLGenerator.generate',return_value=plan),TestClient(app) as client:
+        with patch('app.IntentGenerator.generate',side_effect=AssertionError('deterministic plan expected')),TestClient(app) as client:
             response=client.post('/api/search',json={'query':'black shirt under 1200 rupees','limit':50})
             self.assertEqual(response.status_code,200,response.text)
             result=response.json()

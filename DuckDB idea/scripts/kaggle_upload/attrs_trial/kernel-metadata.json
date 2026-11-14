@@ -1,0 +1,16 @@
+{
+  "id": "thoparampandu/tshirt-attributes-trial",
+  "title": "tshirt attributes trial",
+  "code_file": "Tshirt_Attributes.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": ["thoparampandu/tshirt-catalog-final-clean", "thoparampandu/tshirt-text-fields"],
+  "model_sources": []
+}

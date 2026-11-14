@@ -1,0 +1,1182 @@
+{
+  "searchable_fields": [
+    {
+      "name": "parent_asin",
+      "type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "title",
+      "type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "store",
+      "type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "sleeve",
+      "type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "style",
+      "type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "average_rating",
+      "type": "DOUBLE",
+      "json_type": "number",
+      "nullable": true
+    },
+    {
+      "name": "rating_number",
+      "type": "BIGINT",
+      "json_type": "integer",
+      "nullable": true
+    },
+    {
+      "name": "price_usd",
+      "type": "DOUBLE",
+      "json_type": "number",
+      "nullable": true
+    },
+    {
+      "name": "price_source",
+      "type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "price_inr_est",
+      "type": "DOUBLE",
+      "json_type": "number",
+      "nullable": true
+    },
+    {
+      "name": "color",
+      "type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "pattern",
+      "type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "fabric",
+      "type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "fit_type",
+      "type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "fit_review_n",
+      "type": "INTEGER",
+      "json_type": "integer",
+      "nullable": true
+    },
+    {
+      "name": "pocket",
+      "type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "fit_feedback",
+      "type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "review_count",
+      "type": "INTEGER",
+      "json_type": "integer",
+      "nullable": true
+    },
+    {
+      "name": "vision_status",
+      "type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "color_main",
+      "type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "color_status",
+      "type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "sizes",
+      "type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "brand",
+      "type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    }
+  ],
+  "all_catalog_fields": [
+    {
+      "name": "parent_asin",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "title",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "store",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "sleeve",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "style",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "average_rating",
+      "database_type": "DOUBLE",
+      "json_type": "number",
+      "nullable": true
+    },
+    {
+      "name": "rating_number",
+      "database_type": "BIGINT",
+      "json_type": "integer",
+      "nullable": true
+    },
+    {
+      "name": "image_url",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "price_usd",
+      "database_type": "DOUBLE",
+      "json_type": "number",
+      "nullable": true
+    },
+    {
+      "name": "price_source",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "price_inr_est",
+      "database_type": "DOUBLE",
+      "json_type": "number",
+      "nullable": true
+    },
+    {
+      "name": "color",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "pattern",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "fabric",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "fabric_source",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "fit_type",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "fit_source",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "fit_review_n",
+      "database_type": "INTEGER",
+      "json_type": "integer",
+      "nullable": true
+    },
+    {
+      "name": "pocket",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "pocket_source",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "fit_feedback",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "fit_feedback_n",
+      "database_type": "INTEGER",
+      "json_type": "integer",
+      "nullable": true
+    },
+    {
+      "name": "review_count",
+      "database_type": "INTEGER",
+      "json_type": "integer",
+      "nullable": true
+    },
+    {
+      "name": "color_source",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "color_original",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "pattern_original",
+      "database_type": "INTEGER",
+      "json_type": "integer",
+      "nullable": true
+    },
+    {
+      "name": "color_source_original",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "vision_status",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "pattern_source",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "color_main",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "color_all",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "color_candidates",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "color_status",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "pattern_candidate",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "pattern_score",
+      "database_type": "DOUBLE",
+      "json_type": "number",
+      "nullable": true
+    },
+    {
+      "name": "pattern_margin",
+      "database_type": "DOUBLE",
+      "json_type": "number",
+      "nullable": true
+    },
+    {
+      "name": "mask_quality",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "palette_ambiguous_share",
+      "database_type": "DOUBLE",
+      "json_type": "number",
+      "nullable": true
+    },
+    {
+      "name": "unmatched_share",
+      "database_type": "DOUBLE",
+      "json_type": "number",
+      "nullable": true
+    },
+    {
+      "name": "omitted_share",
+      "database_type": "DOUBLE",
+      "json_type": "number",
+      "nullable": true
+    },
+    {
+      "name": "vision_reason",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "sleeve_original",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "sleeve_source",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "sleeve_evidence",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "sizes",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "size_source",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "size_evidence",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "size_note",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "brand",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "brand_source",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "garment_image_key",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "garment_type",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "garment_score",
+      "database_type": "DOUBLE",
+      "json_type": "number",
+      "nullable": true
+    },
+    {
+      "name": "garment_margin",
+      "database_type": "DOUBLE",
+      "json_type": "number",
+      "nullable": true
+    },
+    {
+      "name": "garment_status",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "garment_reason",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "garment_model",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    },
+    {
+      "name": "catalog_option_count",
+      "database_type": "BIGINT",
+      "json_type": "integer",
+      "nullable": true
+    },
+    {
+      "name": "catalog_product_id",
+      "database_type": "VARCHAR",
+      "json_type": "string",
+      "nullable": true
+    }
+  ],
+  "guidance": {
+    "parent_asin": {
+      "meaning": "Recorded product ID; return it, never invent IDs.",
+      "illustrative_values": [
+        "B07F1ZLZVP"
+      ],
+      "sql_example": "SELECT parent_asin FROM shirts"
+    },
+    "title": {
+      "meaning": "Listing title; searchable text, not a verified attribute.",
+      "illustrative_values": [
+        "Cotton Dress Shirt"
+      ],
+      "sql_example": "title ILIKE '%dress shirt%'"
+    },
+    "store": {
+      "meaning": "Recorded source store.",
+      "illustrative_values": [
+        "Example Store"
+      ],
+      "sql_example": "store ILIKE 'Example Store'"
+    },
+    "sleeve": {
+      "meaning": "full means long; half means short; unknown cannot prove a sleeve.",
+      "illustrative_values": [
+        "full",
+        "half",
+        "unknown"
+      ],
+      "sql_example": "sleeve = 'full'"
+    },
+    "style": {
+      "meaning": "Recorded style text; office is ranked with broader listing evidence.",
+      "illustrative_values": [
+        "casual",
+        "formal"
+      ],
+      "sql_example": "style ILIKE '%formal%'"
+    },
+    "average_rating": {
+      "meaning": "Recorded product star rating.",
+      "illustrative_values": [
+        4.2
+      ],
+      "sql_example": "average_rating >= 4"
+    },
+    "rating_number": {
+      "meaning": "Number of recorded ratings.",
+      "illustrative_values": [
+        100
+      ],
+      "sql_example": "rating_number >= 100"
+    },
+    "price_usd": {
+      "meaning": "Historical/estimated USD amount; may be missing.",
+      "illustrative_values": [
+        20.0
+      ],
+      "sql_example": "price_usd < 25"
+    },
+    "price_source": {
+      "meaning": "Price provenance; do not restrict unless explicitly requested.",
+      "illustrative_values": [
+        "exact",
+        "estimated"
+      ],
+      "sql_example": "price_source = 'exact'"
+    },
+    "price_inr_est": {
+      "meaning": "Historical price conversion or estimate in INR, not live price.",
+      "illustrative_values": [
+        1200.0
+      ],
+      "sql_example": "price_inr_est < 1200"
+    },
+    "color": {
+      "meaning": "Pipe-separated exact shade tokens; do not merge shades.",
+      "illustrative_values": [
+        "blue|white",
+        "maroon"
+      ],
+      "sql_example": "contains('|' || lower(coalesce(color,'')) || '|','|blue|')"
+    },
+    "pattern": {
+      "meaning": "One category from the supplied vocabulary.",
+      "illustrative_values": [
+        "plain",
+        "checked_plaid",
+        "vertical_stripes"
+      ],
+      "sql_example": "pattern = 'plain'"
+    },
+    "fabric": {
+      "meaning": "Semicolon-separated material tokens; exact material matching.",
+      "illustrative_values": [
+        "cotton;polyester",
+        "linen"
+      ],
+      "sql_example": "contains(';' || lower(coalesce(fabric,'')) || ';',';cotton;')"
+    },
+    "fit_type": {
+      "meaning": "Recorded fit description.",
+      "illustrative_values": [
+        "regular fit",
+        "slim fit"
+      ],
+      "sql_example": "fit_type ILIKE '%regular fit%'"
+    },
+    "fit_review_n": {
+      "meaning": "Number of reviews contributing fit evidence.",
+      "illustrative_values": [
+        10
+      ],
+      "sql_example": "fit_review_n >= 10"
+    },
+    "pocket": {
+      "meaning": "Recorded pocket category.",
+      "illustrative_values": [
+        "no",
+        "single",
+        "double",
+        "unknown"
+      ],
+      "sql_example": "pocket = 'double'"
+    },
+    "fit_feedback": {
+      "meaning": "Recorded fit feedback; not a comfort sentiment score.",
+      "illustrative_values": [
+        "fit as expected"
+      ],
+      "sql_example": "fit_feedback ILIKE '%expected%'"
+    },
+    "review_count": {
+      "meaning": "Recorded review count, distinct from rating count.",
+      "illustrative_values": [
+        50
+      ],
+      "sql_example": "review_count >= 50"
+    },
+    "vision_status": {
+      "meaning": "Heuristic visual processing status, not verified accuracy.",
+      "illustrative_values": [
+        "ok",
+        "needs_review"
+      ],
+      "sql_example": "vision_status = 'ok'"
+    },
+    "color_main": {
+      "meaning": "Saved main visual shade; app independently enforces dominance.",
+      "illustrative_values": [
+        "white",
+        "black"
+      ],
+      "sql_example": "color_main = 'white'"
+    },
+    "color_status": {
+      "meaning": "Color processing status, not a guarantee of correct color.",
+      "illustrative_values": [
+        "ok"
+      ],
+      "sql_example": "color_status = 'ok'"
+    },
+    "sizes": {
+      "meaning": "Pipe-separated recorded size tokens; historical mentions, not live stock.",
+      "illustrative_values": [
+        "S|M|L|XL"
+      ],
+      "sql_example": "contains('|' || lower(coalesce(sizes,'')) || '|','|m|')"
+    },
+    "brand": {
+      "meaning": "Recorded brand, with source store fallback.",
+      "illustrative_values": [
+        "Example Brand"
+      ],
+      "sql_example": "brand ILIKE 'Example Brand'"
+    }
+  },
+  "vocabulary": {
+    "pattern": [
+      "camouflage",
+      "checked_plaid",
+      "color_block",
+      "diagonal_stripes",
+      "floral",
+      "graphic_print",
+      "horizontal_stripes",
+      "other",
+      "plain",
+      "polka_dot",
+      "unknown",
+      "vertical_stripes"
+    ],
+    "sleeve": [
+      "full",
+      "half",
+      "unknown"
+    ],
+    "pocket": [
+      "double",
+      "no",
+      "single",
+      "unknown"
+    ],
+    "vision_status": [
+      "mask_failed",
+      "multiple_shirts",
+      "needs_review",
+      "ok",
+      "shirt_not_detected"
+    ],
+    "color": [
+      "beige",
+      "black",
+      "blue",
+      "brown",
+      "burgundy",
+      "charcoal",
+      "coral",
+      "cream",
+      "dark green",
+      "denim",
+      "gold",
+      "green",
+      "grey",
+      "hot pink",
+      "indigo",
+      "khaki",
+      "lavender",
+      "light blue",
+      "lime",
+      "maroon",
+      "mint",
+      "mustard",
+      "navy",
+      "olive",
+      "orange",
+      "peach",
+      "pink",
+      "plum",
+      "purple",
+      "red",
+      "rust",
+      "sage",
+      "silver",
+      "tan",
+      "teal",
+      "turquoise",
+      "white",
+      "yellow"
+    ],
+    "sizes": [
+      "3XL",
+      "3XL Tall",
+      "4XL",
+      "4XL Tall",
+      "5XL",
+      "6XL",
+      "6XL Tall",
+      "7XL",
+      "8XL",
+      "L",
+      "L Tall",
+      "M",
+      "M Tall",
+      "S",
+      "S Tall",
+      "XL",
+      "XL Tall",
+      "XS",
+      "XXL",
+      "XXL Tall",
+      "XXS"
+    ]
+  },
+  "openapi": {
+    "openapi": "3.1.0",
+    "info": {
+      "title": "Shirt catalog: LLM + DuckDB",
+      "version": "0.1.0"
+    },
+    "paths": {
+      "/": {
+        "get": {
+          "summary": "Index",
+          "operationId": "index__get",
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              }
+            }
+          }
+        }
+      },
+      "/product/{parent_asin}": {
+        "get": {
+          "summary": "Product Page",
+          "operationId": "product_page_product__parent_asin__get",
+          "parameters": [
+            {
+              "name": "parent_asin",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "pattern": "^[A-Z0-9]{10}$",
+                "title": "Parent Asin"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/health": {
+        "get": {
+          "summary": "Health",
+          "operationId": "health_api_health_get",
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/browse": {
+        "get": {
+          "summary": "Browse",
+          "operationId": "browse_api_browse_get",
+          "parameters": [
+            {
+              "name": "limit",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "maximum": 50,
+                "minimum": 1,
+                "default": 12,
+                "title": "Limit"
+              }
+            },
+            {
+              "name": "include_uncertain",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "boolean",
+                "default": true,
+                "title": "Include Uncertain"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/filters": {
+        "get": {
+          "summary": "Filter Options",
+          "operationId": "filter_options_api_filters_get",
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/products/{parent_asin}": {
+        "get": {
+          "summary": "Product Details",
+          "operationId": "product_details_api_products__parent_asin__get",
+          "parameters": [
+            {
+              "name": "parent_asin",
+              "in": "path",
+              "required": true,
+              "schema": {
+                "type": "string",
+                "pattern": "^[A-Z0-9]{10}$",
+                "title": "Parent Asin"
+              }
+            }
+          ],
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "/api/search": {
+        "post": {
+          "summary": "Search",
+          "operationId": "search_api_search_post",
+          "requestBody": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchRequest"
+                }
+              }
+            },
+            "required": true
+          },
+          "responses": {
+            "200": {
+              "description": "Successful Response",
+              "content": {
+                "application/json": {
+                  "schema": {}
+                }
+              }
+            },
+            "422": {
+              "description": "Validation Error",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/HTTPValidationError"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "schemas": {
+        "HTTPValidationError": {
+          "properties": {
+            "detail": {
+              "items": {
+                "$ref": "#/components/schemas/ValidationError"
+              },
+              "type": "array",
+              "title": "Detail"
+            }
+          },
+          "type": "object",
+          "title": "HTTPValidationError"
+        },
+        "SearchRequest": {
+          "properties": {
+            "query": {
+              "type": "string",
+              "maxLength": 1000,
+              "title": "Query",
+              "default": ""
+            },
+            "limit": {
+              "type": "integer",
+              "maximum": 50.0,
+              "minimum": 1.0,
+              "title": "Limit",
+              "default": 12
+            },
+            "include_uncertain": {
+              "type": "boolean",
+              "title": "Include Uncertain",
+              "default": true
+            },
+            "filters": {
+              "$ref": "#/components/schemas/SelectedFilters"
+            }
+          },
+          "type": "object",
+          "title": "SearchRequest"
+        },
+        "SelectedFilters": {
+          "properties": {
+            "brands": {
+              "items": {
+                "type": "string",
+                "maxLength": 2000,
+                "minLength": 1
+              },
+              "type": "array",
+              "maxItems": 50,
+              "title": "Brands"
+            },
+            "color": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Color"
+            },
+            "pattern": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Pattern"
+            },
+            "size": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Size"
+            },
+            "sleeve": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Sleeve"
+            },
+            "fabric": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Fabric"
+            },
+            "fit": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Fit"
+            },
+            "pocket": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Pocket"
+            },
+            "max_price": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "maximum": 10000000.0,
+                  "exclusiveMinimum": 0.0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Price"
+            }
+          },
+          "additionalProperties": false,
+          "type": "object",
+          "title": "SelectedFilters"
+        },
+        "ValidationError": {
+          "properties": {
+            "loc": {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "integer"
+                  }
+                ]
+              },
+              "type": "array",
+              "title": "Location"
+            },
+            "msg": {
+              "type": "string",
+              "title": "Message"
+            },
+            "type": {
+              "type": "string",
+              "title": "Error Type"
+            },
+            "input": {
+              "title": "Input"
+            },
+            "ctx": {
+              "type": "object",
+              "title": "Context"
+            }
+          },
+          "type": "object",
+          "required": [
+            "loc",
+            "msg",
+            "type"
+          ],
+          "title": "ValidationError"
+        }
+      }
+    }
+  }
+}

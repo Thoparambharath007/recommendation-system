@@ -1,0 +1,16 @@
+{
+  "id": "thoparampandu/tshirt-vlm-check-full",
+  "title": "tshirt vlm check full",
+  "code_file": "Tshirt_VLM_Check.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": ["thoparampandu/tshirt-text-fields", "thoparampandu/tshirt-catalog-final-clean", "thoparampandu/tshirt-strict-second-pass-full", "thoparampandu/tshirt-catalog-finalize"],
+  "model_sources": []
+}

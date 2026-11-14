@@ -1,0 +1,68 @@
+{
+ "shoppers": 1024,
+ "queries_generated": 3072,
+ "coverage": {
+  "en/kaggle_qwen2.5-14b": 2251,
+  "zh/kaggle_qwen2.5-14b": 821
+ },
+ "evaluated": 3052,
+ "groups": {
+  "correct": 1156,
+  "defect": 260,
+  "by design": 66,
+  "acceptable": 622,
+  "possible defect": 866,
+  "review": 82
+ },
+ "outcomes": {
+  "Correct refusal": 461,
+  "Returned product breaks a requirement": 35,
+  "Empty: single-colour rule (colour not dominant)": 66,
+  "All returned products satisfy the request": 90,
+  "Clarification (vague/ambiguous request)": 622,
+  "Empty: catalog truly has no match": 605,
+  "Clarification for a searchable request": 601,
+  "Empty although catalog has candidates": 82,
+  "Empty: needs manual review": 82,
+  "Refusal without an unsupported attribute": 265,
+  "Wrong refusal: \"button shirt\" read as button colour": 141,
+  "Unsupported requirement ignored, products returned": 2
+ },
+ "first_pass": {
+  "Correct refusal": 442,
+  "Returned product breaks a requirement": 33,
+  "Empty: single-colour rule (colour not dominant)": 66,
+  "All returned products satisfy the request": 90,
+  "Clarification (vague/ambiguous request)": 278,
+  "Empty: catalog truly has no match": 600,
+  "Clarification for a searchable request": 223,
+  "Empty although catalog has candidates": 80,
+  "Empty: needs manual review": 82,
+  "Refusal without an unsupported attribute": 206,
+  "Wrong refusal: \"button shirt\" read as button colour": 138,
+  "Unsupported requirement ignored, products returned": 2
+ },
+ "llm_sample": {
+  "Clarification for a searchable request": 378,
+  "Clarification (vague/ambiguous request)": 344,
+  "Correct refusal": 19,
+  "Refusal without an unsupported attribute": 59,
+  "Wrong refusal: \"button shirt\" read as button colour": 3,
+  "Empty: catalog truly has no match": 5,
+  "Empty although catalog has candidates": 2,
+  "Returned product breaks a requirement": 2
+ },
+ "llm_models": {
+  "qwen2.5-14b-instruct-awq": 769
+ },
+ "violations_by_field": {
+  "non_garment_title": 12,
+  "pattern": 20,
+  "sleeve": 1,
+  "color": 2,
+  "pocket": 1,
+  "dominant_color": 1
+ },
+ "latency_det_median": 13.914,
+ "latency_llm_median": 37.453
+}

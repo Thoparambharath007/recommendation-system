@@ -1,4 +1,6 @@
-import io
+import os
+os.environ.setdefault('LLM_FIRST', '0')  # these tests cover the rules-first order; see test_llm_first.py
+import os
 import json
 from pathlib import Path
 import sys
@@ -12,7 +14,8 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / '.vendor'))
 from merge_vision import merge_frames
 from query_engine import Catalog, validate_sql
-from llm_sql import parse_plan, SQLGenerator
+from llm_sql import LLMClient, LLMError
+from search_intent import IntentGenerator, parse_intent
 from request_policy import single_color_intent
 from unittest.mock import patch
 
@@ -113,52 +116,67 @@ class SQLTests(unittest.TestCase):
             catalog.search("SELECT parent_asin FROM shirts WHERE average_rating >= 4")
 
 
+INTENT=json.dumps({'filters':[],'unsupported':[],'clarification':None})
+
+
+class FakeResponse:
+    def __init__(self,status_code=200,content=INTENT): self.status_code=status_code; self.content=content
+    def json(self): return {'choices':[{'message':{'content':self.content}}]}
+
+
+class FakeSession:
+    def __init__(self,*responses): self.responses=list(responses) or [FakeResponse()]; self.calls=0
+    def post(self,url,**kwargs):
+        self.sent=kwargs['json']; self.url=url; self.calls+=1
+        return self.responses.pop(0) if len(self.responses)>1 else self.responses[0]
+
+
 class LLMTests(unittest.TestCase):
+    def setUp(self):
+        # Keep the developer's local .env (JSON mode, model fallbacks) out of these unit tests.
+        cleaned={k:v for k,v in os.environ.items() if k not in ('LLM_JSON_MODE','LLM_MODEL_FALLBACKS')}
+        self._env=patch.dict('os.environ',cleaned,clear=True); self._env.start(); self.addCleanup(self._env.stop)
+
     def test_empty_or_nontext_model_content_is_rejected(self):
         for content in [None,{},'']:
-            with self.assertRaises(ValueError): parse_plan(content)
+            with self.assertRaises(ValueError): parse_intent(content)
 
     def test_nvidia_lightning_requests_direct_json_without_thinking(self):
-        class Response:
-            status_code = 200
-            def json(self): return {'choices':[{'message':{'content':'{"sql":"SELECT parent_asin FROM shirts","explanation":"All shirts","unsupported":[]}'}}]}
-        class Session:
-            def post(self,url,**kwargs): self.sent=kwargs['json']; return Response()
-        session=Session()
-        SQLGenerator(base_url='https://integrate.api.nvidia.com/v1',api_key='fixture',
+        session=FakeSession()
+        IntentGenerator(base_url='https://integrate.api.nvidia.com/v1',api_key='fixture',
             model='nvidia/nemotron-3.5-lightning-30b-a3b',session=session).generate('shirts',{})
         self.assertEqual(session.sent['chat_template_kwargs'],{'enable_thinking':False})
 
     def test_provider_keys_are_not_reused_across_endpoints(self):
         with patch.dict('os.environ', {'OPENAI_API_KEY':'openai-only'},clear=True):
-            self.assertEqual(SQLGenerator(base_url='https://integrate.api.nvidia.com/v1').api_key,'')
-            self.assertEqual(SQLGenerator(base_url='https://openrouter.ai/api/v1').api_key,'')
-            self.assertEqual(SQLGenerator(base_url='https://api.openai.com/v1').api_key,'openai-only')
+            self.assertEqual(LLMClient(base_url='https://integrate.api.nvidia.com/v1').api_key,'')
+            self.assertEqual(LLMClient(base_url='https://openrouter.ai/api/v1').api_key,'')
+            self.assertEqual(LLMClient(base_url='https://api.openai.com/v1').api_key,'openai-only')
         with patch.dict('os.environ', {'NVIDIA_API_KEY':'nvidia-only'},clear=True):
-            self.assertEqual(SQLGenerator(base_url='https://integrate.api.nvidia.com/v1').api_key,'nvidia-only')
-
-    def test_invalid_plan_and_unsupported_fields(self):
-        for raw in ['not json', '{"sql": 12}', '{"sql":"SELECT parent_asin FROM shirts","unsupported":"x"}']:
-            with self.assertRaises(ValueError): parse_plan(raw)
-        p = parse_plan('{"sql":"","explanation":"No button color field","unsupported":["button color"]}')
-        self.assertEqual(p['unsupported'], ['button color'])
+            self.assertEqual(LLMClient(base_url='https://integrate.api.nvidia.com/v1').api_key,'nvidia-only')
 
     def test_openai_compatible_adapter_uses_schema_and_preserves_query(self):
-        class Response:
-            status_code = 200
-            def json(self):
-                return {'choices':[{'message':{'content':json.dumps({'sql':'SELECT parent_asin FROM shirts',
-                         'explanation':'All shirts','unsupported':[]})}}]}
-        class Session:
-            def post(self, url, **kwargs):
-                self.sent = kwargs['json']; self.url = url
-                return Response()
-        session = Session()
-        generator = SQLGenerator(base_url='https://example.com/v1', api_key='test', model='test-model', session=session)
-        result = generator.generate('Find maroon shirts', {'columns':['parent_asin','color']})
+        session=FakeSession()
+        generator=IntentGenerator(base_url='https://example.com/v1', api_key='test', model='test-model', session=session)
+        result=generator.generate('Find maroon shirts', {'columns':['parent_asin','color']})
         self.assertEqual(session.sent['messages'][-1]['content'], 'Find maroon shirts')
         self.assertEqual(session.sent['response_format'], {'type':'json_object'})
-        self.assertEqual(result['sql'], 'SELECT parent_asin FROM shirts')
+        self.assertEqual(session.url,'https://example.com/v1/chat/completions')
+        self.assertEqual(result['filters'],[])
+
+    def test_transient_provider_status_is_retried_once(self):
+        with patch('llm_sql.time.sleep'):
+            session=FakeSession(FakeResponse(429),FakeResponse())
+            IntentGenerator(base_url='https://example.com/v1',api_key='k',model='m',session=session).generate('shirts',{})
+            self.assertEqual(session.calls,2)
+            session=FakeSession(FakeResponse(503))
+            with self.assertRaises(LLMError):
+                IntentGenerator(base_url='https://example.com/v1',api_key='k',model='m',session=session).generate('shirts',{})
+            self.assertEqual(session.calls,2)
+            session=FakeSession(FakeResponse(401))
+            with self.assertRaises(LLMError):
+                IntentGenerator(base_url='https://example.com/v1',api_key='k',model='m',session=session).generate('shirts',{})
+            self.assertEqual(session.calls,1)
 
 
 if __name__ == '__main__': unittest.main()

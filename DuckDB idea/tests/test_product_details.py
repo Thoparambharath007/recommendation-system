@@ -1,3 +1,5 @@
+import os
+os.environ.setdefault('LLM_FIRST', '0')  # these tests cover the rules-first order; see test_llm_first.py
 import sys
 from pathlib import Path
 import tempfile

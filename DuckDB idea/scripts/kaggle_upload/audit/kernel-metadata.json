@@ -1,0 +1,18 @@
+{
+  "id": "thoparampandu/tshirt-catalog-audit",
+  "title": "tshirt catalog audit",
+  "code_file": "Audit_Tshirt_Catalog.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "thoparampandu/tshirt-catalog-finalize",
+    "thoparampandu/tshirt-verification-v3-run"
+  ],
+  "model_sources": []
+}

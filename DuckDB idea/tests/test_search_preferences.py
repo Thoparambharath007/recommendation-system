@@ -1,3 +1,5 @@
+import os
+os.environ.setdefault('LLM_FIRST', '0')  # these tests cover the rules-first order; see test_llm_first.py
 from pathlib import Path
 import sys
 import tempfile
@@ -49,9 +51,7 @@ class PreferenceTests(unittest.TestCase):
             self.assertEqual(catalog.search(sql,sort='lowest_price',preferences={'office':True})['sort'],'lowest_price')
 
     def test_api_sends_only_required_constraints_to_llm(self):
-        plan = dict(sql="SELECT parent_asin FROM shirts WHERE color='black' AND price_inr_est < 1200",
-                    explanation='Black shirts under 1200 INR.',unsupported=[])
-        with patch('app.SQLGenerator.generate',return_value=plan) as generate, TestClient(app) as client:
+        with patch('app.local_plan',return_value=None), patch('app.IntentGenerator.generate',return_value={'filters':[{'field':'color','operator':'eq','values':['black'],'evidence':'black'}], 'unsupported':[], 'clarification':None}) as generate, TestClient(app) as client:
             response = client.post('/api/search',json={'query':'comfortable black shirt for office under 1200'})
             self.assertEqual(response.status_code,200,response.text)
             data=response.json()
@@ -63,18 +63,16 @@ class PreferenceTests(unittest.TestCase):
             self.assertIn('not guarantees',data['explanation'])
 
     def test_unsupported_required_attribute_is_still_rejected(self):
-        plan=dict(sql='',explanation='Button color unavailable',unsupported=['button color'])
-        with patch('app.SQLGenerator.generate',return_value=plan), TestClient(app) as client:
+        with patch('app.IntentGenerator.generate',side_effect=AssertionError('deterministic plan expected')), TestClient(app) as client:
             data=client.post('/api/search',json={'query':'comfortable black shirt with white buttons for office'}).json()
             self.assertEqual(data['mode'],'unsupported')
             self.assertEqual(data['products'],[])
 
     def test_preference_queries_do_not_inherit_unrequested_plain_filter(self):
-        plan=dict(sql="SELECT parent_asin FROM shirts WHERE color='black' AND pattern='plain'",
-                  explanation='Black shirts',unsupported=[])
-        with patch('app.SQLGenerator.generate',return_value=plan),TestClient(app) as client:
+        with patch('app.IntentGenerator.generate',side_effect=AssertionError('deterministic plan expected')),TestClient(app) as client:
             data=client.post('/api/search',json={'query':'black shirt for office'}).json()
-            expected=Catalog().search("SELECT parent_asin FROM shirts WHERE color='black'",dominant_color='black')['total_matches']
+            # 'shirt' names the shirt category; T-shirts are not shirts for this request.
+            expected=Catalog().search("SELECT parent_asin FROM shirts WHERE color='black'",dominant_color='black',category='shirt')['total_matches']
             self.assertEqual(data['total_matches'],expected)
             plain=client.post('/api/search',json={'query':'plain black shirt for office'}).json()
             self.assertTrue(all(p['pattern']=='plain' and p['color']=='black' for p in plain['products']))

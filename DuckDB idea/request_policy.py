@@ -4,14 +4,23 @@ from query_engine import COLOR_NAMES, validate_sql
 import sqlglot
 from sqlglot import exp
 
-ALIASES={'gray':'grey','sky blue':'light blue'}
+ALIASES={'gray':'grey','sky blue':'light blue','navy blue':'navy','dark blue':'navy','denim blue':'denim'}
 COLOR_PATTERN=re.compile(r'\b(?:'+ '|'.join(re.escape(c) for c in sorted(COLOR_NAMES|set(ALIASES),key=lambda c:(-len(c),c)))+r')\b',re.I)
+# 'denim' is both a recorded shade and a fabric. In shopper wording ("blue denim
+# shirt") it names the material; it is a color only when stated as one.
+DENIM_AS_COLOR=re.compile(r'\s*(?:colou?r(?:ed)?|shade|blue)\b',re.I)
+
+
+def color_matches(text):
+    """Color-name matches, excluding 'denim' used as a material."""
+    return [m for m in COLOR_PATTERN.finditer(text)
+            if m.group().lower()!='denim' or DENIM_AS_COLOR.match(text[m.end():])]
 
 
 def search_preferences(query):
     """Keep occasion/comfort as ranking hints rather than unavailable hard fields."""
-    text = re.sub(r'\b(shrt|shrit|officie|offce|uder)\b',
-                  lambda m: {'shrt':'shirt','shrit':'shirt','officie':'office','offce':'office','uder':'under'}[m.group().lower()],
+    text = re.sub(r'\b(shrt|shrit|officie|offce|uder|blak|sleve|cottn|shws|florl|chekered|stripped|stiped|strped|stripe[ds]?d|chequered|checkerd|whte|whit|blck|gren|grean|bleu|navey|tshrt|teeshirt)\b',
+                  lambda m: {'shrt':'shirt','shrit':'shirt','officie':'office','offce':'office','uder':'under','blak':'black','sleve':'sleeve','cottn':'cotton','shws':'show','florl':'floral','chekered':'checkered','stripped':'striped','stiped':'striped','strped':'striped','stripesd':'striped','striped':'striped','stripedd':'striped','chequered':'checkered','checkerd':'checkered','whte':'white','whit':'white','blck':'black','gren':'green','grean':'green','bleu':'blue','navey':'navy','tshrt':'t-shirt','teeshirt':'t-shirt'}.get(m.group().lower(),m.group()),
                   query, flags=re.I)
     preferences = {}
     for name, phrase in [('office', r'(?:office(?:\s+work)?|workplace|business\s+casual)'),
@@ -49,7 +58,7 @@ def single_color_intent(query):
     plain=bool(re.search(r'\b(?:plain|solid)\b',text))
     exclusive=bool(re.search(r'\b(?:only|single[- ]colou?red|monochrome)\b',text))
     if not (plain or exclusive) or re.search(r'\bnot\s+(?:plain|solid)\b',text):return None,False
-    matches=list(COLOR_PATTERN.finditer(text))
+    matches=color_matches(text)
     colors={ALIASES.get(m.group(),m.group()) for m in matches}
     if len(colors)!=1:return None,False
     for m in matches:
@@ -61,9 +70,31 @@ def single_color_intent(query):
 def dominant_color_intent(query):
     """A single positive shade means the shirt's predominant color."""
     text=query.lower()
-    matches=list(COLOR_PATTERN.finditer(text))
+    matches=color_matches(text)
     colors={ALIASES.get(m.group(),m.group()) for m in matches}
     if len(colors)!=1:return None
     for match in matches:
         if re.search(r'\b(?:not|except|exclude|excluding|without|no)\s*$',text[:match.start()]):return None
     return next(iter(colors))
+
+
+# Garment named in the request. "Shirt" means a (button/collared) shirt, "T-shirt"/"tee"
+# means a T-shirt; a request naming neither (or both) searches the whole catalog.
+TSHIRT_WORDS=re.compile(r'\b(?:t[ -]?shirts?|tee[ -]?shirts?|tshirts?|tees)\b|\btee\b(?![ -]?(?:time|box|off|up)\b)',re.I)
+SHIRT_ONLY_WORDS=re.compile(r'\b(?:shirts?|shrt|shrit|button[ -]?downs?|button[ -]?ups?|dress[ -]shirts?|polos?|blouses?)\b',re.I)
+CATEGORY_NEGATION=re.compile(r'\b(?:not|no|without|except|excluding|exclude|avoid|instead of)\s+(?:a\s+|an\s+|any\s+|the\s+)?$',re.I)
+
+
+def category_intent(query):
+    """Return 'tshirt', 'shirt' or None (no garment restriction)."""
+    text=str(query or '')
+    wanted=set();excluded=set()
+    for match in TSHIRT_WORDS.finditer(text):
+        (excluded if CATEGORY_NEGATION.search(text[:match.start()]) else wanted).add('tshirt')
+    remainder=TSHIRT_WORDS.sub(' ',text)
+    for match in SHIRT_ONLY_WORDS.finditer(remainder):
+        (excluded if CATEGORY_NEGATION.search(remainder[:match.start()]) else wanted).add('shirt')
+    wanted-=excluded
+    if len(wanted)==1:return next(iter(wanted))
+    if not wanted and len(excluded)==1:return ({'shirt','tshirt'}-excluded).pop()
+    return None

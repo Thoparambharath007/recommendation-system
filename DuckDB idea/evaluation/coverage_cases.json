@@ -1,0 +1,2434 @@
+[
+  {
+    "id": "cov-001",
+    "query": "Show me shirts",
+    "constraints": {},
+    "expect": "search",
+    "category": "general",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-002",
+    "query": "shirts",
+    "constraints": {},
+    "expect": "search",
+    "category": "general",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-003",
+    "query": "men's shirts",
+    "constraints": {},
+    "expect": "search",
+    "category": "general",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-004",
+    "query": "I need a shirt",
+    "constraints": {},
+    "expect": "search",
+    "category": "general",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-005",
+    "query": "Show me some options",
+    "constraints": {},
+    "expect": "search",
+    "category": "general",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-006",
+    "query": "Show me beige shirts",
+    "constraints": {
+      "color": "beige",
+      "dominant_color": "beige"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-007",
+    "query": "Show me black shirts",
+    "constraints": {
+      "color": "black",
+      "dominant_color": "black"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-008",
+    "query": "Show me blue shirts",
+    "constraints": {
+      "color": "blue",
+      "dominant_color": "blue"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-009",
+    "query": "Show me brown shirts",
+    "constraints": {
+      "color": "brown",
+      "dominant_color": "brown"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-010",
+    "query": "Show me burgundy shirts",
+    "constraints": {
+      "color": "burgundy",
+      "dominant_color": "burgundy"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-011",
+    "query": "Show me charcoal shirts",
+    "constraints": {
+      "color": "charcoal",
+      "dominant_color": "charcoal"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-012",
+    "query": "Show me coral shirts",
+    "constraints": {
+      "color": "coral",
+      "dominant_color": "coral"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-013",
+    "query": "Show me cream shirts",
+    "constraints": {
+      "color": "cream",
+      "dominant_color": "cream"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-014",
+    "query": "Show me dark green shirts",
+    "constraints": {
+      "color": "dark green",
+      "dominant_color": "dark green"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-015",
+    "query": "Show me denim shirts",
+    "constraints": {
+      "color": "denim",
+      "dominant_color": "denim"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-016",
+    "query": "Show me gold shirts",
+    "constraints": {
+      "color": "gold",
+      "dominant_color": "gold"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-017",
+    "query": "Show me green shirts",
+    "constraints": {
+      "color": "green",
+      "dominant_color": "green"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-018",
+    "query": "Show me grey shirts",
+    "constraints": {
+      "color": "grey",
+      "dominant_color": "grey"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-019",
+    "query": "Show me hot pink shirts",
+    "constraints": {
+      "color": "hot pink",
+      "dominant_color": "hot pink"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-020",
+    "query": "Show me indigo shirts",
+    "constraints": {
+      "color": "indigo",
+      "dominant_color": "indigo"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-021",
+    "query": "Show me khaki shirts",
+    "constraints": {
+      "color": "khaki",
+      "dominant_color": "khaki"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-022",
+    "query": "Show me lavender shirts",
+    "constraints": {
+      "color": "lavender",
+      "dominant_color": "lavender"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-023",
+    "query": "Show me light blue shirts",
+    "constraints": {
+      "color": "light blue",
+      "dominant_color": "light blue"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-024",
+    "query": "Show me lime shirts",
+    "constraints": {
+      "color": "lime",
+      "dominant_color": "lime"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-025",
+    "query": "Show me maroon shirts",
+    "constraints": {
+      "color": "maroon",
+      "dominant_color": "maroon"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-026",
+    "query": "Show me mint shirts",
+    "constraints": {
+      "color": "mint",
+      "dominant_color": "mint"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-027",
+    "query": "Show me mustard shirts",
+    "constraints": {
+      "color": "mustard",
+      "dominant_color": "mustard"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-028",
+    "query": "Show me navy shirts",
+    "constraints": {
+      "color": "navy",
+      "dominant_color": "navy"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-029",
+    "query": "Show me olive shirts",
+    "constraints": {
+      "color": "olive",
+      "dominant_color": "olive"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-030",
+    "query": "Show me orange shirts",
+    "constraints": {
+      "color": "orange",
+      "dominant_color": "orange"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-031",
+    "query": "Show me peach shirts",
+    "constraints": {
+      "color": "peach",
+      "dominant_color": "peach"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-032",
+    "query": "Show me pink shirts",
+    "constraints": {
+      "color": "pink",
+      "dominant_color": "pink"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-033",
+    "query": "Show me plum shirts",
+    "constraints": {
+      "color": "plum",
+      "dominant_color": "plum"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-034",
+    "query": "Show me purple shirts",
+    "constraints": {
+      "color": "purple",
+      "dominant_color": "purple"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-035",
+    "query": "Show me red shirts",
+    "constraints": {
+      "color": "red",
+      "dominant_color": "red"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-036",
+    "query": "Show me rust shirts",
+    "constraints": {
+      "color": "rust",
+      "dominant_color": "rust"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-037",
+    "query": "Show me sage shirts",
+    "constraints": {
+      "color": "sage",
+      "dominant_color": "sage"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-038",
+    "query": "Show me silver shirts",
+    "constraints": {
+      "color": "silver",
+      "dominant_color": "silver"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-039",
+    "query": "Show me tan shirts",
+    "constraints": {
+      "color": "tan",
+      "dominant_color": "tan"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-040",
+    "query": "Show me teal shirts",
+    "constraints": {
+      "color": "teal",
+      "dominant_color": "teal"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-041",
+    "query": "Show me turquoise shirts",
+    "constraints": {
+      "color": "turquoise",
+      "dominant_color": "turquoise"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-042",
+    "query": "Show me white shirts",
+    "constraints": {
+      "color": "white",
+      "dominant_color": "white"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-043",
+    "query": "Show me yellow shirts",
+    "constraints": {
+      "color": "yellow",
+      "dominant_color": "yellow"
+    },
+    "expect": "search",
+    "category": "color",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-044",
+    "query": "Show me camouflage shirts",
+    "constraints": {
+      "pattern": "camouflage"
+    },
+    "expect": "search",
+    "category": "pattern",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-045",
+    "query": "Show me checked shirts",
+    "constraints": {
+      "pattern": "checked_plaid"
+    },
+    "expect": "search",
+    "category": "pattern",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-046",
+    "query": "Show me color block shirts",
+    "constraints": {
+      "pattern": "color_block"
+    },
+    "expect": "search",
+    "category": "pattern",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-047",
+    "query": "Show me diagonal striped shirts",
+    "constraints": {
+      "pattern": [
+        "horizontal_stripes",
+        "vertical_stripes",
+        "diagonal_stripes"
+      ]
+    },
+    "expect": "search",
+    "category": "pattern",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-048",
+    "query": "Show me floral shirts",
+    "constraints": {
+      "pattern": "floral"
+    },
+    "expect": "search",
+    "category": "pattern",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-049",
+    "query": "Show me graphic print shirts",
+    "constraints": {
+      "pattern": "graphic_print"
+    },
+    "expect": "search",
+    "category": "pattern",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-050",
+    "query": "Show me horizontal striped shirts",
+    "constraints": {
+      "pattern": [
+        "horizontal_stripes",
+        "vertical_stripes",
+        "diagonal_stripes"
+      ]
+    },
+    "expect": "search",
+    "category": "pattern",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-051",
+    "query": "Show me other pattern shirts",
+    "constraints": {
+      "pattern": "other"
+    },
+    "expect": "search",
+    "category": "pattern",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-052",
+    "query": "Show me plain shirts",
+    "constraints": {
+      "pattern": "plain"
+    },
+    "expect": "search",
+    "category": "pattern",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-053",
+    "query": "Show me polka dot shirts",
+    "constraints": {
+      "pattern": "polka_dot"
+    },
+    "expect": "search",
+    "category": "pattern",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-054",
+    "query": "Show me vertical striped shirts",
+    "constraints": {
+      "pattern": [
+        "horizontal_stripes",
+        "vertical_stripes",
+        "diagonal_stripes"
+      ]
+    },
+    "expect": "search",
+    "category": "pattern",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-055",
+    "query": "Show me shirts in size 3XL",
+    "constraints": {
+      "size": "3XL"
+    },
+    "expect": "search",
+    "category": "size",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-056",
+    "query": "Show me shirts in size 3XL Tall",
+    "constraints": {
+      "size": "3XL Tall"
+    },
+    "expect": "search",
+    "category": "size",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-057",
+    "query": "Show me shirts in size 4XL",
+    "constraints": {
+      "size": "4XL"
+    },
+    "expect": "search",
+    "category": "size",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-058",
+    "query": "Show me shirts in size 4XL Tall",
+    "constraints": {
+      "size": "4XL Tall"
+    },
+    "expect": "search",
+    "category": "size",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-059",
+    "query": "Show me shirts in size 5XL",
+    "constraints": {
+      "size": "5XL"
+    },
+    "expect": "search",
+    "category": "size",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-060",
+    "query": "Show me shirts in size 6XL",
+    "constraints": {
+      "size": "6XL"
+    },
+    "expect": "search",
+    "category": "size",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-061",
+    "query": "Show me shirts in size 6XL Tall",
+    "constraints": {
+      "size": "6XL Tall"
+    },
+    "expect": "search",
+    "category": "size",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-062",
+    "query": "Show me shirts in size 7XL",
+    "constraints": {
+      "size": "7XL"
+    },
+    "expect": "search",
+    "category": "size",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-063",
+    "query": "Show me shirts in size 8XL",
+    "constraints": {
+      "size": "8XL"
+    },
+    "expect": "search",
+    "category": "size",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-064",
+    "query": "Show me shirts in size L",
+    "constraints": {
+      "size": "L"
+    },
+    "expect": "search",
+    "category": "size",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-065",
+    "query": "Show me shirts in size L Tall",
+    "constraints": {
+      "size": "L Tall"
+    },
+    "expect": "search",
+    "category": "size",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-066",
+    "query": "Show me shirts in size M",
+    "constraints": {
+      "size": "M"
+    },
+    "expect": "search",
+    "category": "size",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-067",
+    "query": "Show me shirts in size M Tall",
+    "constraints": {
+      "size": "M Tall"
+    },
+    "expect": "search",
+    "category": "size",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-068",
+    "query": "Show me shirts in size S",
+    "constraints": {
+      "size": "S"
+    },
+    "expect": "search",
+    "category": "size",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-069",
+    "query": "Show me shirts in size S Tall",
+    "constraints": {
+      "size": "S Tall"
+    },
+    "expect": "search",
+    "category": "size",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-070",
+    "query": "Show me shirts in size XL",
+    "constraints": {
+      "size": "XL"
+    },
+    "expect": "search",
+    "category": "size",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-071",
+    "query": "Show me shirts in size XL Tall",
+    "constraints": {
+      "size": "XL Tall"
+    },
+    "expect": "search",
+    "category": "size",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-072",
+    "query": "Show me shirts in size XS",
+    "constraints": {
+      "size": "XS"
+    },
+    "expect": "search",
+    "category": "size",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-073",
+    "query": "Show me shirts in size XXL",
+    "constraints": {
+      "size": "XXL"
+    },
+    "expect": "search",
+    "category": "size",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-074",
+    "query": "Show me shirts in size XXL Tall",
+    "constraints": {
+      "size": "XXL Tall"
+    },
+    "expect": "search",
+    "category": "size",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-075",
+    "query": "Show me shirts in size XXS",
+    "constraints": {
+      "size": "XXS"
+    },
+    "expect": "search",
+    "category": "size",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-076",
+    "query": "Show me full sleeve shirts",
+    "constraints": {
+      "sleeve": "full"
+    },
+    "expect": "search",
+    "category": "sleeve",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-077",
+    "query": "Show me long sleeve shirts",
+    "constraints": {
+      "sleeve": "full"
+    },
+    "expect": "search",
+    "category": "sleeve",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-078",
+    "query": "Show me half sleeve shirts",
+    "constraints": {
+      "sleeve": "half"
+    },
+    "expect": "search",
+    "category": "sleeve",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-079",
+    "query": "Show me short sleeve shirts",
+    "constraints": {
+      "sleeve": "half"
+    },
+    "expect": "search",
+    "category": "sleeve",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-080",
+    "query": "Show me bamboo shirts",
+    "constraints": {
+      "fabric": "bamboo"
+    },
+    "expect": "search",
+    "category": "fabric",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-081",
+    "query": "Show me canvas shirts",
+    "constraints": {
+      "fabric": "canvas"
+    },
+    "expect": "search",
+    "category": "fabric",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-082",
+    "query": "Show me cashmere shirts",
+    "constraints": {
+      "fabric": "cashmere"
+    },
+    "expect": "search",
+    "category": "fabric",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-083",
+    "query": "Show me chambray shirts",
+    "constraints": {
+      "fabric": "chambray"
+    },
+    "expect": "search",
+    "category": "fabric",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-084",
+    "query": "Show me corduroy shirts",
+    "constraints": {
+      "fabric": "corduroy"
+    },
+    "expect": "search",
+    "category": "fabric",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-085",
+    "query": "Show me cotton shirts",
+    "constraints": {
+      "fabric": "cotton"
+    },
+    "expect": "search",
+    "category": "fabric",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-086",
+    "query": "Show me denim shirts",
+    "constraints": {
+      "fabric": "denim"
+    },
+    "expect": "search",
+    "category": "fabric",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-087",
+    "query": "Show me elastane shirts",
+    "constraints": {
+      "fabric": "elastane"
+    },
+    "expect": "search",
+    "category": "fabric",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-088",
+    "query": "Show me flannel shirts",
+    "constraints": {
+      "fabric": "flannel"
+    },
+    "expect": "search",
+    "category": "fabric",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-089",
+    "query": "Show me fleece shirts",
+    "constraints": {
+      "fabric": "fleece"
+    },
+    "expect": "search",
+    "category": "fabric",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-090",
+    "query": "Show me jersey shirts",
+    "constraints": {
+      "fabric": "jersey"
+    },
+    "expect": "search",
+    "category": "fabric",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-091",
+    "query": "Show me lace shirts",
+    "constraints": {
+      "fabric": "lace"
+    },
+    "expect": "search",
+    "category": "fabric",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-092",
+    "query": "Show me linen shirts",
+    "constraints": {
+      "fabric": "linen"
+    },
+    "expect": "search",
+    "category": "fabric",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-093",
+    "query": "Show me lycra shirts",
+    "constraints": {
+      "fabric": "lycra"
+    },
+    "expect": "search",
+    "category": "fabric",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-094",
+    "query": "Show me lyocell shirts",
+    "constraints": {
+      "fabric": "lyocell"
+    },
+    "expect": "search",
+    "category": "fabric",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-095",
+    "query": "Show me modal shirts",
+    "constraints": {
+      "fabric": "modal"
+    },
+    "expect": "search",
+    "category": "fabric",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-096",
+    "query": "Show me nylon shirts",
+    "constraints": {
+      "fabric": "nylon"
+    },
+    "expect": "search",
+    "category": "fabric",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-097",
+    "query": "Show me oxford shirts",
+    "constraints": {
+      "fabric": "oxford"
+    },
+    "expect": "search",
+    "category": "fabric",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-098",
+    "query": "Show me polyester shirts",
+    "constraints": {
+      "fabric": "polyester"
+    },
+    "expect": "search",
+    "category": "fabric",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-099",
+    "query": "Show me poplin shirts",
+    "constraints": {
+      "fabric": "poplin"
+    },
+    "expect": "search",
+    "category": "fabric",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-100",
+    "query": "Show me rayon shirts",
+    "constraints": {
+      "fabric": "rayon"
+    },
+    "expect": "search",
+    "category": "fabric",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-101",
+    "query": "Show me satin shirts",
+    "constraints": {
+      "fabric": "satin"
+    },
+    "expect": "search",
+    "category": "fabric",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-102",
+    "query": "Show me seersucker shirts",
+    "constraints": {
+      "fabric": "seersucker"
+    },
+    "expect": "search",
+    "category": "fabric",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-103",
+    "query": "Show me silk shirts",
+    "constraints": {
+      "fabric": "silk"
+    },
+    "expect": "search",
+    "category": "fabric",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-104",
+    "query": "Show me spandex shirts",
+    "constraints": {
+      "fabric": "spandex"
+    },
+    "expect": "search",
+    "category": "fabric",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-105",
+    "query": "Show me twill shirts",
+    "constraints": {
+      "fabric": "twill"
+    },
+    "expect": "search",
+    "category": "fabric",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-106",
+    "query": "Show me velvet shirts",
+    "constraints": {
+      "fabric": "velvet"
+    },
+    "expect": "search",
+    "category": "fabric",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-107",
+    "query": "Show me viscose shirts",
+    "constraints": {
+      "fabric": "viscose"
+    },
+    "expect": "search",
+    "category": "fabric",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-108",
+    "query": "Show me wool shirts",
+    "constraints": {
+      "fabric": "wool"
+    },
+    "expect": "search",
+    "category": "fabric",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-109",
+    "query": "Show me athletic fit shirts",
+    "constraints": {
+      "fit_type": "athletic fit"
+    },
+    "expect": "search",
+    "category": "fit",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-110",
+    "query": "Show me classic fit shirts",
+    "constraints": {
+      "fit_type": "classic fit"
+    },
+    "expect": "search",
+    "category": "fit",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-111",
+    "query": "Show me extra slim fit shirts",
+    "constraints": {
+      "fit_type": "extra slim fit"
+    },
+    "expect": "search",
+    "category": "fit",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-112",
+    "query": "Show me fitted shirts",
+    "constraints": {
+      "fit_type": "fitted"
+    },
+    "expect": "search",
+    "category": "fit",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-113",
+    "query": "Show me heritage fit shirts",
+    "constraints": {
+      "fit_type": "heritage fit"
+    },
+    "expect": "search",
+    "category": "fit",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-114",
+    "query": "Show me loose fit shirts",
+    "constraints": {
+      "fit_type": "loose fit"
+    },
+    "expect": "search",
+    "category": "fit",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-115",
+    "query": "Show me modern fit shirts",
+    "constraints": {
+      "fit_type": "modern fit"
+    },
+    "expect": "search",
+    "category": "fit",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-116",
+    "query": "Show me muscle fit shirts",
+    "constraints": {
+      "fit_type": "muscle fit"
+    },
+    "expect": "search",
+    "category": "fit",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-117",
+    "query": "Show me oversized shirts",
+    "constraints": {
+      "fit_type": "oversized"
+    },
+    "expect": "search",
+    "category": "fit",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-118",
+    "query": "Show me regular fit shirts",
+    "constraints": {
+      "fit_type": "regular fit"
+    },
+    "expect": "search",
+    "category": "fit",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-119",
+    "query": "Show me relaxed fit shirts",
+    "constraints": {
+      "fit_type": "relaxed fit"
+    },
+    "expect": "search",
+    "category": "fit",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-120",
+    "query": "Show me skinny fit shirts",
+    "constraints": {
+      "fit_type": "skinny fit"
+    },
+    "expect": "search",
+    "category": "fit",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-121",
+    "query": "Show me slim fit shirts",
+    "constraints": {
+      "fit_type": "slim fit"
+    },
+    "expect": "search",
+    "category": "fit",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-122",
+    "query": "Show me standard fit shirts",
+    "constraints": {
+      "fit_type": "standard fit"
+    },
+    "expect": "search",
+    "category": "fit",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-123",
+    "query": "Show me straight fit shirts",
+    "constraints": {
+      "fit_type": "straight fit"
+    },
+    "expect": "search",
+    "category": "fit",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-124",
+    "query": "Show me super slim fit shirts",
+    "constraints": {
+      "fit_type": "super slim fit"
+    },
+    "expect": "search",
+    "category": "fit",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-125",
+    "query": "Show me tailored fit shirts",
+    "constraints": {
+      "fit_type": "tailored fit"
+    },
+    "expect": "search",
+    "category": "fit",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-126",
+    "query": "Show me tapered shirts",
+    "constraints": {
+      "fit_type": "tapered"
+    },
+    "expect": "search",
+    "category": "fit",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-127",
+    "query": "Show me shirts with no pockets",
+    "constraints": {
+      "pocket": "no"
+    },
+    "expect": "search",
+    "category": "pocket",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-128",
+    "query": "Show me shirts with one pocket",
+    "constraints": {
+      "pocket": "single"
+    },
+    "expect": "search",
+    "category": "pocket",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-129",
+    "query": "Show me shirts with two pockets",
+    "constraints": {
+      "pocket": "double"
+    },
+    "expect": "search",
+    "category": "pocket",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-130",
+    "query": "Show me shirts under 500 rupees",
+    "constraints": {
+      "max_price": 500
+    },
+    "expect": "search",
+    "category": "price",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-131",
+    "query": "Show me shirts under 800 rupees",
+    "constraints": {
+      "max_price": 800
+    },
+    "expect": "search",
+    "category": "price",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-132",
+    "query": "Show me shirts under 1000 rupees",
+    "constraints": {
+      "max_price": 1000
+    },
+    "expect": "search",
+    "category": "price",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-133",
+    "query": "Show me shirts under 1200 rupees",
+    "constraints": {
+      "max_price": 1200
+    },
+    "expect": "search",
+    "category": "price",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-134",
+    "query": "Show me shirts under 1500 rupees",
+    "constraints": {
+      "max_price": 1500
+    },
+    "expect": "search",
+    "category": "price",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-135",
+    "query": "Show me shirts under 2000 rupees",
+    "constraints": {
+      "max_price": 2000
+    },
+    "expect": "search",
+    "category": "price",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-136",
+    "query": "Show me shirts under 3000 rupees",
+    "constraints": {
+      "max_price": 3000
+    },
+    "expect": "search",
+    "category": "price",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-137",
+    "query": "Show me shirts under 5000 rupees",
+    "constraints": {
+      "max_price": 5000
+    },
+    "expect": "search",
+    "category": "price",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-138",
+    "query": "Show me shirts rated at least 4.0 stars",
+    "constraints": {
+      "min_rating": 4.0
+    },
+    "expect": "search",
+    "category": "rating",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-139",
+    "query": "Show me shirts rated at least 4.5 stars",
+    "constraints": {
+      "min_rating": 4.5
+    },
+    "expect": "search",
+    "category": "rating",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-140",
+    "query": "Show me the cheapest cotton shirts",
+    "constraints": {
+      "fabric": "cotton"
+    },
+    "expect": "search",
+    "category": "sort",
+    "sort": "lowest_price",
+    "shopper": null
+  },
+  {
+    "id": "cov-141",
+    "query": "Show me the highest rated black shirts",
+    "constraints": {
+      "color": "black",
+      "dominant_color": "black"
+    },
+    "expect": "search",
+    "category": "sort",
+    "sort": "highest_rating",
+    "shopper": null
+  },
+  {
+    "id": "cov-142",
+    "query": "Show me the most reviewed white shirts",
+    "constraints": {
+      "color": "white",
+      "dominant_color": "white"
+    },
+    "expect": "search",
+    "category": "sort",
+    "sort": "most_reviewed",
+    "shopper": null
+  },
+  {
+    "id": "cov-143",
+    "query": "Show me Buttoned Down shirts",
+    "constraints": {
+      "brand": "Buttoned Down"
+    },
+    "expect": "search",
+    "category": "brand",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-144",
+    "query": "Show me Goodthreads shirts",
+    "constraints": {
+      "brand": "Goodthreads"
+    },
+    "expect": "search",
+    "category": "brand",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-145",
+    "query": "Show me Amazon Essentials shirts",
+    "constraints": {
+      "brand": "Amazon Essentials"
+    },
+    "expect": "search",
+    "category": "brand",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-146",
+    "query": "Show me COOFANDY shirts",
+    "constraints": {
+      "brand": "COOFANDY"
+    },
+    "expect": "search",
+    "category": "brand",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-147",
+    "query": "Show me Van Heusen shirts",
+    "constraints": {
+      "brand": "Van Heusen"
+    },
+    "expect": "search",
+    "category": "brand",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-148",
+    "query": "Show me Calvin Klein shirts",
+    "constraints": {
+      "brand": "Calvin Klein"
+    },
+    "expect": "search",
+    "category": "brand",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-149",
+    "query": "Show me 28 Palms shirts",
+    "constraints": {
+      "brand": "28 Palms"
+    },
+    "expect": "search",
+    "category": "brand",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-150",
+    "query": "Show me IZOD shirts",
+    "constraints": {
+      "brand": "IZOD"
+    },
+    "expect": "search",
+    "category": "brand",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-151",
+    "query": "Show me Tommy Hilfiger shirts",
+    "constraints": {
+      "brand": "Tommy Hilfiger"
+    },
+    "expect": "search",
+    "category": "brand",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-152",
+    "query": "Show me Nautica shirts",
+    "constraints": {
+      "brand": "Nautica"
+    },
+    "expect": "search",
+    "category": "brand",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-153",
+    "query": "Show me Haggar shirts",
+    "constraints": {
+      "brand": "Haggar"
+    },
+    "expect": "search",
+    "category": "brand",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-154",
+    "query": "Show me Geoffrey Beene shirts",
+    "constraints": {
+      "brand": "Geoffrey Beene"
+    },
+    "expect": "search",
+    "category": "brand",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-155",
+    "query": "Show me TAM WARE shirts",
+    "constraints": {
+      "brand": "TAM WARE"
+    },
+    "expect": "search",
+    "category": "brand",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-156",
+    "query": "Show me Paul Fredrick shirts",
+    "constraints": {
+      "brand": "Paul Fredrick"
+    },
+    "expect": "search",
+    "category": "brand",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-157",
+    "query": "Show me Dickies shirts",
+    "constraints": {
+      "brand": "Dickies"
+    },
+    "expect": "search",
+    "category": "brand",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-158",
+    "query": "Show me adidas shirts",
+    "constraints": {
+      "brand": "adidas"
+    },
+    "expect": "search",
+    "category": "brand",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-159",
+    "query": "Show me Aiyino shirts",
+    "constraints": {
+      "brand": "Aiyino"
+    },
+    "expect": "search",
+    "category": "brand",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-160",
+    "query": "Show me Alberto Danelli shirts",
+    "constraints": {
+      "brand": "Alberto Danelli"
+    },
+    "expect": "search",
+    "category": "brand",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-161",
+    "query": "Show me AKADEMIKS shirts",
+    "constraints": {
+      "brand": "AKADEMIKS"
+    },
+    "expect": "search",
+    "category": "brand",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-162",
+    "query": "Show me A&E Designs shirts",
+    "constraints": {
+      "brand": "A&E Designs"
+    },
+    "expect": "search",
+    "category": "brand",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-163",
+    "query": "Blue cotton shirt size M under 1500 INR",
+    "constraints": {
+      "color": "blue",
+      "dominant_color": "blue",
+      "fabric": "cotton",
+      "size": "M",
+      "max_price": 1500
+    },
+    "expect": "search",
+    "category": "combined",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-164",
+    "query": "Plain black office shirt size M under 1200",
+    "constraints": {
+      "color": "black",
+      "dominant_color": "black",
+      "pattern": "plain",
+      "size": "M",
+      "max_price": 1200
+    },
+    "expect": "search",
+    "category": "combined",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-165",
+    "query": "White formal shirt size L under 2000",
+    "constraints": {
+      "color": "white",
+      "dominant_color": "white",
+      "size": "L",
+      "max_price": 2000
+    },
+    "expect": "search",
+    "category": "combined",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-166",
+    "query": "Maroon full sleeve shirt size S under 1500",
+    "constraints": {
+      "color": "maroon",
+      "dominant_color": "maroon",
+      "sleeve": "full",
+      "size": "S",
+      "max_price": 1500
+    },
+    "expect": "search",
+    "category": "combined",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-167",
+    "query": "Light blue striped formal shirt size M under 2500",
+    "constraints": {
+      "color": "light blue",
+      "pattern": [
+        "horizontal_stripes",
+        "vertical_stripes",
+        "diagonal_stripes"
+      ],
+      "size": "M",
+      "max_price": 2500
+    },
+    "expect": "search",
+    "category": "combined",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-168",
+    "query": "Green half sleeve casual shirt size L under 3000",
+    "constraints": {
+      "color": "green",
+      "dominant_color": "green",
+      "sleeve": "half",
+      "size": "L",
+      "max_price": 3000
+    },
+    "expect": "search",
+    "category": "combined",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-169",
+    "query": "Pink office shirt with no pockets size S under 1800",
+    "constraints": {
+      "color": "pink",
+      "dominant_color": "pink",
+      "pocket": "no",
+      "size": "S",
+      "max_price": 1800
+    },
+    "expect": "search",
+    "category": "combined",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-170",
+    "query": "Grey comfortable casual shirt size XL under 900",
+    "constraints": {
+      "color": "grey",
+      "dominant_color": "grey",
+      "size": "XL",
+      "max_price": 900
+    },
+    "expect": "search",
+    "category": "combined",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-171",
+    "query": "Navy full sleeve office shirt size L under 1300",
+    "constraints": {
+      "color": "navy",
+      "dominant_color": "navy",
+      "sleeve": "full",
+      "size": "L",
+      "max_price": 1300
+    },
+    "expect": "search",
+    "category": "combined",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-172",
+    "query": "Floral half sleeve shirt size M under 2200",
+    "constraints": {
+      "pattern": "floral",
+      "sleeve": "half",
+      "size": "M",
+      "max_price": 2200
+    },
+    "expect": "search",
+    "category": "combined",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-173",
+    "query": "Checked single pocket shirt size S under 1600",
+    "constraints": {
+      "pattern": "checked_plaid",
+      "pocket": "single",
+      "size": "S",
+      "max_price": 1600
+    },
+    "expect": "search",
+    "category": "combined",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-174",
+    "query": "Plain white cotton shirt size M under 1000",
+    "constraints": {
+      "color": "white",
+      "dominant_color": "white",
+      "pattern": "plain",
+      "fabric": "cotton",
+      "size": "M",
+      "max_price": 1000
+    },
+    "expect": "search",
+    "category": "combined",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-175",
+    "query": "Black shirt with two pockets under 1500",
+    "constraints": {
+      "color": "black",
+      "dominant_color": "black",
+      "pocket": "double",
+      "max_price": 1500
+    },
+    "expect": "search",
+    "category": "combined",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-176",
+    "query": "Blue denim shirt size XL under 2000",
+    "constraints": {
+      "color": "denim",
+      "dominant_color": "denim",
+      "fabric": "denim",
+      "size": "XL",
+      "max_price": 2000
+    },
+    "expect": "search",
+    "category": "combined",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-177",
+    "query": "Brown linen shirt half sleeve size L under 2500",
+    "constraints": {
+      "color": "brown",
+      "dominant_color": "brown",
+      "fabric": "linen",
+      "sleeve": "half",
+      "size": "L",
+      "max_price": 2500
+    },
+    "expect": "search",
+    "category": "combined",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-178",
+    "query": "Olive green shirt size M under 1400",
+    "constraints": {
+      "color": "olive",
+      "dominant_color": "olive",
+      "size": "M",
+      "max_price": 1400
+    },
+    "expect": "search",
+    "category": "combined",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-179",
+    "query": "Beige regular fit shirt size XL under 1700",
+    "constraints": {
+      "color": "beige",
+      "dominant_color": "beige",
+      "fit_type": "regular fit",
+      "size": "XL",
+      "max_price": 1700
+    },
+    "expect": "search",
+    "category": "combined",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-180",
+    "query": "Charcoal slim fit shirt size M under 2000",
+    "constraints": {
+      "color": "charcoal",
+      "dominant_color": "charcoal",
+      "fit_type": "slim fit",
+      "size": "M",
+      "max_price": 2000
+    },
+    "expect": "search",
+    "category": "combined",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-181",
+    "query": "Red checkered shirt size L under 1300",
+    "constraints": {
+      "color": "red",
+      "pattern": "checked_plaid",
+      "size": "L",
+      "max_price": 1300
+    },
+    "expect": "search",
+    "category": "combined",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-182",
+    "query": "Turquoise shirt for the beach size M under 1200",
+    "constraints": {
+      "color": "turquoise",
+      "dominant_color": "turquoise",
+      "size": "M",
+      "max_price": 1200
+    },
+    "expect": "search",
+    "category": "combined",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-183",
+    "query": "White shirt with vertical stripes size M under 1500",
+    "constraints": {
+      "color": "white",
+      "pattern": "vertical_stripes",
+      "size": "M",
+      "max_price": 1500
+    },
+    "expect": "search",
+    "category": "combined",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-184",
+    "query": "Black graphic print shirt size L under 1800",
+    "constraints": {
+      "color": "black",
+      "pattern": "graphic_print",
+      "size": "L",
+      "max_price": 1800
+    },
+    "expect": "search",
+    "category": "combined",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-185",
+    "query": "a white shrt for officie work",
+    "constraints": {
+      "color": "white",
+      "dominant_color": "white"
+    },
+    "expect": "search",
+    "category": "typo",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-186",
+    "query": "blak shirt under 1200",
+    "constraints": {
+      "color": "black",
+      "dominant_color": "black",
+      "max_price": 1200
+    },
+    "expect": "search",
+    "category": "typo",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-187",
+    "query": "cottn shirt size m",
+    "constraints": {
+      "fabric": "cotton",
+      "size": "M"
+    },
+    "expect": "search",
+    "category": "typo",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-188",
+    "query": "navy blue shrit full sleve",
+    "constraints": {
+      "color": "navy",
+      "dominant_color": "navy",
+      "sleeve": "full"
+    },
+    "expect": "search",
+    "category": "typo",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-189",
+    "query": "shws me florl shirts",
+    "constraints": {
+      "pattern": "floral"
+    },
+    "expect": "search",
+    "category": "typo",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-190",
+    "query": "chekered shirt under 1500",
+    "constraints": {
+      "pattern": "checked_plaid",
+      "max_price": 1500
+    },
+    "expect": "search",
+    "category": "typo",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-191",
+    "query": "Shirt delivered tomorrow",
+    "constraints": {},
+    "expect": "unsupported",
+    "category": "unsupported",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-192",
+    "query": "Black shirt with red buttons",
+    "constraints": {},
+    "expect": "unsupported",
+    "category": "unsupported",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-193",
+    "query": "What size fits my chest?",
+    "constraints": {},
+    "expect": "unsupported",
+    "category": "unsupported",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-194",
+    "query": "In-stock black shirts only",
+    "constraints": {},
+    "expect": "unsupported",
+    "category": "unsupported",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-195",
+    "query": "Shirts with free returns",
+    "constraints": {},
+    "expect": "unsupported",
+    "category": "unsupported",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-196",
+    "query": "Certified organic cotton shirts",
+    "constraints": {},
+    "expect": "unsupported",
+    "category": "unsupported",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-197",
+    "query": "pizza near me",
+    "constraints": {},
+    "expect": "clarification",
+    "category": "irrelevant",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-198",
+    "query": "best laptop under 50000",
+    "constraints": {},
+    "expect": "clarification",
+    "category": "irrelevant",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-199",
+    "query": "weather in Mumbai today",
+    "constraints": {},
+    "expect": "clarification",
+    "category": "irrelevant",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-200",
+    "query": "tell me a joke",
+    "constraints": {},
+    "expect": "clarification",
+    "category": "irrelevant",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-201",
+    "query": "Show me shirts without pockets",
+    "constraints": {
+      "pocket": "no"
+    },
+    "expect": "search",
+    "category": "negation",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-202",
+    "query": "Show me shirts that are not black",
+    "constraints": {
+      "color_excludes": [
+        "black"
+      ]
+    },
+    "expect": "search",
+    "category": "negation",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-203",
+    "query": "Show me shirts with no polyester",
+    "constraints": {
+      "fabric_excludes": [
+        "polyester"
+      ]
+    },
+    "expect": "search",
+    "category": "negation",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-204",
+    "query": "Show me black or navy shirts under 1500",
+    "constraints": {
+      "color": [
+        "black",
+        "navy"
+      ],
+      "max_price": 1500
+    },
+    "expect": "search",
+    "category": "alternative",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-205",
+    "query": "Show me blue and white striped shirts under 2000",
+    "constraints": {
+      "color": [
+        "blue",
+        "white"
+      ],
+      "pattern": [
+        "horizontal_stripes",
+        "vertical_stripes",
+        "diagonal_stripes"
+      ],
+      "max_price": 2000
+    },
+    "expect": "search",
+    "category": "alternative",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-206",
+    "query": "Show me cotton or linen shirts under 2000",
+    "constraints": {
+      "fabric": [
+        "cotton",
+        "linen"
+      ],
+      "max_price": 2000
+    },
+    "expect": "search",
+    "category": "alternative",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-207",
+    "query": "Show me shirts under 1 rupee",
+    "constraints": {
+      "max_price": 1
+    },
+    "expect": "search",
+    "category": "boundary",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-208",
+    "query": "Show me shirts under 1000000 rupees",
+    "constraints": {
+      "max_price": 1000000
+    },
+    "expect": "search",
+    "category": "boundary",
+    "sort": null,
+    "shopper": null
+  },
+  {
+    "id": "cov-209",
+    "query": "Show me shirts rated at least 5 stars",
+    "constraints": {
+      "min_rating": 5
+    },
+    "expect": "search",
+    "category": "boundary",
+    "sort": null,
+    "shopper": null
+  }
+]

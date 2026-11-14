@@ -1,0 +1,13 @@
+[
+  {
+    "id": "cov-044",
+    "query": "Show me camouflage shirts",
+    "constraints": {
+      "pattern": "camouflage"
+    },
+    "expect": "search",
+    "category": "pattern",
+    "sort": null,
+    "shopper": null
+  }
+]

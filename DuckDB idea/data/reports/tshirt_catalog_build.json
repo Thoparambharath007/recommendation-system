@@ -1,0 +1,49 @@
+{
+  "tshirt_listings": 158000,
+  "tshirt_photo_products": 119363,
+  "size_options": 158000,
+  "price_sources": {
+    "estimated-store-median": 65415,
+    "exact-metadata": 56316,
+    "estimated-global-median": 36269
+  },
+  "sizes_recorded": 29949,
+  "pattern": {
+    "graphic_print": 56950,
+    "text_print": 36645,
+    "plain": 8057,
+    "unknown": 4594,
+    "small_logo": 4188,
+    "all_over_print": 3439,
+    "raglan": 1851,
+    "tie_dye": 1225,
+    "horizontal_stripes": 942,
+    "camouflage": 732,
+    "ringer": 463,
+    "color_block": 277
+  },
+  "neckline": {
+    "crew": 110843,
+    "unknown": 4532,
+    "v_neck": 3563,
+    "boat": 196,
+    "mock_neck": 116,
+    "scoop": 113
+  },
+  "sleeve": {
+    "half": 112736,
+    "full": 2635,
+    "unknown": 2501,
+    "three_quarter": 1491
+  },
+  "color_type": {
+    "solid_with_print": 101913,
+    "multicolor": 7895,
+    "plain": 6296,
+    "unknown": 1531,
+    "assorted_pack": 1004,
+    "solid_with_pattern": 724
+  },
+  "shirt_catalog_unchanged": true,
+  "note": "One record per verified T-shirt photo. Colours, pattern, neckline and pocket are image/text estimates; prices are 2023 listing prices or labelled store-median estimates."
+}

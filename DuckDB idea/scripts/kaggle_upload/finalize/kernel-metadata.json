@@ -1,0 +1,17 @@
+{
+  "id": "thoparampandu/tshirt-catalog-finalize",
+  "title": "tshirt catalog finalize",
+  "code_file": "Finalize_Tshirt_Catalog.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "thoparampandu/tshirt-verification-v3-run"
+  ],
+  "model_sources": []
+}

@@ -1,5 +1,37 @@
 # SmartShirts
 
+## Status (2026-11-14)
+
+- **LLM-first extraction** (`search_intent.py`): the LLM reads each request and returns typed
+  requirements; the app compiles and SQLGlot-validates the SQL. Rule-based parsing is the fallback
+  and overrides LLM refusals of searchable requests. Plans are cached. `LLM_FIRST=0` switches back
+  to rules first.
+- **Any OpenAI-compatible provider**, with `LLM_MODEL_FALLBACKS` tried on 402/403/404/429/503.
+  `.env` is re-read per search, so key or model changes need no restart.
+- **Minimum price ₹120** (`MIN_PRICE_INR`): cheaper products are hidden in the DuckDB views.
+- **Budget words** ("budget friendly", "cheap", "affordable", "pocket friendly" ...) sort cheapest
+  first; "budget of 800" is a price cap. "Button shirt" means the garment, not a button colour.
+- **Typos** ("stripped", "whte", "tshrt" ...) are normalised. **Nearest matches** (related shades,
+  then slightly over budget) and an other-category hint are shown when nothing matches exactly.
+- **Speed:** rule-based searches 0.1–0.2 s (brand pre-filter, regex warm-up at start-up).
+- **Evaluation:** 3,072 MiroFish shopper queries, see `evaluation/mirofish_v3/full_kaggle/REPORT.md`
+  and `scripts/shopper_evaluation_v3/`.
+- Paper figures: `paper/`.
+
+**Shirts and T-shirts (added 2026-11-05).** The app now searches 19,834 shirt photos and
+119,363 verified T-shirt photos (158,000 T-shirt listings) together. Each product has a
+`category` (`shirt` or `tshirt`). A request that says "shirt" searches shirts only; "T-shirt",
+"tee" or "tshirt" searches T-shirts only; a request naming neither searches both. The
+"Shirt or T-shirt" filter does the same from the UI. T-shirts add `neckline` (crew, v_neck,
+scoop, mock_neck, boat), `three_quarter` sleeves, `color_label`/`color_type` (plain only when no
+other colour is on the shirt) and the designs text_print, small_logo, all_over_print, tie_dye,
+raglan and ringer. T-shirt files: `data/tshirts_catalog.parquet`, `data/tshirt_size_options.parquet`,
+`data/tshirt_product_details.parquet` (built by `python scripts/build_tshirt_catalog.py`; report in
+`data/reports/tshirt_catalog_build.json`). The shirt files are unchanged. T-shirt prices are the
+2023 listing price (56,316 listings) or a labelled store-median estimate. Pre-change code is kept in
+`docs/history/pre_tshirt_code/`. Tests: `tests/test_tshirts.py`.
+
+
 Search a 50,224-product shirt catalog using natural language and optional filters.
 The app translates required constraints into validated SQL, runs DuckDB over
 Parquet, and ranks matches. Office and comfort wording are ranking preferences.

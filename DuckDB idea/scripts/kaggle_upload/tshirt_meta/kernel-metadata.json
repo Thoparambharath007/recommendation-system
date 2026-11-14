@@ -1,0 +1,17 @@
+{
+  "id": "thoparampandu/tshirt-source-metadata",
+  "title": "tshirt source metadata",
+  "code_file": "Tshirt_Source_Metadata.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [
+    "thoparampandu/tshirt-catalog-final-clean"
+  ],
+  "model_sources": []
+}

@@ -1,0 +1,6 @@
+{
+  "status": "aborted_before_first_response",
+  "query": "Show me shirts",
+  "reason": "Live API pilot produced no response within the observation window; execution was stopped. No correctness conclusion.",
+  "mirofish_simulation_executed": false
+}
