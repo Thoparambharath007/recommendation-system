@@ -17,7 +17,7 @@ from query_engine import Catalog
 
 class SelectedFilterTests(unittest.TestCase):
     def test_catalog_selections_intersect_query_and_unselected_fields_are_unrestricted(self):
-        with tempfile.TemporaryDirectory(dir=ROOT.parent/'JUNK created by qoder') as directory:
+        with tempfile.TemporaryDirectory() as directory:
             path=Path(directory)/'shirts_master.parquet'
             pd.DataFrame([dict(parent_asin=asin,title=asin,brand=brand,color=color,pattern='plain',
                 sizes=size,sleeve=sleeve,fabric='cotton',fit_type='regular fit',pocket='single',

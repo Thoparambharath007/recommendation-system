@@ -60,7 +60,7 @@ class SizeTests(unittest.TestCase):
 
 class ProductDetailsTests(unittest.TestCase):
     def test_size_filters_use_exact_tokens_even_for_llm_like_and_aliases(self):
-        with tempfile.TemporaryDirectory(dir=ROOT.parent/'JUNK created by qoder') as directory:
+        with tempfile.TemporaryDirectory() as directory:
             path=Path(directory)/'shirts_master.parquet'
             pd.DataFrame([{'parent_asin':size,'sizes':size,'title':size,'color':'pink','pattern':'plain',
                            'average_rating':4.0,'rating_number':12,'price_source':'exact','price_inr_est':1000}
@@ -81,7 +81,7 @@ class ProductDetailsTests(unittest.TestCase):
             self.assertEqual(client.get('/assets/../.env').status_code,404)
 
     def test_product_details_lookup_is_parameterized_and_combines_correct_id(self):
-        with tempfile.TemporaryDirectory(dir=ROOT.parent/'JUNK created by qoder') as directory:
+        with tempfile.TemporaryDirectory() as directory:
             path=Path(directory)
             pd.DataFrame([{'parent_asin':'A','title':'A','average_rating':4.0,'color':'pink','sizes':'M'}]).to_parquet(path/'shirts_master.parquet',index=False)
             pd.DataFrame([{'parent_asin':'A','features_json':'["Cotton"]','description_json':'["Description A"]',

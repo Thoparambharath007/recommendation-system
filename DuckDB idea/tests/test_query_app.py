@@ -93,7 +93,7 @@ class SQLTests(unittest.TestCase):
             with self.subTest(q=q), self.assertRaises(ValueError): validate_sql(q, self.columns)
 
     def test_search_on_parquet_ranks_without_merging_shades(self):
-        with tempfile.TemporaryDirectory(dir=ROOT.parent / 'JUNK created by qoder') as d:
+        with tempfile.TemporaryDirectory() as d:
             p = Path(d) / 'catalog.parquet'
             pd.DataFrame([dict(parent_asin=x, title=x, image_url='https://example.com/'+x,
                 color=color, pattern='plain', store='Example', sleeve='full', fabric='cotton',

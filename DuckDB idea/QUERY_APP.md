@@ -1,8 +1,8 @@
 # Shirt query application
 
 The merged 50,224-row master powers this flow:
-query -> deterministic local plan (or, if wording is not fully recognized, an OpenAI-compatible
-LLM that extracts typed requirements, never SQL) -> application-compiled, validated SQL ->
+query -> LLM-first feature extraction (an OpenAI-compatible LLM returns typed requirements,
+never SQL; the deterministic rule planner is the fallback and guard) -> application-compiled, validated SQL ->
 DuckDB scans Parquet -> ranked products.
 This is a working query application, not a claim of evaluated recommendation accuracy.
 
@@ -85,8 +85,8 @@ All matches are considered before the app's top-k limit. Price provenance tiers
 put exact historical prices first; within a tier a Bayesian rating average with
 20 prior reviews ranks results. Rating count breaks ties. Requests for cheapest,
 highest-rated or most reviewed select separate
-deterministic sorts; price estimates remain labeled. This is a transparent
-baseline, not the original paper's cascaded review-embedding recommender. No live
+deterministic sorts; price estimates remain labeled. This is a transparent,
+explainable ranking baseline. No live
 stock, personalized learning or ranking evaluation is implemented yet.
 
 Estimated INR prices use the existing project's conversion (83 INR/USD).

@@ -28,7 +28,7 @@ class PreferenceTests(unittest.TestCase):
         self.assertEqual(search_preferences('black shirt not for office')[1], {})
 
     def test_preferences_rank_all_matches_without_changing_required_filters(self):
-        with tempfile.TemporaryDirectory(dir=ROOT.parent/'JUNK created by qoder') as directory:
+        with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)/'shirts_master.parquet'
             rows = []
             for asin, title, color, price, fabric in [
