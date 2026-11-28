@@ -123,6 +123,10 @@ VALUE_ALIASES = {
     'v neck':['v_neck'],'vneck':['v_neck'],'crew neck':['crew'],'crewneck':['crew'],'round neck':['crew'],
     'scoop neck':['scoop'],'mock neck':['mock_neck'],'turtleneck':['mock_neck'],'turtle neck':['mock_neck'],'boat neck':['boat'],
     '3/4 sleeve':['three_quarter'],'three quarter sleeve':['three_quarter'],
+    # "printed" / "without print" / "no logo" name the printed designs as a group.
+    'print':['graphic_print','text_print','all_over_print'],'prints':['graphic_print','text_print','all_over_print'],
+    'printed':['graphic_print','text_print','all_over_print'],'logo':['small_logo'],'logos':['small_logo'],
+    **{k:['plain'] for k in ['without print','without prints','no print','no prints','non printed','not printed','no logo','without logo','no graphic','without graphic']},
 }
 NUMERIC={'price_inr_est','price_usd','average_rating','rating_number','review_count'}
 OPS={'eq':'=','lt':'<','lte':'<=','gt':'>','gte':'>='}

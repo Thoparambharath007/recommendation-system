@@ -174,7 +174,6 @@ def run(args):
                         eta=(len(pending)-processed)/speed/3600 if speed else None
                         print(f'{processed:,}/{len(pending):,} new images | {speed:.2f} images/s combined | ETA {eta:.2f} h | download failures in batch: {len(failed)}',flush=True)
                         for record,image in good:image.close()
-            records=state.results()
         finally:
             # Export even if inference is interrupted/fails: never call pending
             # or failed products non-shirts. SQLite already stores finished work.

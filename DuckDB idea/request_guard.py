@@ -22,17 +22,32 @@ SIZE_NOUN=re.compile(r'\s+(?:pockets?|prints?|buttons?|checks?|collars?|weight|l
 CHECK_VERB=re.compile(r'\s+(?:out|if|whether|this|these|that|those|my|the|it|them)\b',re.I)
 
 SLEEVE_RE=re.compile(r'(?<![\w/])(?:full|long|half|short|3/4|three[ -]quarter)(?:[ -]length)?[ -]?sleeve(?:d|s)?\b',re.I)
-NECKLINE_RE=re.compile(r'\b(?:v[ -]?neck(?:ed|s)?|crew[ -]?neck(?:ed|s)?|round[ -]neck(?:ed)?|scoop[ -]neck(?:ed)?|mock[ -]neck|turtle[ -]?neck|boat[ -]neck)\b',re.I)
+# Listing shorthand: L/S = long sleeve, S/S = short sleeve (not the sizes L and S).
+SLEEVE_SHORTHAND_RE=re.compile(r'(?<![\w/])[ls]\s*/\s*s(?![\w/])',re.I)
+NECKLINE_RE=re.compile(r'\b(?:v[ -]?neck(?:ed|s)?|crew[ -]?neck(?:ed|s)?|round[ -]?neck(?:ed)?|scoop[ -]?neck(?:ed)?|mock[ -]?neck|turtle[ -]?neck|boat[ -]?neck)\b',re.I)
 NECKLINES={'v':'v_neck','crew':'crew','round':'crew','scoop':'scoop','mock':'mock_neck','turtle':'mock_neck','boat':'boat'}
+# Budget wording that negates a comparison: "not above 500" means at most 500.
+NEGATED_COMPARISON={'>':'<=','<':'>=','>=':'<','<=':'>'}
+NOT_BEFORE=re.compile(r'\b(?:not|no)\s+$',re.I)
+FIT_RE=re.compile(r'\b(?:(?:extra slim|super slim|regular|slim|relaxed|loose|athletic|classic|heritage|modern|muscle|skinny|standard|straight|tailored) fit|fitted|oversized|tapered)\b',re.I)
+# Words that ask for cheapest-first ordering rather than a price filter.
+CHEAP_WORDS=(r'cheapest|cheaper|cheap|budget[ -]friendly|budget(?=\s+(?:shirts?|t[ -]?shirts?|tshirts?|tees?|options?|picks?))|on a budget|affordable|'
+             r'inexpensive|low[ -]cost|low[ -]priced?|economical|economic|pocket[ -]friendly|value for money|lowest[ -]price|least expensive|price\s+(?:low to high|ascending)')
+RATING_SORT_WORDS=r'highest[ -]rated|highest[ -]rating|best[ -]rated|top[ -]rated'
+REVIEW_SORT_WORDS=r'most[ -]reviewed|most popular|most ratings'
+# Hard style words. Occasion words such as "party" are not listing attributes and are ignored.
+STYLE_RE=re.compile(r'\b(?:formal|casual|business|dress)\b',re.I)
 
 def sleeve_value(text):
     text=text.lower()
-    if text.startswith(('full','long')):return 'full'
-    if text.startswith(('half','short')):return 'half'
+    if text.startswith(('full','long','l')):return 'full'
+    if text.startswith(('half','short','s')):return 'half'
     return 'three_quarter'
 
 def neckline_value(text):
-    return NECKLINES[re.match(r'[a-z]+',text.lower()).group()]
+    # Match by prefix so joined forms ("vneck", "crewneck", "turtleneck") work too.
+    word=text.lower()
+    return next(value for key,value in NECKLINES.items() if word.startswith(key))
 
 PATTERN_WORDS={'plain':'plain','solid':'plain','checked':'checked_plaid','checkered':'checked_plaid','plaid':'checked_plaid',
         'checks':'checked_plaid','check':'checked_plaid',
@@ -45,7 +60,12 @@ PATTERN_WORDS={'plain':'plain','solid':'plain','checked':'checked_plaid','checke
         # T-shirt designs.
         'graphic':'graphic_print','graphic tee':'graphic_print','tie dye':'tie_dye','tie-dye':'tie_dye','tie dyed':'tie_dye','tie-dyed':'tie_dye',
         'all over print':'all_over_print','all-over print':'all_over_print','allover print':'all_over_print','3d print':'all_over_print','3d printed':'all_over_print',
-        'raglan':'raglan','baseball tee':'raglan','ringer':'ringer','text print':'text_print','slogan':'text_print','small logo':'small_logo'}
+        'raglan':'raglan','baseball tee':'raglan','ringer':'ringer','text print':'text_print','slogan':'text_print','small logo':'small_logo',
+        'tiedye':'tie_dye',
+        # "without print" / "no logo" ask for a plain design.
+        'without print':'plain','without prints':'plain','no print':'plain','no prints':'plain','non printed':'plain','non-printed':'plain','not printed':'plain','no logo':'plain','without logo':'plain','no graphic':'plain','without graphic':'plain'}
+# Any named pattern or T-shirt design word.
+PATTERN_WORD_RE=re.compile(r'\b(?:'+'|'.join(re.escape(x) for x in sorted(PATTERN_WORDS,key=len,reverse=True))+r'|striped|stripes|stripe)\b',re.I)
 POCKET_RE=re.compile(r'\b(?:without|no|zero|0|one|single|1|two|double|2)\s+pockets?\b|\bwith\s+(?:a\s+|one\s+)?(?:chest\s+|front\s+)?pockets?\b|\bpocket(?:ed)?\s+(?:tees?|t[ -]?shirts?|shirts?)\b',re.I)
 GARMENT_WORDS=re.compile(r'\b(?:t[ -]?shirts?|tee[ -]?shirts?|tshirts?|tees?|shirts?)\b',re.I)
 
@@ -53,21 +73,50 @@ def attribute_spans(query):
     """Spans of recognized attribute/garment wording. A catalog brand that merely
     repeats such words ('Tee', 'Dye', 'Black') is not inferred as a brand."""
     spans=[(m.start(),m.end()) for m in color_matches(query)]
-    for regex in (re.compile(r'\b(?:'+MATERIALS+r')\b',re.I),SLEEVE_RE,NECKLINE_RE,GARMENT_WORDS,POCKET_RE,
-                  re.compile(r'\b(?:'+'|'.join(re.escape(x) for x in sorted(PATTERN_WORDS,key=len,reverse=True))+r'|striped|stripes|stripe)\b',re.I)):
+    for regex in (re.compile(r'\b(?:'+MATERIALS+r')\b',re.I),SLEEVE_RE,SLEEVE_SHORTHAND_RE,NECKLINE_RE,GARMENT_WORDS,POCKET_RE,
+                  PATTERN_WORD_RE):
         spans+=[(m.start(),m.end()) for m in regex.finditer(query)]
     return spans
 
 def inside_attribute(match,spans,query,brand):
     if re.search(r'\bbrand\s+'+re.escape(brand)+r'\b',query,re.I):return False
-    return any(a<=match.start() and match.end()<=b for a,b in spans) or any(max(a,match.start())<min(b,match.end()) for a,b in spans)
+    return any(max(a,match.start())<min(b,match.end()) for a,b in spans)
+
+# Catalog store names that are also everyday request words ("show me", "just",
+# "for work", "not cheap"). They count as brands only when written as "brand X"
+# or when the whole request is the brand name.
+COMMON_WORDS=set('''a an the and or not no nor for with without in on of to at by from is it its am are be my me i im i'm you your we our
+need want wants looking look find show get buy give some all any only just pure real original new best good great nice cool
+classic basic simple premium luxury fashion fashionable style stylish trendy work office daily everyday casual formal party
+men mens men's man male guy guys boy boys top tops wear one two pack set like love please very so really also
+other others option options something different colour color size sizes shirt shirts brand brands store'''.split())
+
+def brand_matches(query,brands,spans=None):
+    """Brand names written in the request, longest first, never overlapping."""
+    spans=attribute_spans(query) if spans is None else spans
+    lowered=query.lower();found=[]
+    whole=query.strip().casefold()
+    for brand in sorted(brands,key=len,reverse=True):
+        name=brand.strip()
+        # Fast skip: a brand can only match if its text occurs in the request (avoids compiling ~20k regexes).
+        if not name or name.lower() not in lowered:continue
+        named=bool(re.search(r'\bbrand\s+'+re.escape(name)+r'\b',query,re.I))
+        # Attribute and garment words ("Cotton", "Black", "Tee", "XL") are brands only as "brand X".
+        attribute=(re.fullmatch(MATERIALS,name,re.I) or COLOR_PATTERN.fullmatch(name) or name.lower() in PATTERN_WORDS
+                   or GARMENT_WORDS.fullmatch(name) or canonical_size(name))
+        # Everyday words, numbers and very short names also count when they are the whole request.
+        ordinary=name.lower() in COMMON_WORDS or re.fullmatch(r'[\d.,]+',name) or len(name)<=2
+        explicit=named or (whole==name.casefold() and not attribute)
+        if (attribute and not named) or (ordinary and not explicit):continue
+        for match in re.finditer(r'(?<!\w)'+re.escape(name)+r'(?!\w)',query,re.I):
+            if not explicit and inside_attribute(match,spans,query,name):continue
+            if not any(max(match.start(),other.start())<min(match.end(),other.end()) for other in found):
+                found.append(match)
+    return sorted(found,key=lambda m:m.start())
 
 def requested_sort(query):
     choices=[]
-    for sort,pattern in [
-        ('lowest_price',r'cheapest|cheaper|cheap|budget[ -]friendly|budget(?=\s+(?:shirts?|t[ -]?shirts?|tshirts?|tees?|options?|picks?))|on a budget|affordable|inexpensive|low[ -]cost|low[ -]priced?|economical|economic|pocket[ -]friendly|value for money|lowest[ -]price|least expensive|price\s+(?:low to high|ascending)'),
-        ('highest_rating',r'highest[ -]rated|highest[ -]rating|best[ -]rated|top[ -]rated'),
-        ('most_reviewed',r'most[ -]reviewed|most popular|most ratings')]:
+    for sort,pattern in [('lowest_price',CHEAP_WORDS),('highest_rating',RATING_SORT_WORDS),('most_reviewed',REVIEW_SORT_WORDS)]:
         for m in re.finditer(r'\b(?:'+pattern+r')\b',query,re.I):
             if not NEGATION.search(query[:m.start()]):choices.append(sort)
     if len(set(choices))>1:raise ValueError('Choose one sort order: cheapest, highest rated, or most reviewed.')
@@ -109,17 +158,19 @@ def explicit_constraints(query,brands=()):
     fabric=terms(query,fabric_matches(query),'fabric',lambda m:token('fabric',m.group().lower(),';'))
     if fabric:filters['fabric']=fabric
     # Bare one-letter sizes must be uppercase; lowercase sizes need explicit context.
-    sizes=[m for m in SIZE_RE.finditer(query) if re.search(r'\bsize(?:s)?\s*[:=]?\s*$',query[:m.start()],re.I)
+    shorthand=[(m.start(),m.end()) for m in SLEEVE_SHORTHAND_RE.finditer(query)]
+    sizes=[m for m in SIZE_RE.finditer(query) if not any(a<=m.start()<b for a,b in shorthand)]
+    sizes=[m for m in sizes if re.search(r'\bsize(?:s)?\s*[:=]?\s*$',query[:m.start()],re.I)
            or re.fullmatch(r'(?:XXS|XS|S|M|L|XL|XXL|[3-8]XL)(?: Tall)?',m.group())
            or (len(m.group())>1 and canonical_size(m.group()) and not SIZE_NOUN.match(query[m.end():]))]
     size=terms(query,sizes,'size',lambda m:token('sizes',canonical_size(m.group()),'|'))
     if size:filters['sizes']=size
-    sleeve=terms(query,SLEEVE_RE.finditer(query),'sleeve',lambda m:'sleeve = '+literal(sleeve_value(m.group())))
+    sleeve_words=sorted([*SLEEVE_RE.finditer(query),*SLEEVE_SHORTHAND_RE.finditer(query)],key=lambda m:m.start())
+    sleeve=terms(query,sleeve_words,'sleeve',lambda m:'sleeve = '+literal(sleeve_value(m.group())))
     if sleeve:filters['sleeve']=sleeve
     patterns=PATTERN_WORDS
-    regex=r'\b(?:'+'|'.join(re.escape(x) for x in sorted(patterns,key=len,reverse=True))+r'|striped|stripes|stripe)\b'
     def pattern_matches(text):
-        return [m for m in re.finditer(regex,text,re.I) if m.group().lower()!='check' or not CHECK_VERB.match(text[m.end():])]
+        return [m for m in PATTERN_WORD_RE.finditer(text) if m.group().lower()!='check' or not CHECK_VERB.match(text[m.end():])]
     def pattern_clause(m):
         value=patterns.get(m.group().lower())
         return 'pattern = '+literal(value) if value else "pattern IN ('horizontal_stripes','vertical_stripes','diagonal_stripes')"
@@ -133,26 +184,16 @@ def explicit_constraints(query,brands=()):
         return 'pocket = '+literal({'without':'no','no':'no','zero':'no','0':'no','one':'single','single':'single','1':'single','two':'double','double':'double','2':'double'}[first])
     pocket=terms(query,POCKET_RE.finditer(query),'pocket',pocket_clause)
     if pocket:filters['pocket']=pocket
-    fit=terms(query,re.finditer(r'\b(?:(?:extra slim|super slim|regular|slim|relaxed|loose|athletic|classic|heritage|modern|muscle|skinny|standard|straight|tailored) fit|fitted|oversized|tapered)\b',query,re.I),'fit_type',
+    fit=terms(query,FIT_RE.finditer(query),'fit_type',
         lambda m:'lower(fit_type) = '+literal(m.group().lower()))
     if fit:filters['fit_type']=fit
-    style=terms(query,re.finditer(r'\b(?:formal|casual|business|party|dress)\b',query,re.I),'style',
+    style=terms(query,STYLE_RE.finditer(query),'style',
         lambda m:"(contains(lower(coalesce(style,'')), "+literal(m.group().lower())+") OR contains(lower(coalesce(title,'')), "+literal(m.group().lower())+'))')
     if style:filters['style']=style
     # Attribute words may also be catalog brand names. Do not infer those brands.
-    brand_matches=[];spans=attribute_spans(query)
-    lowered=query.lower()
-    for brand in sorted(brands,key=len,reverse=True):
-        if not brand.strip():continue
-        # Fast skip: a brand can only match if its text occurs in the request (avoids compiling ~20k regexes).
-        if brand.lower() not in lowered:continue
-        if (re.fullmatch(materials,brand,re.I) or COLOR_PATTERN.fullmatch(brand) or brand.lower() in patterns) and not re.search(r'\bbrand\s+'+re.escape(brand)+r'\b',query,re.I):continue
-        for match in re.finditer(r'(?<!\w)'+re.escape(brand)+r'(?!\w)',query,re.I):
-            if inside_attribute(match,spans,query,brand):continue
-            if not any(max(match.start(),other.start())<min(match.end(),other.end()) for other in brand_matches):
-                brand_matches.append(match)
-    if brand_matches:
-        filters['brand']=terms(query,sorted(brand_matches,key=lambda m:m.start()),'brand',
+    found_brands=brand_matches(query,brands)
+    if found_brands:
+        filters['brand']=terms(query,found_brands,'brand',
             lambda m:'lower(trim(brand)) = '+literal(m.group().lower()))
     # 'Black or white, cotton or linen' is independent alternatives; 'black
     # cotton or white linen' pairs the fields. Do not invent cross combinations.
@@ -192,13 +233,16 @@ def explicit_constraints(query,brands=()):
             condition=f"{field} {op} {m[3].replace(',','')}"
             filters[field]=filters[field]+' AND '+condition if field in filters else condition
             continue
-        if NEGATION.search(before):raise ValueError('Rephrase the budget as under, up to, above, or at least an amount.')
+        op=COMPARATORS[m[1].lower()]
+        if NOT_BEFORE.search(before) and not m[1].lower().startswith('budget'):
+            op=NEGATED_COMPARISON[op]  # "not above 500" is "at most 500"
+        elif NEGATION.search(before):raise ValueError('Rephrase the budget as under, up to, above, or at least an amount.')
         if prior_budget and re.search(r'\bor\b',query[prior_budget.end():m.start()],re.I):
             raise ValueError('Alternative price ranges need separate searches; please split this request.')
         prior_budget=m
         currency=' '.join(x or '' for x in [m[2],m[4]]).lower()
         field='price_usd' if any(x in currency for x in ['usd','dollar','$']) else 'price_inr_est'
-        condition=f'{field} {COMPARATORS[m[1].lower()]} {m[3].replace(",","")}'
+        condition=f'{field} {op} {m[3].replace(",","")}'
         filters[field]=filters[field]+' AND '+condition if field in filters else condition
     return filters
 

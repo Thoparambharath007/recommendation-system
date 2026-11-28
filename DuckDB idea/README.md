@@ -29,7 +29,7 @@ raglan and ringer. T-shirt files: `data/tshirts_catalog.parquet`, `data/tshirt_s
 `data/tshirt_product_details.parquet` (built by `python scripts/build_tshirt_catalog.py`; report in
 `data/reports/tshirt_catalog_build.json`). The shirt files are unchanged. T-shirt prices are the
 2023 listing price (56,316 listings) or a labelled store-median estimate. Pre-change code is kept in
-`docs/history/pre_tshirt_code/`. Tests: `tests/test_tshirts.py`.
+`_reserved_leftovers/docs/history/pre_tshirt_code/`. Tests: `tests/test_tshirts.py`.
 
 
 Search a 50,224-product shirt catalog using natural language and optional filters.

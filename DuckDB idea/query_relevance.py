@@ -15,6 +15,9 @@ def clarification_reason(query,brands=()):
     if OTHER_GOODS.search(query) and not SHIRT_WORDS.search(query):
         return 'This catalog contains shirts and T-shirts. Try describing the one you want.'
     if COLOR_PATTERN.search(query) or SHIRT_WORDS.search(query) or DETAIL_WORDS.search(query):return None
+    if re.search(r'[^\x00-\u024f\u2000-\u206f\u20b9\s\d\W]',query):
+        # Letters from another script (Hindi, Telugu, Chinese ...): the catalog vocabulary is English.
+        return 'Please type your search in English, for example “black shirt under ₹1000”. Other languages are not supported yet.'
     if re.fullmatch(r'(?:XXS|XS|S|M|L|XL|XXL|[3-8]XL)(?: Tall)?',query.strip()):return None
     if re.search(r'\b(?:under|below|up to|at most|above|over)\s*(?:₹|\$|rs\.?|inr|usd)?\s*\d',query,re.I):return None
     for brand in brands:

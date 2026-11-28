@@ -80,7 +80,9 @@ class ReviewFixTests(unittest.TestCase):
             required, _ = search_preferences(q)
             self.assertIsNotNone(local_plan(required, []), q)
         self.assertIn('formal', local_plan('White formal shirt size L under 2000', [])['sql'])
-        self.assertIsNone(local_plan('linen shirt for beach', []))
+        # Unknown wording still defers to the LLM; occasion words ("beach") are ignored like the LLM contract says.
+        self.assertIsNone(local_plan('linen shirt with mandarin collar', []))
+        self.assertIsNotNone(local_plan('linen shirt for beach', []))
 
     def test_costume_outfit_sets_are_not_shirts(self):
         self.assertTrue(non_shirt_reason('Joker Cosplay Costume Jacket Pants Vest Shirt Complete Set'))

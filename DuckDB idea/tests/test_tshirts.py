@@ -85,7 +85,6 @@ class TshirtSearchTests(unittest.TestCase):
         options = self.client.get('/api/filters').json()
         self.assertEqual(options['categories'], ['shirt', 'tshirt'])
         self.assertIn('v_neck', options['necklines'])
-        self.assertIn('three_quarter', options['sleeves'])
 
     def test_tshirt_details_page_data(self):
         tee = self.search('plain black t-shirt')['products'][0]

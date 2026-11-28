@@ -1,7 +1,7 @@
 """Generate systematic query coverage from the catalog's recorded vocabulary.
 
 Constraints are authored independently of the production query parser. The
-vocabulary is read from /api/filters so every recorded value is exercised.
+vocabulary is read from /api/filters and /api/health so every recorded value is exercised.
 """
 import argparse, json
 from pathlib import Path
@@ -114,7 +114,13 @@ def main():
     parser.add_argument('--api', default='http://127.0.0.1:8010')
     parser.add_argument('--out', default=str(ROOT / 'evaluation' / 'coverage_cases.json'))
     args = parser.parse_args()
-    options = fetch(args.api.rstrip('/') + '/api/filters')
+    api = args.api.rstrip('/')
+    options = fetch(api + '/api/filters')
+    # Colour, pattern and size are no longer UI filters; their catalog words come from /api/health.
+    vocabulary = fetch(api + '/api/health')['vocabulary']
+    options['colors'] = vocabulary.get('color', [])
+    options['patterns'] = [p for p in vocabulary.get('pattern', []) if p != 'unknown']
+    options['sizes'] = vocabulary.get('sizes', [])
     rows = build(options)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(rows, indent=2), encoding='utf-8')

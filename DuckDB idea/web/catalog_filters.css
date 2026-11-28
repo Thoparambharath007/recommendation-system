@@ -1,14 +1,12 @@
 .filter-panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px 18px;margin:20px 0}
 .filter-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.filter-top strong{font-size:15px}.filter-top strong span{color:var(--muted);font-weight:400}
+.filter-top strong{font-size:15px}
 .filter-clear{font-size:12px;padding:6px 8px;background:transparent;color:var(--green);text-decoration:underline}
-.filter-help{font-size:12px;margin:8px 0 15px}
 .filter-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .filter-field{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:12px}
-.filter-field select,.filter-field input,.brand-button{width:100%;height:40px;border:1px solid var(--line);border-radius:7px;padding:8px 10px;background:#fff;color:var(--ink);font:14px system-ui,sans-serif;min-width:0}
+.filter-field select,.brand-button{width:100%;height:40px;border:1px solid var(--line);border-radius:7px;padding:8px 10px;background:#fff;color:var(--ink);font:14px system-ui,sans-serif;min-width:0}
 .brand-button{text-align:left;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 .brand-button:hover{border-color:var(--green)}
-.more-filters{margin:14px 0 0;font-size:12px}.more-filters .filter-grid{margin-top:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
 .filter-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .filter-chip{border:1px solid #d8e3d3;background:#edf3e9;color:var(--green);font-size:12px;padding:4px 9px;border-radius:20px;text-align:left}
 .filter-chip:hover{background:#dfead8}
@@ -28,5 +26,5 @@ body:has(.brand-dialog[open]){overflow:hidden}
 .brand-option span{overflow-wrap:anywhere;flex:1}.brand-option small{font-size:11px;color:var(--muted);flex-shrink:0}
 .brand-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}.brand-footer>button:last-child{font-size:13px;padding:10px 15px}
 .brand-empty{padding:20px;font-size:14px}
-@media(max-width:800px){.filter-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.more-filters .filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.filter-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:480px){.filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.filter-panel{padding:14px}.filter-bottom{align-items:flex-start;flex-direction:column}.brand-dialog{padding:16px}.brand-list{max-height:40vh}}

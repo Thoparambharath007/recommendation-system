@@ -1,6 +1,6 @@
 """LLM-first extraction: the model reads every request, the app validates and builds SQL,
 and the catalog rules are the fallback and the guard against over-cautious refusals."""
-import os, sys, unittest
+import sys, unittest
 from pathlib import Path
 from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]

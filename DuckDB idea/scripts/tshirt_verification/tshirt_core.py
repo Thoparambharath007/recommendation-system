@@ -3,7 +3,6 @@ import hashlib
 import html
 import json
 import sqlite3
-from pathlib import Path
 from urllib.parse import urlsplit
 import numpy as np
 import pandas as pd

@@ -22,8 +22,6 @@ def main():
     items = [r for r in records if r['outcome'] not in ('answered_ok', 'refused_correctly')]
     items.sort(key=lambda r: (r['outcome'] != 'failed', r['category'], r['case_id']))
     empty = {x['case_id']: x for x in json.loads((RUN / 'empty_audit' / 'empty_audit.json').read_text(encoding='utf-8'))['items']}
-    sqlcheck = {x['case_id']: x for x in json.loads((RUN / 'empty_audit' / 'app_sql_check.json').read_text(encoding='utf-8'))}
-    postcheck = {x['case_id']: x for x in json.loads((RUN / 'empty_audit' / 'post_sql_check.json').read_text(encoding='utf-8'))}
     klass = {x['case_id']: x for x in json.loads((RUN / 'empty_audit' / 'classification.json').read_text(encoding='utf-8'))}
     summary = load('summary.json')
     class_counts = {}

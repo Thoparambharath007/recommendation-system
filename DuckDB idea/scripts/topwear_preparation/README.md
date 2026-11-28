@@ -9,7 +9,7 @@ Run from `REAL SYSTEM`:
 
 ```powershell
 python -u "DuckDB idea/scripts/topwear_preparation/prepare_topwear.py" `
-  --source "C:/Users/thopa/OneDrive/Desktop/project/original datasets/meta_Clothing_Shoes_and_Jewelry.jsonl.gz" `
+  --source "C:/Users/thopa/OneDrive/Desktop/project/REAL SYSTEM/datasets/meta_Clothing_Shoes_and_Jewelry.jsonl.gz" `
   --output "DuckDB idea/data/mens_topwear/NEW_RUN_DIRECTORY"
 ```
 

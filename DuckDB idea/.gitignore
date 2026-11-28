@@ -42,6 +42,7 @@ answered.md
 not answered.csv
 not answered.md
 web/_eval_v3/
+evaluation/mirofish_v3/runner_inputs/
 docs/history/pre_tshirt_code/
 paper/template/
 docs/research_paper/
@@ -83,3 +84,6 @@ evaluation/mirofish_v3/cases_day1.json
 # Unpublished paper draft stays local
 paper/*_draft.pdf
 paper/*.tex
+
+# ── Moved-out leftovers, kept for restoring (see _reserved_leftovers/README.md) ──
+_reserved_leftovers/

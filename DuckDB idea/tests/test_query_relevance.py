@@ -24,11 +24,11 @@ class RelevanceGateTests(unittest.TestCase):
                 r=client.post('/api/search',json={'query':query})
                 self.assertEqual(r.status_code,200,r.text)
                 self.assertNotEqual(r.json()['mode'],'clarification',query)
-            self.assertEqual(client.post('/api/search',json={'query':'','filters':{'color':'black'}}).status_code,200)
+            self.assertEqual(client.post('/api/search',json={'query':'','filters':{'fabric':'cotton'}}).status_code,200)
             brands=client.get('/api/filters').json()['brands']
             self.assertNotEqual(client.post('/api/search',json={'query':brands[0]['name']}).json()['mode'],'clarification')
     def test_unrecognized_text_is_not_ignored_when_filters_are_selected(self):
         with patch('app.IntentGenerator.generate') as generate,TestClient(app) as client:
-            d=client.post('/api/search',json={'query':'Kollah','filters':{'color':'black'}}).json()
+            d=client.post('/api/search',json={'query':'Kollah','filters':{'fabric':'cotton'}}).json()
             self.assertEqual(d['mode'],'clarification');self.assertEqual(d['products'],[])
             generate.assert_not_called()

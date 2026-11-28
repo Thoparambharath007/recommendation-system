@@ -8,7 +8,6 @@ app's query planner, so a zero from the app can be classified as:
 import argparse, json
 from pathlib import Path
 
-import duckdb
 
 ROOT = Path(__file__).resolve().parents[2]
 import sys

@@ -3,7 +3,6 @@ import hashlib
 import html
 import json
 import sqlite3
-from pathlib import Path
 from urllib.parse import urlsplit
 import numpy as np
 import pandas as pd
@@ -11,7 +10,6 @@ import pandas as pd
 VERSION='3.0.0'
 MODEL='Marqo/marqo-fashionSigLIP'
 REVISION='c56244cc94f92419e8369fa71efdaf403b124ce8'
-from garment_prompts import PROMPT_BANKS,SLEEVE_BANKS
 import re
 
 def decide_type(scores_a,scores_b,min_margin,knit_margin):

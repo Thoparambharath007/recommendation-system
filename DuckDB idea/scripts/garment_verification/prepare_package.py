@@ -2,7 +2,6 @@
 from pathlib import Path
 import hashlib
 import json
-import re
 import zipfile
 import pandas as pd
 from garment_core import VERSION, MODEL, REVISION, LABELS, prepare_input

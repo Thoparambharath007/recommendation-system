@@ -2,7 +2,7 @@
 Written separately from the production parser; derives only what the query text states.
 Anything with OR alternatives, negation scope doubts, or unknown wording is flagged needs_review
 for the affected field instead of guessed."""
-import re, json, sys
+import re, sys
 COLORS = ['beige','black','blue','brown','burgundy','charcoal','coral','cream','dark green','denim','gold','green','grey','hot pink','indigo','khaki','lavender','light blue','lime','maroon','mint','mustard','navy','olive','orange','peach','pink','plum','purple','red','rust','sage','silver','tan','teal','turquoise','white','yellow']
 CALIAS = {c:c for c in COLORS}
 CALIAS.update({'navy blue':'navy','dark blue':'navy','gray':'grey','charcoal grey':'charcoal','charcoal gray':'charcoal','light-blue':'light blue','sky blue':'light blue','dark-green':'dark green','off white':'cream','off-white':'cream','wine':'burgundy'})
@@ -78,7 +78,6 @@ def annotate(query):
     sz=[]
     for m in re.finditer(r'(?:\bsize\s*[:=]?\s*|\b)'+SIZE_TOK+r'\b',query):
         tok=m.group(1).upper().replace('2XL','XXL')
-        pre=query[max(0,m.start()-6):m.start()].lower()
         if len(tok)==1 and not re.search(r'size\s*[:=]?\s*$',query[:m.end(1)-len(m.group(1))].lower()) and m.group(1)!=m.group(1).upper(): continue
         if tok in ('S','M','L') and not re.search(r'size',query[max(0,m.start()-8):m.start()+6],re.I) and not re.search(r'(?:^|[\s,(])'+tok+r'(?:$|[\s,).])',query): continue
         sz.append(tok+(' Tall' if m.group(2) else ''))

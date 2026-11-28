@@ -1,6 +1,6 @@
 """Second-pass colour/design rules on saved model scores (no GPU). Fixes two problems seen in the audit:
 1) tone-on-tone prints called 'plain'; 2) prints on a solid shirt called stripes/camo/colour-block ('multicolor')."""
-import json, re
+import json
 import numpy as np, pandas as pd
 
 KW = {'striped': r'stripe', 'tie_dye': r'tie[\s-]?dye', 'camouflage': r'\bcamo', 'color_block': r'colou?r[\s-]?block|two[\s-]?tone|contrast',

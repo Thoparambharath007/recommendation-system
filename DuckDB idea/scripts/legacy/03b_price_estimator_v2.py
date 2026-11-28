@@ -15,10 +15,8 @@ Output: data/shirts_priced.parquet (+ .csv) - v2 table, price_source:
 import numpy as np
 import pandas as pd
 from pathlib import Path
-from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import OrdinalEncoder
 
 HERE = Path(__file__).resolve().parents[2]

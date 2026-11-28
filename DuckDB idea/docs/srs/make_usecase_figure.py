@@ -4,7 +4,6 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Ellipse, FancyBboxPatch, FancyArrowPatch
-import numpy as np
 
 TEAL = "#31859C"
 fig, ax = plt.subplots(figsize=(8.4, 4.4), dpi=200)

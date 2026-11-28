@@ -7,6 +7,7 @@ into SQL itself. This module only handles provider configuration and transport.
 import json
 import os
 import time
+from pathlib import Path
 from urllib.parse import urlparse
 
 import requests
@@ -22,8 +23,6 @@ class LLMError(RuntimeError): pass
 class LLMResponseError(LLMError):
     """The provider replied, but its content violated the requested contract."""
 
-
-from pathlib import Path
 
 def reload_env():
     # Re-read DuckDB idea/.env so LLM settings can change without restarting the app (called by app.search).

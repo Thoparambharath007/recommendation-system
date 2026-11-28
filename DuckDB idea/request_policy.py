@@ -17,11 +17,34 @@ def color_matches(text):
             if m.group().lower()!='denim' or DENIM_AS_COLOR.match(text[m.end():])]
 
 
+TYPOS={'shrt':'shirt','shrit':'shirt','officie':'office','offce':'office','uder':'under','blak':'black','sleve':'sleeve',
+    'cottn':'cotton','shws':'show','florl':'floral','chekered':'checkered','stripped':'striped','stiped':'striped',
+    'strped':'striped','stripesd':'striped','stripedd':'striped','chequered':'checkered','checkerd':'checkered',
+    'whte':'white','whit':'white','blck':'black','gren':'green','grean':'green','bleu':'blue','navey':'navy',
+    'tshrt':'t-shirt','teeshirt':'t-shirt'}
+TYPO_RE=re.compile(r'\b(?:'+'|'.join(TYPOS)+r')\b',re.I)
+
+
+# Common Hinglish shopping words (Roman script) mapped to the catalog's English words.
+HINGLISH={'safed':'white','safaid':'white','kala':'black','kaala':'black','kali':'black','kaali':'black',
+    'lal':'red','laal':'red','neela':'blue','neeli':'blue','nila':'blue','nili':'blue','hara':'green','hari':'green',
+    'peela':'yellow','peeli':'yellow','pila':'yellow','gulabi':'pink','bhura':'brown','jamuni':'purple',
+    'aasmani':'sky blue','sasta':'cheap','sasti':'cheap','saste':'cheap'}
+HINGLISH_RE=re.compile(r'\b(?:'+'|'.join(HINGLISH)+r')\b',re.I)
+# "1000 ke andar" / "1000 se kam" = under 1000; "500 tak" = up to 500.
+HINGLISH_BUDGET=re.compile(r'(₹\s*)?(\d[\d,]*(?:\.\d+)?)\s*(rs\.?|rupees?|rupaye|rupay|₹)?\s*(ke\s+andar|ke\s+under|se\s+kam|ke\s+neeche|ke\s+niche|tak)\b',re.I)
+
+
+def normalize_typos(query):
+    """Correct common misspellings and Hinglish words ("blck tshrt" -> "black t-shirt", "lal" -> "red")."""
+    text=TYPO_RE.sub(lambda m:TYPOS[m.group().lower()],str(query or ''))
+    text=HINGLISH_RE.sub(lambda m:HINGLISH[m.group().lower()],text)
+    return HINGLISH_BUDGET.sub(lambda m:('up to ' if m[4].lower()=='tak' else 'under ')+m[2]+(' rupees' if m[1] or m[3] else ''),text)
+
+
 def search_preferences(query):
     """Keep occasion/comfort as ranking hints rather than unavailable hard fields."""
-    text = re.sub(r'\b(shrt|shrit|officie|offce|uder|blak|sleve|cottn|shws|florl|chekered|stripped|stiped|strped|stripe[ds]?d|chequered|checkerd|whte|whit|blck|gren|grean|bleu|navey|tshrt|teeshirt)\b',
-                  lambda m: {'shrt':'shirt','shrit':'shirt','officie':'office','offce':'office','uder':'under','blak':'black','sleve':'sleeve','cottn':'cotton','shws':'show','florl':'floral','chekered':'checkered','stripped':'striped','stiped':'striped','strped':'striped','stripesd':'striped','striped':'striped','stripedd':'striped','chequered':'checkered','checkerd':'checkered','whte':'white','whit':'white','blck':'black','gren':'green','grean':'green','bleu':'blue','navey':'navy','tshrt':'t-shirt','teeshirt':'t-shirt'}.get(m.group().lower(),m.group()),
-                  query, flags=re.I)
+    text = normalize_typos(query)
     preferences = {}
     for name, phrase in [('office', r'(?:office(?:\s+work)?|workplace|business\s+casual)'),
                          ('comfort', r'(?:comfortable|comfy|comfort)')]:
@@ -38,7 +61,9 @@ def search_preferences(query):
 def preference_filter_sql(sql, query, columns):
     """Office does not imply an obligatory plain pattern."""
     normalized=validate_sql(sql,columns)
-    if re.search(r'\b(?:plain|solid|pattern\w*|strip\w*|check\w*|plaid|dot\w*|floral|flower\w*|graphic\w*|print\w*|camouflage|camo|color[ -]block|colour[ -]block)\b',query,re.I):
+    from request_guard import PATTERN_WORD_RE  # late import: request_guard imports this module
+    # Keep any pattern or T-shirt design the shopper named ("tie dye", "ringer", "raglan", "slogan" ...).
+    if PATTERN_WORD_RE.search(query) or re.search(r'\b(?:pattern\w*|strip\w*|check\w*|dot\w*|flower\w*|graphic\w*|print\w*|logo\w*)\b',query,re.I):
         return normalized
     tree=sqlglot.parse_one(normalized,read='duckdb')
     for node in list(tree.find_all(exp.In,exp.EQ,exp.NEQ,exp.Like,exp.ILike,exp.Contains)):
@@ -80,7 +105,7 @@ def dominant_color_intent(query):
 
 # Garment named in the request. "Shirt" means a (button/collared) shirt, "T-shirt"/"tee"
 # means a T-shirt; a request naming neither (or both) searches the whole catalog.
-TSHIRT_WORDS=re.compile(r'\b(?:t[ -]?shirts?|tee[ -]?shirts?|tshirts?|tees)\b|\btee\b(?![ -]?(?:time|box|off|up)\b)',re.I)
+TSHIRT_WORDS=re.compile(r'\b(?:t[ -]?shirts?|tee[ -]?shirts?|tshirts?|tees)\b|\btee\b(?![ -]?(?:time|box|off|up(?!\s+to\b))\b)',re.I)
 SHIRT_ONLY_WORDS=re.compile(r'\b(?:shirts?|shrt|shrit|button[ -]?downs?|button[ -]?ups?|dress[ -]shirts?|polos?|blouses?)\b',re.I)
 CATEGORY_NEGATION=re.compile(r'\b(?:not|no|without|except|excluding|exclude|avoid|instead of)\s+(?:a\s+|an\s+|any\s+|the\s+)?$',re.I)
 

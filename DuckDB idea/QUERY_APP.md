@@ -17,7 +17,7 @@ The prepared `.env` selects NVIDIA's hosted endpoint with
 `nvidia/nemotron-3.5-lightning-30b-a3b`; your key is stored only in local `.env`.
 `NVIDIA_API_KEY` in the environment also works. For OpenRouter, change the URL to
 `https://openrouter.ai/api/v1`, model to `openai/gpt-4.1-mini` (or your supported model)
-and use the OpenRouter key. No keys are sent to the browser. Settings require a restart.
+and use the OpenRouter key. No keys are sent to the browser. `.env` is re-read on every search, so no restart is needed.
 The adapter never falls back to an unrelated provider's key.
 NVIDIA defaults to prompted JSON and strict local parsing, avoiding an unsupported
 response-format assumption. Nemotron Lightning uses `enable_thinking=false` to
@@ -44,19 +44,20 @@ The search uses the actual pattern, not the uncertain highest-score candidate.
 The **Choose brands** button opens the complete searchable list of 3,171 distinct
 recorded brand/store names, with full-catalog product counts. Brand case variants
 are grouped. Users can select several brands, then press **Apply & search**.
-Optional color, pattern, size and sleeve selectors are beside it; fabric, fit,
-pockets and an INR maximum price are under **More filters**. Defaults are all
+The other optional filters are Shirt or T-shirt, Neckline (T-shirts), Fabric and
+Fit. Colour, pattern, size, sleeves, pockets and budget are typed in the search
+text (for example "black cotton shirt size M under 1000"). Defaults are all
 unselected. **Clear filters** removes optional selections while preserving the
 typed query; apply/search runs the query without those extra restrictions.
 
 Every selected field is enforced by the backend in addition to the validated LLM
 SQL. Multiple brands match any selected brand, while different fields are combined
 with AND. Contradictory query/selections return zero matches, with no relaxation.
-Unknown/unselected fields do not add constraints. Plain plus a single selected
-color requires that sole color, as with a plain-color text query. Selection-only
+Unknown/unselected fields do not add constraints. Selection-only
 searches skip the LLM and execute local filters directly. UI changes are marked
 pending until applied; superseded searches cannot overwrite newer responses.
-`GET /api/filters` supplies the full catalog vocabulary. `POST /api/search` accepts
+`GET /api/filters` supplies the brands, categories, necklines, fabrics and fits;
+`GET /api/health` lists the full catalog vocabulary. `POST /api/search` accepts
 an optional `filters` object; legacy requests without it retain query-only behavior.
 
 Color filtering uses exact pipe-delimited tokens: maroon is distinct from red,
@@ -134,7 +135,7 @@ Tests cover merge identity, missing/duplicate IDs, exact shade matching, unsafe 
 real Parquet ranking, the compatible API adapter, product details, size extraction
 and exact size filtering, optional selections, quote-containing brands, invalid
 choices, filter-only searches, office/comfort preference ranking, predominant
-color evidence, conservative non-shirt exclusions, and image grouping. All 46 pass.
+color evidence, conservative non-shirt exclusions, and image grouping. All 131 pass (27 Nov 2026).
 Live provider checks are separate from fixtures: NVIDIA completed two real search
 queries with returned filter constraints checked. See `docs/verification/live-provider-check.json`.
 Product details and size searches were also tested live; see
@@ -172,8 +173,7 @@ Unavailable required attributes such as button color remain unsupported.
 palette share and account for at least 50% of analyzed shirt pixels. It no longer
 matches a mostly white or navy shirt merely because black appears among the tags.
 Recommended results prioritize stronger requested-color share. Explicit price or
-rating sorting still applies within the matching set. Single-color dropdown
-choices use the same rule. Gold/yellow, maroon/red and other shades remain distinct.
+rating sorting still applies within the matching set. Gold/yellow, maroon/red and other shades remain distinct.
 
 `black and white striped shirt` retains both-color token matching. Plain/only
 color requests also retain the earlier restriction against additional color tags.

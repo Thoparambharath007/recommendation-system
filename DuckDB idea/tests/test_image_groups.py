@@ -23,7 +23,7 @@ class ImageGroupTests(unittest.TestCase):
             result=c.search('SELECT parent_asin FROM shirts',limit=2)
             self.assertEqual(result['total_matches'],2)
             self.assertEqual(len({p['image_url'] for p in result['products']}),2)
-            selected=c.search('SELECT parent_asin FROM shirts',selected_filters={'size':'L'},limit=2)
+            selected=c.search("SELECT parent_asin FROM shirts WHERE sizes = 'L'",limit=2)
             self.assertEqual({p['parent_asin'] for p in selected['products']},{'B','C'})
             details=c.product('B')
             self.assertEqual({v['parent_asin'] for v in details['variants']},{'A','B'})

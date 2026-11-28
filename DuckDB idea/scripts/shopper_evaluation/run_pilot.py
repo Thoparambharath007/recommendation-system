@@ -44,7 +44,7 @@ def main():
 
 Scenario: Customers search for shirts with different budgets, sizes, visual attributes and style preferences. Each shopper must send a natural-language query to the actual application and inspect its returned listings.
 
-Interface: POST /api/search with JSON {"query":"Blue cotton shirt size M under 1500 INR","limit":5,"include_uncertain":true}. Optional filters include brands (array of strings), color, pattern, size, sleeve, fabric, fit, pocket (strings), and max_price (number). GET /api/filters returns actual allowed values. GET /api/products/{parent_asin} returns listing details. Do not fabricate requests or responses. Browser interaction is separate from this API workflow.
+Interface: POST /api/search with JSON {"query":"Blue cotton shirt size M under 1500 INR","limit":5,"include_uncertain":true}. Optional filters include brands (array of strings), category, neckline, fabric and fit (strings); colour, size, sleeve, pocket and price go in the query text. GET /api/filters returns actual allowed values. GET /api/products/{parent_asin} returns listing details. Do not fabricate requests or responses. Browser interaction is separate from this API workflow.
 
 Response: products is an array of product objects; total_matches is an integer; sql, explanation and mode are strings; unsupported is an array of strings. Success responses can also include selected_filters (object), preferences (object), elapsed_seconds (number), and enforced_fields (array). Product strings/numbers may be null. schema.json contains actual fields and database/JSON types plus OpenAPI definitions. HTTP 422/503 are failures to retain, not successful recommendations.
 

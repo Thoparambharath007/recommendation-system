@@ -4,7 +4,7 @@ The full run used a word list that treated the brand name "Calvin Klein Jeans"
 as a jeans product. This pass re-evaluates only title issues from the recorded
 evidence; all other constraints and API responses are unchanged.
 """
-import argparse, ast, json, sys, time
+import argparse, ast, json, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent

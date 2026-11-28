@@ -4,7 +4,6 @@ import json
 from pathlib import Path
 import sys
 import threading
-import math
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
@@ -21,7 +20,6 @@ FILTER_COLUMNS = {'parent_asin','title','store','brand','sizes','color','color_m
     'vision_status','color_status','category','neckline','color_type'}
 
 CATEGORY_NAMES = {'shirt','tshirt'}
-NECKLINE_NAMES = {'crew','v_neck','scoop','mock_neck','boat'}
 
 COLOR_NAMES = set('black|charcoal|grey|silver|white|cream|beige|tan|khaki|brown|rust|yellow|mustard|gold|orange|coral|peach|red|burgundy|maroon|pink|hot pink|purple|lavender|plum|blue|light blue|denim|navy|indigo|teal|turquoise|green|dark green|lime|mint|olive|sage'.split('|'))
 PATTERN_NAMES = set(('plain|horizontal_stripes|vertical_stripes|diagonal_stripes|checked_plaid|polka_dot|floral|graphic_print|camouflage|color_block|other|unknown'
@@ -345,7 +343,7 @@ class Catalog:
 
     def filter_options(self):
         if self._options is not None: return self._options
-        options={'brands':[], 'categories':[], 'colors':[], 'patterns':[], 'sizes':[], 'sleeves':[], 'necklines':[], 'fabrics':[], 'fits':[], 'pockets':[]}
+        options={'brands':[], 'categories':[], 'necklines':[], 'fabrics':[], 'fits':[]}
         with self.connect() as con:
             if 'brand' in self.columns:
                 grouped={}
@@ -355,8 +353,7 @@ class Catalog:
                     item['products']+=count
                     if count>item['preferred_count']:item['name']=name;item['preferred_count']=count
                 options['brands']=[{'name':v['name'],'products':v['products']} for v in sorted(grouped.values(),key=lambda v:v['name'].casefold())]
-            for output,column,delimiter in [('categories','category',None),('colors','color','|'),('patterns','pattern',None),('sizes','sizes','|'),
-                    ('sleeves','sleeve',None),('necklines','neckline',None),('fabrics','fabric',';'),('fits','fit_type',None),('pockets','pocket',None)]:
+            for output,column,delimiter in [('categories','category',None),('necklines','neckline',None),('fabrics','fabric',';'),('fits','fit_type',None)]:
                 if column not in self.columns: continue
                 expression=f"unnest(string_split(\"{column}\",'{delimiter}'))" if delimiter else f'"{column}"'
                 values=con.execute(f'SELECT DISTINCT {expression} FROM shirts WHERE "{column}" IS NOT NULL').fetchall()
@@ -375,17 +372,11 @@ class Catalog:
             if any(not isinstance(b,str) or b.strip().lower() not in lookup for b in brands):
                 raise ValueError('Select a brand from the catalog list')
             normalized['brands']=list(dict.fromkeys(lookup[b.strip().lower()] for b in brands))
-        for field,choice in [('category','categories'),('color','colors'),('pattern','patterns'),('size','sizes'),('sleeve','sleeves'),
-                             ('neckline','necklines'),('fabric','fabrics'),('fit','fits'),('pocket','pockets')]:
+        for field,choice in [('category','categories'),('neckline','necklines'),('fabric','fabrics'),('fit','fits')]:
             if filters.get(field) in (None,''):continue
             if filters[field] not in options[choice]:raise ValueError('Select a catalog value for '+field)
             normalized[field]=filters[field]
-        if filters.get('max_price') is not None:
-            amount=filters['max_price']
-            if isinstance(amount,bool) or not isinstance(amount,(int,float)) or not math.isfinite(amount) or not 0<amount<=10000000:
-                raise ValueError('Maximum price must be a positive INR amount')
-            normalized['max_price']=amount
-        if set(filters)-{'brands','category','color','pattern','size','sleeve','neckline','fabric','fit','pocket','max_price'}:
+        if set(filters)-{'brands','category','neckline','fabric','fit'}:
             raise ValueError('Unknown selected filter')
         return normalized
 #duckDB query execution is happen at this function.
@@ -400,10 +391,7 @@ class Catalog:
         if any(k not in {'office','comfort'} or v is not True for k,v in preferences.items()):
             raise ValueError('Unsupported search preference')
         selected=self.validate_selected_filters(selected_filters or {})
-        if selected.get('color') and dominant_color is None:dominant_color=selected['color']
         if dominant_color is not None and dominant_color not in COLOR_NAMES:raise ValueError('Unsupported dominant color')
-        if selected.get('color') and selected.get('pattern')=='plain' and only_color is None:
-            only_color=selected['color'];require_plain=True
         normalized = validate_sql(sql, self.filter_columns)
         if category is not None:
             # The garment named in the request (shirt / T-shirt) is application-owned.
@@ -426,13 +414,12 @@ class Catalog:
             if selected.get('brands'):
                 field=sqlglot.parse_one("lower(trim(coalesce(brand,'')))",read='duckdb')
                 clauses.append(exp.In(this=field,expressions=[exp.Literal.string(b.lower()) for b in selected['brands']]))
-            for field,column,delimiter in [('color','color','|'),('size','sizes','|'),('fabric','fabric',';')]:
-                if field in selected:
-                    haystack=sqlglot.parse_one(f"'{delimiter}' || lower(coalesce({column},'')) || '{delimiter}'",read='duckdb')
-                    clauses.append(exp.Contains(this=haystack,expression=exp.Literal.string(delimiter+selected[field].lower()+delimiter)))
-            for field,column in [('category','category'),('pattern','pattern'),('sleeve','sleeve'),('neckline','neckline'),('fit','fit_type'),('pocket','pocket')]:
+            if 'fabric' in selected:
+                # Fabric lists are ';'-separated: match the whole material name.
+                haystack=sqlglot.parse_one("';' || lower(coalesce(fabric,'')) || ';'",read='duckdb')
+                clauses.append(exp.Contains(this=haystack,expression=exp.Literal.string(';'+selected['fabric'].lower()+';')))
+            for field,column in [('category','category'),('neckline','neckline'),('fit','fit_type')]:
                 if field in selected:clauses.append(exp.EQ(this=exp.column(column),expression=exp.Literal.string(selected[field])))
-            if 'max_price' in selected:clauses.append(exp.LTE(this=exp.column('price_inr_est'),expression=exp.Literal.number(selected['max_price'])))
             tree=tree.where(exp.and_(*clauses),append=True)
             normalized=tree.sql(dialect='duckdb')
         extra = '' if include_uncertain else " AND s.vision_status = 'ok'"

@@ -50,7 +50,7 @@ TOOLS = [
 ]
 
 def handle(msg):
-    method, mid, params = msg.get("method"), msg.get("id"), msg.get("params") or {}
+    method, params = msg.get("method"), msg.get("params") or {}
     if method == "initialize":
         return {"protocolVersion": params.get("protocolVersion", "2025-06-18"),
                 "capabilities": {"tools": {}}, "serverInfo": {"name": "kaggle-cli", "version": "1.1.0"}}

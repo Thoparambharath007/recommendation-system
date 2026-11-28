@@ -4,7 +4,6 @@ Colors are photographic appearance estimates, not physical dye measurements.
 No family mapping, top-N color limit, skin-color deletion or whole-crop fallback.
 """
 import numpy as np
-from scipy import ndimage
 
 
 # Distinct shade labels: intentionally no gold->yellow or maroon->red mapping.

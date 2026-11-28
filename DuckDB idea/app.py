@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent
 load_dotenv(ROOT / '.env', override=False)
 from query_engine import MIN_PRICE_INR, Catalog, validate_sql
 from llm_sql import LLMError, LLMResponseError, reload_env
-from request_policy import single_color_intent, search_preferences, preference_filter_sql, dominant_color_intent, category_intent
+from request_policy import single_color_intent, search_preferences, preference_filter_sql, dominant_color_intent, category_intent, normalize_typos
 from request_guard import enforce_request_sql, requested_sort, explicit_constraints
 from query_relevance import clarification_reason, SUGGESTIONS
 from query_contract import local_plan, unsupported_requirements
@@ -57,15 +57,9 @@ class SelectedFilters(BaseModel):
     model_config = ConfigDict(extra='forbid')
     brands: list[Annotated[str,Field(min_length=1,max_length=2000)]] = Field(default_factory=list,max_length=50)
     category: str | None = None
-    color: str | None = None
-    pattern: str | None = None
-    size: str | None = None
-    sleeve: str | None = None
     neckline: str | None = None
     fabric: str | None = None
     fit: str | None = None
-    pocket: str | None = None
-    max_price: float | None = Field(default=None,gt=0,le=10000000,allow_inf_nan=False)
 
 
 class SearchRequest(BaseModel):
@@ -86,6 +80,7 @@ def product_page(parent_asin: str = PathParam(pattern=r'^[A-Z0-9]{10}$')):
 
 @app.get('/api/health')
 def health():
+    reload_env()  # report the provider currently set in .env
     generator = IntentGenerator()
     return {'ready':True, **metadata(), 'llm_configured':bool(generator.api_key), 'model':generator.model}
 
@@ -150,13 +145,14 @@ _PLAN_CACHE = {}
 def llm_plan(required_query):
     """Ask the language model for typed requirements and compile them.
     Returns (plan or None, model name or None). Errors and failed validation return None."""
-    key = re.sub(r'\s+', ' ', required_query.strip().lower())
+    reload_env()
+    generator = IntentGenerator(); guidance = metadata(); plan = None
+    # The provider and model are part of the key, so editing .env takes effect at once.
+    key = (generator.base_url, generator.model, os.getenv('LLM_MODEL_FALLBACKS', ''), re.sub(r'\s+', ' ', required_query.strip().lower()))
     use_cache = llm_first()
     if use_cache and key in _PLAN_CACHE:
         cached, model = _PLAN_CACHE[key]
         return ({**cached} if cached else None), model
-    reload_env()
-    generator = IntentGenerator(); guidance = metadata(); plan = None
     for _attempt in range(2):
         try:
             intent = generator.generate(required_query, guidance)
@@ -184,6 +180,7 @@ def search(request: SearchRequest):
         query=request.query.strip()
         if not query and not selected: raise HTTPException(422,'Describe a shirt or T-shirt, or select an optional filter.')
         required_query,preferences=search_preferences(query)
+        corrected=normalize_typos(query)  # typo-corrected wording, office/comfort kept
         unavailable=unsupported_requirements(query)
         if unavailable:
             return {'sql':'','products':[],'total_matches':0,'unsupported':unavailable,
@@ -191,7 +188,7 @@ def search(request: SearchRequest):
                     'elapsed_seconds':round(time.perf_counter()-started,3)}
         brands=[b['name'] for b in catalog().filter_options()['brands']]
         if query:
-            reason=clarification_reason(query,brands)
+            reason=clarification_reason(corrected,brands)
             if reason:
                 return {'sql':'','products':[],'total_matches':0,'unsupported':[],
                     'mode':'clarification','explanation':reason,'suggestions':SUGGESTIONS,
@@ -227,17 +224,14 @@ def search(request: SearchRequest):
                     'elapsed_seconds':round(time.perf_counter()-started,3)}
         plan['sql'],enforced_fields=enforce_request_sql(plan['sql'],required_query,catalog().filter_columns,
             brands=brands,trusted_compiled=True)
-        plan['sort']=requested_sort(query)
+        plan["sort"]=requested_sort(corrected)
         requested_dominant=dominant_color_intent(required_query)
         if preferences or requested_dominant:
             plan['sql']=preference_filter_sql(plan['sql'],required_query,catalog().filter_columns)
         # Use the typo-normalized text, as every other request rule does.
         only_color,require_plain=single_color_intent(required_query)
         # Shirt vs T-shirt comes from the request wording, never from the model.
-        category=category_intent(query) if query else None
-        if selected.get('color') and re.search(r'\b(?:plain|solid)\b',query,re.I) and not re.search(r'\bnot\s+(?:plain|solid)\b',query,re.I):
-            if only_color is None:only_color=selected['color']
-            require_plain=True
+        category=category_intent(corrected) if query else None
         results = catalog().search(plan['sql'],request.limit,request.include_uncertain,sort=plan.get('sort','recommended'),
             only_color=only_color,require_plain=require_plain,selected_filters=selected,preferences=preferences,
             dominant_color=requested_dominant,category=category)
