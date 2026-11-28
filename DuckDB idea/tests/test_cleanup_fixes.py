@@ -117,6 +117,36 @@ class StressTestFixes(unittest.TestCase):
                                'unsupported': [], 'clarification': None}, 'tshirt without print')
         self.assertIn("'plain'", plan['sql'])
 
+    def test_full_hands_and_half_hands_mean_sleeves(self):
+        from search_intent import compile_intent
+        self.assertEqual(explicit_constraints('plain black shirt under 2000 rupees full hands')['sleeve'], "(sleeve = 'full')")
+        self.assertEqual(explicit_constraints('half hand white shirt')['sleeve'], "(sleeve = 'half')")
+        self.assertEqual(explicit_constraints('long hands shirt')['sleeve'], "(sleeve = 'full')")
+        self.assertIsNotNone(local_plan('plain black shirt under 2000 rupees full hands', []))
+        # The LLM's answer for "full hands" passes the evidence check.
+        plan = compile_intent({'filters': [{'field': 'sleeve', 'operator': 'eq', 'values': ['full'], 'evidence': 'long hands'}],
+                               'unsupported': [], 'clarification': None}, 'black shirt long hands')
+        self.assertIn("'full'", plan['sql'])
+
+    def test_everyday_shopping_words(self):
+        cases = {
+            'plain black shirt under 2000 rupees full hands': 'plain black shirt under 2000 rupees full sleeve',
+            'half shirt white': 'half sleeve shirt white', 'quarter sleeve tee': '3/4 sleeve tee',
+            'black shirt upto 1000': 'black shirt up to 1000', 'white tee under 2k': 'white tee under 2000',
+            'shirt below 1.5k': 'shirt below 1500', 'black shirt under 1000/-': 'black shirt under 1000',
+            'white shirt 1000 rs max': 'white shirt up to 1000', 'black shirt below rupees 900': 'black shirt below 900 rupees',
+            'orange tee less than 1500 rupees 3XL': 'orange tee less than 1500 rupees 3XL',
+            'wine colour shirt': 'burgundy colour shirt', 'off white shirt': 'cream shirt', 'royal blue shirt': 'blue shirt',
+            'dark grey shirt': 'charcoal shirt', 'lining shirt blue': 'striped shirt blue', 'dotted shirt': 'polka dot shirt',
+            'jeans shirt': 'denim shirt', 'black tee double XL': 'black tee XXL', 'free size tshirt': 'One Size tshirt',
+            'gents black shirt': 'men black shirt', 'dry fit tee': 'polyester tee', 'dri-fit tee': 'polyester tee', 'three quarter sleeve tee': 'three quarter sleeve tee',
+            'light blue shirt': 'light blue shirt', 'blue jeans': 'blue jeans'}
+        for raw, expected in cases.items():
+            self.assertEqual(normalize_typos(raw), expected, raw)
+        for query in ['white half hands round neck tee upto 500', 'wine colour full sleeve shirt under 2k',
+                      'navy lining shirt medium size max 1200', 'jeans shirt full hands below 1500/-', 'plain black tee double XL under 1k']:
+            self.assertIsNotNone(local_plan(search_preferences(query)[0], []), query)
+
     def test_tee_up_to_a_budget_is_a_tshirt(self):
         self.assertEqual(category_intent('cream full sleeve tee up to 2000 for my brother'), 'tshirt')
         self.assertEqual(category_intent('golf shirt to tee up in'), 'shirt')

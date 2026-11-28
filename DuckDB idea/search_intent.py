@@ -61,7 +61,7 @@ and T-shirt designs text_print (slogan/words), small_logo, all_over_print, tie_d
 raglan (contrast-sleeve baseball tee), ringer. Graphic/graphic tee means graphic_print.
 Neckline (T-shirts): crew (crew/round neck), v_neck, scoop, mock_neck, boat.
 Striped without direction means any of the three stripe categories. Check/checks/checked/plaid
-means checked_plaid. Denim is a fabric unless written as a color (denim blue). Sleeve long/full=full, short/half=half, 3/4 or three-quarter=three_quarter. Sleeveless is unsupported.
+means checked_plaid. Denim is a fabric unless written as a color (denim blue). Sleeve long/full=full, short/half=half, 3/4 or three-quarter=three_quarter. Indian English "full hands"/"full hand"/"long hands" means sleeve full and "half hands"/"half hand"/"short hands" means sleeve half. Sleeveless is unsupported.
 Pocket without/no= no, one=single, two=double. Fit values preserve the complete
 phrase e.g. extra slim fit rather than slim fit. Brand values copy the named brand.
 Under/below is lt; up to/within/no more than is lte; above/over is gt; at least is gte.
@@ -110,6 +110,8 @@ VALUE_ALIASES = {
     'stripes':['horizontal_stripes','vertical_stripes','diagonal_stripes'],
     'stripe':['horizontal_stripes','vertical_stripes','diagonal_stripes'],
     'solid':['plain'],'long sleeve':['full'],'full sleeve':['full'],
+    'full hand':['full'],'full hands':['full'],'long hand':['full'],'long hands':['full'],
+    'half hand':['half'],'half hands':['half'],'short hand':['half'],'short hands':['half'],
     'short sleeve':['half'],'half sleeve':['half'],
     'without pockets':['no'],'no pockets':['no'],'no pocket':['no'],
     'one pocket':['single'],'two pockets':['double'],

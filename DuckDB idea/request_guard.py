@@ -21,7 +21,8 @@ SIZE_NOUN=re.compile(r'\s+(?:pockets?|prints?|buttons?|checks?|collars?|weight|l
 # 'check' is also a verb ("check out", "check if"); only the pattern sense filters.
 CHECK_VERB=re.compile(r'\s+(?:out|if|whether|this|these|that|those|my|the|it|them)\b',re.I)
 
-SLEEVE_RE=re.compile(r'(?<![\w/])(?:full|long|half|short|3/4|three[ -]quarter)(?:[ -]length)?[ -]?sleeve(?:d|s)?\b',re.I)
+# "full hands" / "half hands" is common Indian English for full / half sleeves.
+SLEEVE_RE=re.compile(r'(?<![\w/])(?:full|long|half|short|3/4|three[ -]quarter)(?:[ -]length)?[ -]?(?:sleeve(?:d|s)?|hands?)\b',re.I)
 # Listing shorthand: L/S = long sleeve, S/S = short sleeve (not the sizes L and S).
 SLEEVE_SHORTHAND_RE=re.compile(r'(?<![\w/])[ls]\s*/\s*s(?![\w/])',re.I)
 NECKLINE_RE=re.compile(r'\b(?:v[ -]?neck(?:ed|s)?|crew[ -]?neck(?:ed|s)?|round[ -]?neck(?:ed)?|scoop[ -]?neck(?:ed)?|mock[ -]?neck|turtle[ -]?neck|boat[ -]?neck)\b',re.I)

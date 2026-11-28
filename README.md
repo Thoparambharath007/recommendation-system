@@ -13,7 +13,7 @@ No database server, no write access, no hallucinated products.
 ![SmartShirts architecture — offline catalog construction on the left, online request handling on the right](DuckDB%20idea/docs/architecture.png)
 
 **At a glance:** Python 3.11+ · FastAPI · DuckDB 1.4+ · SQLGlot · 139,197 catalog records ·
-190,987 listing options · 138 automated tests · no database server, no vector index, no write access.
+190,987 listing options · 140 automated tests · no database server, no vector index, no write access.
 
 ---
 
@@ -436,7 +436,7 @@ cd "DuckDB idea"
 python -m unittest discover -s tests -v
 ```
 
-**138 tests across 18 files**, currently all passing (about 2–3 min on a laptop). They cover:
+**140 tests across 18 files**, currently all passing (about 2–3 min on a laptop). They cover:
 
 - unsafe-SQL rejection and the single-`SELECT` contract;
 - LLM-first extraction, rule fallback and plan-source selection;

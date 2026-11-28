@@ -35,11 +35,62 @@ HINGLISH_RE=re.compile(r'\b(?:'+'|'.join(HINGLISH)+r')\b',re.I)
 HINGLISH_BUDGET=re.compile(r'(₹\s*)?(\d[\d,]*(?:\.\d+)?)\s*(rs\.?|rupees?|rupaye|rupay|₹)?\s*(ke\s+andar|ke\s+under|se\s+kam|ke\s+neeche|ke\s+niche|tak)\b',re.I)
 
 
+def _thousands(m):
+    value=float(m[1])*1000
+    return str(int(value)) if value==int(value) else str(value)
+
+
+# Everyday and Indian-English shopping words -> the catalog's words. Applied in order, before the
+# rules and before the LLM, so both (and the LLM evidence check) see the same standard wording.
+SYNONYMS=[(re.compile(p,re.I),r) for p,r in [
+    # Typos not covered above.
+    (r'\bbalck\b','black'),(r'\bwite\b','white'),(r'\bmaroonn\b','maroon'),(r'\bnevy\b','navy'),
+    # Budgets: "upto", "2k", "1.5k", "2 thousand", "1000/-", "max 800", "800 rs max", "bucks", "less then".
+    (r'\bupto\b','up to'),(r'\bless\s+then\b','less than'),
+    (r'(?<![\w.])(\d+(?:\.\d+)?)\s*k\b',_thousands),(r'(?<![\w.])(\d+(?:\.\d+)?)\s*thousand\b',_thousands),
+    (r'(\d)\s*/-',r'\1'),(r'\bbucks\b','rupees'),(r'\brupees?\s+(\d[\d,]*(?:\.\d+)?)(?![\w.])',r'\1 rupees'),
+    (r'(?:₹|\brs\.?|\binr)?\s*(\d[\d,]*(?:\.\d+)?)\s*(?:rs\.?|rupees?|inr|₹)?\s+max(?:imum)?\b',r' up to \1'),
+    (r'\bmax(?:imum)?\s+(?:of\s+)?(?=[₹\d]|rs\b|inr\b)','up to '),
+    # Sleeves: "full hands", "half arm", "half shirt", "quarter sleeve", "elbow sleeve".
+    (r'\b(full|long|half|short)[ -]?(?:hands?|arms?)\b',r'\1 sleeve'),
+    (r'\b(full|half)\s+(?=shirts?\b)',r'\1 sleeve '),
+    (r'(?<!three )(?<!three-)\b(?:quarter|elbow)[ -](?=sleeve)','3/4 '),
+    # Colours outside the catalog vocabulary -> the nearest catalog shade.
+    (r'\bwine\b','burgundy'),(r'\bbottle\s+green\b','dark green'),(r'\b(?:army|mehe?ndi|military)\s+green\b','olive'),
+    (r'\boff[ -]?white\b','cream'),(r'\bivory\b','cream'),(r'\bash(?:\s+gr[ae]y)?(?=\s+(?:colou?r|shirt|tee|t-?shirt|tshirt)|\s*$)','grey'),
+    (r'\bash\s+gr[ae]y\b','grey'),(r'\bgolden\b','gold'),(r'\bskin\s+colou?r(?:ed)?\b','beige'),(r'\bsand\s+colou?r\b','beige'),
+    (r'\b(?:coffee|chocolate)(?:\s+brown)?\b','brown'),(r'\bcamel\b','tan'),(r'\blilac\b','lavender'),(r'\bviolet\b','purple'),
+    (r'\baqua(?:\s+blue)?\b','turquoise'),(r'\bink\s+blue\b','navy'),(r'\bmagenta\b','hot pink'),(r'\bsea\s+green\b','teal'),
+    (r'\bdark\s+gr[ae]y\b','charcoal'),(r'\bdark\s+red\b','maroon'),
+    (r'\b(?:royal|baby|lemon|jet|bright|deep|pale|pastel|neon|light|dark)\s+(?=(?:gr[ae]y|pink|yellow|brown|red|black|white|purple|orange)\b)',''),
+    (r'\broyal\s+(?=blue\b)',''),
+    # Patterns: "lining shirt" (striped), "lines", "dotted", "flower print", "tartan", "army print".
+    (r'\b(horizontal|vertical)\s+lines\b',r'\1 stripes'),(r'\blin(?:ing|ings|es)\b(?=\s+(?:shirts?|tees?|t-?shirts?|tshirts?)\b)','striped'),
+    (r'\blin(?:ing|es)\s+(?:design|pattern)\b','striped'),(r'\b(?:pin[ -]?stripe[sd]?)\b','vertical stripes'),
+    (r'\b(?:tartan|gingham)\b','checked'),(r'\bdott?ed\b','polka dot'),(r'\bdots\b','polka dot'),
+    (r'\b(?:flower|flowers|flowery|floral)(?:\s+print(?:ed)?)?\b','floral'),
+    (r'\b(?:army|military|camo)\s+print(?:ed)?\b','camouflage'),(r'\bgraphic\s+print(?:ed)?\b','graphic print'),
+    (r'\b(?:solid|plain)\s+colou?r(?:ed)?\b','plain'),
+    # Fabrics: "jeans shirt", "khadi", "poly cotton", "dry fit".
+    (r'\bjeans?\s+(?=(?:shirts?|tees?|t-?shirts?|tshirts?)\b)','denim '),(r'\bkhadi\b','cotton'),(r'\bcotton\s+blend\b','cotton'),
+    (r'\bpoly[ -]?cotton\b','polyester cotton'),(r'\bdr[iy][ -]?fit\b','polyester'),(r'(\d)\s*percent\b',r'\1%'),
+    # Sizes: "double XL", "triple XL", "free size".
+    (r'\bdouble\s+(?:xl|extra\s+large)\b','XXL'),(r'\btriple\s+(?:xl|extra\s+large)\b','3XL'),(r'\bfree\s+size\b','One Size'),
+    # Fit and pockets: "baggy", "oversize", "body fit", "pocketless".
+    (r'\bbaggy\b','loose fit'),(r'\boversize\b','oversized'),(r'\bbody\s+fit\b','slim fit'),(r'\bpocketless\b','without pockets'),
+    # Who it is for: "gents", "boys".
+    (r'\b(?:gents?|boys?|guys)\b','men'),
+]]
+
+
 def normalize_typos(query):
-    """Correct common misspellings and Hinglish words ("blck tshrt" -> "black t-shirt", "lal" -> "red")."""
+    """Correct misspellings, Hinglish and everyday shopping words ("blck tshrt" -> "black t-shirt",
+    "lal" -> "red", "full hands" -> "full sleeve", "under 2k" -> "under 2000")."""
     text=TYPO_RE.sub(lambda m:TYPOS[m.group().lower()],str(query or ''))
     text=HINGLISH_RE.sub(lambda m:HINGLISH[m.group().lower()],text)
-    return HINGLISH_BUDGET.sub(lambda m:('up to ' if m[4].lower()=='tak' else 'under ')+m[2]+(' rupees' if m[1] or m[3] else ''),text)
+    text=HINGLISH_BUDGET.sub(lambda m:('up to ' if m[4].lower()=='tak' else 'under ')+m[2]+(' rupees' if m[1] or m[3] else ''),text)
+    for pattern,replacement in SYNONYMS:text=pattern.sub(replacement,text)
+    return re.sub(r'\s+',' ',text).strip()
 
 
 def search_preferences(query):
