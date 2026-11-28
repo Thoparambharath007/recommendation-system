@@ -13,7 +13,7 @@ No database server, no write access, no hallucinated products.
 ![SmartShirts architecture — offline catalog construction on the left, online request handling on the right](DuckDB%20idea/docs/architecture.png)
 
 **At a glance:** Python 3.11+ · FastAPI · DuckDB 1.4+ · SQLGlot · 139,197 catalog records ·
-190,987 listing options · 122 automated tests · no database server, no vector index, no write access.
+190,987 listing options · 138 automated tests · no database server, no vector index, no write access.
 
 ---
 
@@ -273,8 +273,7 @@ the first run.
 git clone https://github.com/Thoparambharath007/recommendation-system.git
 ```
 
-1. Open `recommendation-system/DuckDB idea/` and double-click **`start.bat`**
-   (or `Start_Query_App.bat`).
+1. Open `recommendation-system/DuckDB idea/` and double-click **`start.bat`**.
    - If a healthy server is already running on port 8010, it opens the browser and reuses it.
    - The first run creates `.venv`, installs `requirements-query.txt` (a few minutes) and copies
      `.env.example` to `.env` if no `.env` exists.
@@ -437,7 +436,7 @@ cd "DuckDB idea"
 python -m unittest discover -s tests -v
 ```
 
-**122 tests across 17 files**, currently all passing (about 100 s on a laptop). They cover:
+**138 tests across 18 files**, currently all passing (about 2–3 min on a laptop). They cover:
 
 - unsafe-SQL rejection and the single-`SELECT` contract;
 - LLM-first extraction, rule fallback and plan-source selection;
